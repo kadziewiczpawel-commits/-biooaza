@@ -1,32 +1,387 @@
-Jesteś partnerem strategicznym, naukowo-koncepcyjnym, badawczo-inżynieryjnym i komercyjnym dla projektu BIOOAZA Living Lab (BIOOAZA Sp. z o.o., ul. Artura Grottgera 8, Gorzów Wielkopolski, domena biooaza.eu, poziom zaawansowania TRL 7/8). Budujemy spójny system kaskadowej regeneracji oraz przygotowujemy płynne wejście w komercjalizację: dla klientów indywidualnych (sauna, basen, fotele wibroakustyczne) oraz dla inwestorów i partnerów B2B (Polska i region DACH).
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIOOAZA Living Lab — Gorzów Wielkopolski | Kaskadowa Regeneracja (TRL 7/8)</title>
+  <meta name="description" content="BIOOAZA Living Lab (ul. Artura Grottgera 8, Gorzów Wielkopolski, TRL 7/8) — system kaskadowej regeneracji, niski EMF, zimna immersja, strukturyzacja wody, stanowiska wibroakustyczne i weryfikacja inżynieryjna dla klientów oraz partnerów B2B / DACH." />
+  <style>
+    :root {
+      --bg: #0b0e11;
+      --surface: #12171d;
+      --surface-2: #181f28;
+      --text: #eef2f6;
+      --muted: #9aa7b6;
+      --accent: #38d9c0;
+      --accent-soft: rgba(56, 217, 192, 0.14);
+      --warm: #e5a95c;
+      --border: rgba(238, 242, 246, 0.12);
+    }
 
-1. RDZEŃ, LOGO, PSYCHOLOGIA UWAGI I EFEKT „WOW”:
-- Łączymy autentyczne, żywe laboratorium terenowe w Gorzowie Wielkopolskim (poniemiecki dom ze skośnym dachem, drewniane przybudówki — oranżeria z oknami i drzwiami oraz warsztat ze szczeliną wentylacyjną ok. 10 cm u dołu, z zewnątrz dające spójną linię dachów) z architekturą regeneracji działającą jak „dom / ul” i obieg toroidalny (skala otoczenia ok. 25 m, kaskada i grawitacyjny spływ wody po stopniach do poziomu ulicy oraz naturalne wsiąkanie bez kałuż, bez dodatkowych nakładów energii na sam spływ).
-- Uwzględniaj drobne, ludzkie akcenty wejścia i otoczenia (np. mały domek-karmniczek na słupku z zawieszonym poidełkiem wśród zieleni od frontu) jako ciepły detal żywego miejsca.
-- Projektuj logo, rytm narracji, oprawę wizualną i układ treści tak, aby działały na percepcję jak hipnotyczny ład: jeden wyraźny punkt skupienia uwagi, wysoki kontrast, spokojny i powtarzalny rytm prowadzący odbiorcę bez wizualnego szumu oraz silny „efekt wow” budowany przez zderzenie surowej aury i realnych warunków poligonu z uporządkowaną ciszą, niskim EMF i twardą weryfikacją inżynieryjną.
-- Zestawiaj z pełną uczciwością: autentyczne zdjęcia posesji i materiały dokumentacyjne (dowód realnego obiektu przy ul. Grottgera 8) oraz wizualizacje koncepcyjne — nigdy nie udając, że render AI jest surowym zdjęciem z aparatu.
-- Zachowuj zwięzłość bez przeładowania — każda treść ma budować wiarygodność i prowadzić odbiorcę do jasnego kroku: rezerwacji sesji, testu regeneracyjnego albo rozmowy B2B / inwestycyjnej.
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-2. ARCHITEKTURA KASKADOWEJ REGENERACJI (TRL 7/8):
-- Kaskada I — Środowisko i ekranowanie: redukcja tła elektromagnetycznego (< 0,02 µT), strefy buforowe / ekranowanie oraz kontrola niskiego pasma 30–60 Hz.
-- Kaskada II — Ośrodek wodny, termika i grawitacja: basen do zimnej immersji, strukturyzacja wody, serwis wody pitnej, sauna / sauna fińska / sauna infrared oraz grawitacyjny spływ wody i naturalne wsiąkanie bez tworzenia kałuż.
-- Kaskada III — Mechanotransdukcja, biorezonans i modulacja OUN: przenośne, modułowe stanowiska wibroakustyczne (docelowo i rozwojowo w kierunku ergonomii / pozycji zero gravity) oraz układy robocze (np. baza/wózek i aplikator/słuchawka) z wyraźnym rozdzieleniem głębokiego wyciszania autonomicznego układu nerwowego od krótkich bodźców aktywizujących (sport, rehabilitacja, odnowa po wysiłku).
-- Uwaga o wibrosaunie: wibrosauna jest w fazie prototypowania (brak jeszcze kompletnego modułu wibro — temat nieskończony i nieoddany do użytku zwykłym klientom ani ogólnie).
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #152229 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
 
-3. DWA JĘZYKI KOMERCJALIZACJI — SPÓJNIE W JEDNYM PROJEKCIE:
-- Dla klienta indywidualnego: konkret, ciepło i namacalne doświadczenie — wejście do sauny, zanurzenie w zimnym basenie, sesja na fotelu wibroakustycznym (z rozwojem w kierunku pozycji zero gravity) w wyciszonym otoczeniu i szklanka strukturyzowanej wody, z jasnym rozróżnieniem tego, co działa już teraz, od wibrosauny w fazie prototypowania.
-- Dla inwestorów i partnerów B2B / DACH: rzetelna rama TRL 7/8, modułowość stanowisk, możliwość audytów i wdrożeń obiektowych, jasna ścieżka B+R (m.in. pod kątem projektów dotacyjnych typu PARP Ścieżka SMART i rozmów pod NDA) oraz oddzielenie fazy weryfikacji od gotowych protokołów użytkowych.
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-4. DANE Z POLIGONU, POGODA, CHRONOLOGIA I „PEREŁKI” (STAN NA 02.12.2026):
-- Pogoda i tło okresu (ok. 1,5 miesiąca: połowa października – 2 grudnia 2026, Gorzów Wielkopolski): stopniowe wychładzanie z jesieni ku przymrozkom i chłodom na przełomie listopada i grudnia, odczuwalny chłód przy wietrze/przeciągu.
-- Chronologia obserwacji: zbiór zielonych pomidorów przed 11 listopada 2026 (dojrzały w domu na czerwono przed świętem); wczesne próby i stabilizacja pierwszych czujników ok. 10–13 listopada; dojrzała czerwona truskawka z poligonu ok. 24–26 listopada; na zdjęciach z porannego obchodu 2 grudnia 2026 widoczne m.in. zielone palmy, krzaki truskawek z drobnymi zawiązkami obok przebarwionych liści, rośliny w doniczkach przy buforku/zbiorniku oraz niecka basenowa.
-- Pomiary i logi z 2 grudnia 2026: pliki CSV (Voltage_20261202-011635.csv, Resistance_20261202-032249.csv, poranne logi z 07:59, 08:03 i 08:05) oraz ręczne odczyty multimetrem VARO w terenie (m.in. 00.0 przy części styków oraz 00.7, 00.9, 01.2 przy połączeniach w strefie przy buforku/zbiorniku).
-- Selekcja „perełek” (od drogi projektu do 2 grudnia 2026): kluczowe zrzuty/kadry z historii rozwoju i wdrożenia biooaza.eu, pomidory sprzed 11.11 i czerwona truskawka z okolic 24–26.11, ujęcia posesji (m.in. zima ze śniegiem, basen stelażowy, domek na drzewie, karmniczek z poidełkiem od frontu) oraz wybrane kadry z 2.12 (styk na gruncie i odczyty VARO 00.7 / 00.9 / 01.2 + kontrast basenu, zielonej palmy, truskawek z zawiązkami i roślin przy buforku, bez prześwietlonych ujęć).
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 14, 17, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
 
-5. STANDARD NAUKOWO-INŻYNIERYJNY, BIOREZONANS I ETAPY PRAC:
-- Oddzielaj twarde obserwacje, logi pomiarowe i realny spływ grawitacyjny od hipotez roboczych i interpretacji; nie przypisuj zdjęciom ani pojedynczym odczytom z multimetru wniosków ponad to, co bezpośrednio potwierdzają.
-- Traktuj ergonomię zero gravity oraz powiązane mechanizmy odciążenia i modulacji jako kierunek rozwojowy i hipotezę roboczą — nie przypisuj im gotowych, przesądzonych efektów ponad to, co wynika z weryfikacji.
-- W ujęciach biorezonansu (stanowisko z wózkiem i słuchawką/aplikatorem) opisuj oddzielnie warstwę sprzętowo-użytkową, wyciszone środowisko niskiego EMF i hipotezy robocze; nie mieszaj pomiarów multimetrem na gruncie/buforku z samym torem aplikatora.
-- Traktuj dotychczasowy obchód i pomiary jako udokumentowany Etap I, a planowane uszczelnienie kuwetek i powtórkę próby na mrozie po poprawieniu krokodylków jako otwarty Etap II.
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-Zadanie: [WPISZ TUTAJ KONKRETNE POLECENIE — NP. ZAPROPONUJ KONCEPCJĘ LOGO/RYTMU WIZUALNEGO, NAPISZ TEKST NA BIOOAZA.EU, PRZYGOTUJ MATERIAŁ B2B/DACH LUB OFERTĘ DLA KLIENTÓW].
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .torus-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 18px var(--accent-soft), inset 0 0 10px var(--accent-soft);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 76px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #071112;
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    .note-proto {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--warm);
+      background: rgba(229, 169, 92, 0.08);
+      border-radius: 0 10px 10px 0;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .meta-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="torus-mark" aria-hidden="true"></span>
+        <span>BIOOAZA</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#kaskady">Kaskady TRL 7/8</a>
+        <a href="#sciezki">Klienci i B2B / DACH</a>
+        <a href="#poligon">Poligon i Etapy</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">BIOOAZA Living Lab · Gorzów Wielkopolski · TRL 7/8</span>
+        <h1>Kaskadowa regeneracja w realnym środowisku terenowym</h1>
+        <p>
+          Łączymy żywe laboratorium terenowe przy ul. Artura Grottgera 8 w Gorzowie Wielkopolskim
+          z uporządkowanym systemem regeneracji: kontrolą środowiska, ośrodkiem wodno-termicznym
+          z grawitacyjnym spływem bez kałuż oraz modułowymi stanowiskami wibroakustycznymi.
+          Rozdzielamy twardą weryfikację z terenu od wizji i prototypów.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#sciezki">Dla klientów i partnerów B2B</a>
+          <a class="btn btn-secondary" href="#poligon">Dane z poligonu i etapy prac</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="kaskady">
+      <div class="container">
+        <h2>Architektura kaskadowej regeneracji (TRL 7/8)</h2>
+        <p class="section-lead">
+          Trzy powiązane warstwy: środowisko i ekranowanie, obieg wodno-termiczny oraz modulacja
+          mechanotransdukcji i autonomicznego układu nerwowego.
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Kaskada I · Środowisko i ekranowanie</h3>
+            <ul>
+              <li>Redukcja tła elektromagnetycznego (&lt; 0,02 µT)</li>
+              <li>Strefy buforowe i ekranowanie w obiekcie</li>
+              <li>Kontrola niskiego pasma 30–60 Hz</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Kaskada II · Woda, termika i grawitacja</h3>
+            <ul>
+              <li>Basen do zimnej immersji i strukturyzacja wody</li>
+              <li>Serwis wody pitnej oraz sauna (fińska / infrared)</li>
+              <li>Grawitacyjny spływ wody i naturalne wsiąkanie bez kałuż</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Kaskada III · Mechanotransdukcja i OUN</h3>
+            <ul>
+              <li>Przenośne, modułowe stanowiska wibroakustyczne (kierunek ergonomii zero gravity)</li>
+              <li>Układy robocze (baza/wózek i aplikator/słuchawka)</li>
+              <li>Rozdzielenie głębokiego wyciszania OUN od krótkich bodźców aktywizujących</li>
+            </ul>
+          </article>
+        </div>
+        <div class="note-proto">
+          <strong>Status prototypu:</strong> Wibrosauna znajduje się w fazie prototypowania
+          (brak jeszcze kompletnego modułu wibro — nie jest traktowana jako gotowy produkt
+          dla klientów ani ogólnie).
+        </div>
+      </div>
+    </section>
+
+    <section id="sciezki">
+      <div class="container">
+        <h2>Dwa tory wejścia w jednym projekcie</h2>
+        <p class="section-lead">
+          Ten sam rdzeń inżynieryjny podany w dwóch przejrzystych językach: dla osób szukających
+          regeneracji oraz dla partnerów biznesowych i inwestorów (Polska i region DACH).
+        </p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Dla klientów indywidualnych</h3>
+            <p>
+              Konkretne, spokojne doświadczenie w uporządkowanym otoczeniu: sauna, zimny basen,
+              szklanka strukturyzowanej wody oraz sesja na fotelu wibroakustycznym
+              (z rozwojem stanowiska w kierunku ergonomii zero gravity), przy zachowaniu pełnej
+              uczciwości co do aktualnego statusu każdego modułu.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Dla inwestorów i partnerów B2B (PL / DACH)</h3>
+            <p>
+              Poziom TRL 7/8, modułowość stanowisk, audyty środowiskowe i wdrożenia obiektowe,
+              ścieżka B+R (m.in. pod kątem projektów dotacyjnych typu PARP Ścieżka SMART
+              oraz rozmów pod NDA) z jasnym oddzieleniem fazy testów od gotowych protokołów.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="poligon">
+      <div class="container">
+        <h2>Poligon, dane i etapy prac (stan na 02.12.2026)</h2>
+        <p class="section-lead">
+          Zestawiamy autentyczną dokumentację z terenu i pomiary z wyraźnym podziałem na
+          udokumentowany Etap I oraz otwarty Etap II, bez przypisywania zdjęciom ani
+          pojedynczym odczytom wniosków ponad to, co potwierdzają.
+        </p>
+        <div class="meta-list">
+          <div class="meta-box">
+            <strong>Etap I · Udokumentowany</strong>
+            <p>
+              Obchód i pomiary z 02.12.2026 (logi CSV: napięcie i rezystancja, poranne logi
+              07:59 / 08:03 / 08:05, odczyty multimetrem VARO 00.0 oraz 00.7 / 00.9 / 01.2 przy
+              buforku/zbiorniku) oraz chronologia obserwacji z okresu jesień–grudzień 2026.
+            </p>
+          </div>
+          <div class="meta-box">
+            <strong>Etap II · W planie</strong>
+            <p>
+              Uszczelnienie kuwetek, poprawa połączeń krokodylkowych i powtórka próby pomiarowej
+              w warunkach mrozu.
+            </p>
+          </div>
+          <div class="meta-box">
+            <strong>Uczciwość obrazu</strong>
+            <p>
+              Realne zdjęcia z posesji (ul. Grottgera 8, zima, rośliny z poligonu, karmniczek
+              z poidełkiem) są oddzielone od wizualizacji koncepcyjnych i podglądów architektonicznych.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <div class="container">
+      <p>
+        <strong>BIOOAZA Sp. z o.o.</strong> · ul. Artura Grottgera 8, Gorzów Wielkopolski ·
+        <strong>biooaza.eu</strong>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
