@@ -1,39 +1,524 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIOOAZA</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIOOAZA LAB — biooaza.eu • TRL 7/8</title>
   <style>
+    :root {
+      --bg: #070d0c;
+      --panel: #0e1917;
+      --panel-2: #12211e;
+      --text: #eef6f3;
+      --muted: #9eb5ae;
+      --accent: #1fd1a5;
+      --border: rgba(31, 209, 165, 0.24);
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-      background: #111111;
-      color: #f5f5f5;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #102420 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.55;
     }
-    h1 {
-      margin-bottom: 16px;
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
     }
-    .galeria {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
+    .brand { font-weight: 700; letter-spacing: 0.05em; font-size: 15px; color: var(--accent); }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700;
     }
-    .galeria img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      display: block;
+    .lang-btn.active { background: var(--accent); color: #05100d; border-color: var(--accent); }
+    .hero {
+      display: grid; grid-template-columns: 1fr; gap: 20px;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 720px) { .hero { grid-template-columns: 1.35fr 0.65fr; align-items: center; } }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent);
+      background: rgba(31, 209, 165, 0.12); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 12px; font-size: 27px; line-height: 1.2; }
+    h2 { margin: 28px 0 12px; font-size: 20px; color: var(--accent); }
+    h3 { margin: 0 0 8px; font-size: 16px; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .hero-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; text-align: center;
+    }
+    .hero-box img { width: 100%; max-width: 270px; height: auto; border-radius: 8px; display: block; margin: 0 auto; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-5 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .card-alt { background: var(--panel-2); }
+    .mod-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .mod-card:hover { border-color: var(--accent); }
+    .mod-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--panel-2); }
+    .mod-img {
+      width: 100%; height: 175px; object-fit: cover; border-radius: 8px;
+      display: block; margin-bottom: 10px; border: 1px solid var(--border);
+    }
+    .mod-tag { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+    .detail-box {
+      margin-top: 16px; background: var(--panel-2); border: 1px solid var(--accent);
+      border-radius: 12px; padding: 18px;
+    }
+    .detail-list { margin: 8px 0 12px; padding-left: 18px; color: var(--text); font-size: 14px; }
+    .detail-list li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--panel-2); color: var(--accent); }
+    .btn {
+      display: inline-block; background: var(--accent); color: #05100d; text-decoration: none;
+      font-weight: 700; padding: 10px 16px; border-radius: 8px; margin-top: 6px;
+    }
+    footer {
+      margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <h1>BIOOAZA</h1>
-  <div class="galeria">
-    <img src="assets/1796734383693.jpg" alt="BIOOAZA">
-    <img src="assets/20261208_182221.jpg" alt="Zdjecie 1">
-    <img src="assets/20261208_183009.jpg" alt="Zdjecie 2">
-    <img src="assets/IMG-20260711-WA0001(2).jpg" alt="Zdjecie 3">
+  <div class="wrap">
+    <header>
+      <div class="brand">BIOOAZA LAB • biooaza.eu • TRL 7/8</div>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('pl')">PL</button>
+        <button class="lang-btn" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge" id="t-badge">POLIGON B+R GORZÓW WLKP. • TRL 7/8 • OFF-GRID &amp; ZERO-EMF</div>
+        <h1 id="t-h1">Stanowiska wibroakustyczne i układy hybrydowe w środowisku niskiego tła (Zero-EMF)</h1>
+        <p id="t-hero-p">Rozwijamy i testujemy w warunkach poligonowych (ul. Artura Grottgera 8, Gorzów Wielkopolski) stanowiska wibroakustyczne, układ strefy wodnej oraz zaplecze pomiarowe pod kątem wdrożeń B2B, pilotaży i rynków zagranicznych (w tym DACH). Rozwiązania nie stanowią wyrobu medycznego.</p>
+        <a class="btn" href="#kontakt" id="t-cta">Kontakt dla inwestorów i partnerów</a>
+      </div>
+      <div class="hero-box">
+        <img src="assets/1796734383693.jpg" alt="BIOOAZA LAB" />
+        <div class="muted" style="margin-top:8px;">BIOOAZA Sp. z o.o. • TRL 7/8</div>
+      </div>
+    </section>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h3 id="t-c1-t">Zero-EMF — kontrola tła elektromagnetycznego</h3>
+        <p class="muted" id="t-c1-p">Niskonapięciowe zasilanie DC, miedziany element uziemiający i wyrównanie potencjałów, ekranowanie w zbiorniku Mauzer (klatka Faradaya) oraz weryfikacja pomiarowa.</p>
+      </div>
+      <div class="card">
+        <h3 id="t-c2-t">Off-Grid i zaplecze pomiarowe B+R</h3>
+        <p class="muted" id="t-c2-p">Praca na stanowiskach wewnętrznych i poligonowych, obieg wody z pompą UV 12–15 m³/h, logi napięciowe oraz protokoły PRZED i PO.</p>
+      </div>
+    </div>
+
+    <h2 id="t-sec1">01 • Moduły i stanowiska (kliknij moduł, aby zobaczyć szczegóły)</h2>
+    <div class="grid-5">
+      <div class="mod-card selected" id="card-chair" onclick="selectModule('chair')">
+        <img class="mod-img" src="assets/20261208_183009.jpg" alt="Fotel wibroakustyczny" />
+        <div class="mod-tag" id="tag-chair">Moduł 1 • Rdzeń</div>
+        <h3 id="title-chair">Fotel wibroakustyczny</h3>
+        <p class="muted" id="short-chair">Stymulacja wibroakustyczna, miedziany element uziemiający i protokół PRZED / PO.</p>
+      </div>
+
+      <div class="mod-card" id="card-resonator" onclick="selectModule('resonator')">
+        <img class="mod-img" src="assets/IMG-20260711-WA0001(2).jpg" alt="Zewnętrzny moduł rezonansowo-wibroakustyczny" />
+        <div class="mod-tag" id="tag-resonator">Moduł 2 • Zewnętrzny</div>
+        <h3 id="title-resonator">Moduł rezonansowo-wibroakustyczny</h3>
+        <p class="muted" id="short-resonator">Sprzężenie z kaskadą/basenem i niskim napięciem DC (pauza zimowa).</p>
+      </div>
+
+      <div class="mod-card" id="card-sauna" onclick="selectModule('sauna')">
+        <img class="mod-img" src="assets/20261208_182221.jpg" alt="Vibrosauna" />
+        <div class="mod-tag" id="tag-sauna">Moduł 3 • Wellness / DACH</div>
+        <h3 id="title-sauna">Vibrosauna</h3>
+        <p class="muted" id="short-sauna">Połączenie bodźca cieplnego i wibracji w architekturze niskiego EMF.</p>
+      </div>
+
+      <div class="mod-card" id="card-pool" onclick="selectModule('pool')">
+        <img class="mod-img" src="assets/IMG-20260711-WA0001(2).jpg" alt="Basen i strefa wodna" />
+        <div class="mod-tag" id="tag-pool">Moduł 4 • Strefa wodna</div>
+        <h3 id="title-pool">Basen i strefa wodna</h3>
+        <p class="muted" id="short-pool">Niecka basenowa, kaskada, obieg z pompą UV 12–15 m³/h i testy optyczne.</p>
+      </div>
+
+      <div class="mod-card" id="card-ground" onclick="selectModule('ground')">
+        <img class="mod-img" src="assets/1796734383693.jpg" alt="Baterie gruntowe i pomiar" />
+        <div class="mod-tag" id="tag-ground">Moduł 5 • Zaplecze B+R</div>
+        <h3 id="title-ground">Baterie gruntowe i pomiar</h3>
+        <p class="muted" id="short-ground">Ogniwo gruntowe, bufor/ekranowanie w Mauzerze i logowanie sygnałów.</p>
+      </div>
+    </div>
+
+    <div class="detail-box" id="module-detail">
+      <h3 id="detail-title">Fotel wibroakustyczny — opis inżynieryjny i obserwacje z testów</h3>
+      <p class="muted" id="detail-lead">Podstawowe stanowisko do nisko-częstotliwościowej stymulacji wibroakustycznej w środowisku niskiego tła elektromagnetycznego.</p>
+      <ul class="detail-list" id="detail-points">
+        <li><strong>Przeznaczenie i układ:</strong> stanowiska fotelowe (wewnętrzne i poligonowe na Grottgera 8) z tłumieniem drgań, miedzianym elementem uziemiającym oraz powtarzalnym protokołem sesji.</li>
+        <li><strong>Obserwacje z sesji i testów:</strong> podczas testów wielokrotnie odnotowywano wyraźne wyciszenie i zasypianie po sesji (zarówno w próbach poligonowych, jak i podczas dłuższych sesji testowych), a także subiektywne odczucia odprężenia — w tym zgłoszenie subiektywnej ulgi w okolicy łopatki po serii sesji oraz chęć dłuższego pozostania na stanowisku.</li>
+        <li><strong>Wnioski i weryfikacja:</strong> to obserwacje użytkowo-badawcze (nie wyrób medyczny), zestawiane z protokołem pomiarów <strong>PRZED i PO</strong> (ciśnienie, tętno, saturacja, wskaźnik perfuzji) oraz oceną tła EMF.</li>
+      </ul>
+    </div>
+
+    <h2 id="t-sec2">02 • Architektura przestrzenna (układ „U”)</h2>
+    <div class="grid-3">
+      <div class="card card-alt">
+        <h3 id="t-u1-t">Lewe ramię „U” — regeneracja i ciepło</h3>
+        <p class="muted" id="t-u1-p">Wibrofotele akustyczne, vibrosauna oraz stanowisko pomiarów fizjologicznych PRZED i PO.</p>
+      </div>
+      <div class="card card-alt">
+        <h3 id="t-u2-t">Prawe ramię „U” — strefa wodna</h3>
+        <p class="muted" id="t-u2-p">Zewnętrzny moduł rezonansowo-wibroakustyczny, kaskada, basen z pompą UV 12–15 m³/h oraz linie DC.</p>
+      </div>
+      <div class="card card-alt">
+        <h3 id="t-u3-t">Podstawa „U” — ekranowanie i pomiar</h3>
+        <p class="muted" id="t-u3-p">Zbiornik Mauzer (klatka Faradaya), czujniki, ogniwo gruntowe oraz porównanie z kosztami i tłem EMF zwykłych obiektów.</p>
+      </div>
+    </div>
+
+    <h2 id="t-sec3">03 • Metrologia i pomiary PRZED / PO</h2>
+    <div class="card">
+      <p class="muted" id="t-m-p">Rejestrujemy logi napięć True RMS (OWON B35T+) oraz pomiary PRZED i PO sesji (OMRON: SYS/DIA, tętno; JUMPER: SpO2, tętno, PI%). Wyniki protokołów są w toku wpisywania.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Stanowisko</th>
+            <th>Tor / aparatura</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fotel #01</td>
+            <td>Wibroakustyka + OMRON / JUMPER</td>
+            <td>Protokół PRZED / PO</td>
+          </tr>
+          <tr>
+            <td>Fotel #02</td>
+            <td>Wibroakustyka + OMRON / JUMPER</td>
+            <td>Protokół PRZED / PO</td>
+          </tr>
+          <tr>
+            <td>Vibrosauna</td>
+            <td>Ciepło + wibracje + kontrola EMF</td>
+            <td>Konfiguracja TRL 7/8</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="t-sec4">04 • Współpraca B2B, licencje i kontakt</h2>
+    <div class="card" id="kontakt">
+      <p id="t-b2b-p">Prowadzimy rozmowy w zakresie pilotaży B2B, dystrybucji oraz licencjonowania (rynek krajowy i DACH) z partnerami branżowymi, obiektami wellness i inwestorami.</p>
+      <p class="muted"><strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski • KRS: 0001275359 • NIP: 5993318938</p>
+      <p class="muted">E-mail: <a href="mailto:kontakt@biooaza.eu" style="color:var(--accent);">kontakt@biooaza.eu</a></p>
+    </div>
+
+    <footer>
+      BIOOAZA Sp. z o.o. • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski • KRS: 0001275359 • NIP: 5993318938 • © 2026 BIOOAZA Sp. z o.o.
+    </footer>
   </div>
+
+  <script>
+    let currentLang = 'pl';
+    let currentModule = 'chair';
+
+    const modulesData = {
+      pl: {
+        chair: {
+          title: "Fotel wibroakustyczny — opis inżynieryjny i obserwacje z testów",
+          lead: "Podstawowe stanowisko do nisko-częstotliwościowej stymulacji wibroakustycznej w środowisku niskiego tła elektromagnetycznego.",
+          points: [
+            "<strong>Przeznaczenie i układ:</strong> stanowiska fotelowe (wewnętrzne i poligonowe na Grottgera 8) z tłumieniem drgań, miedzianym elementem uziemiającym oraz powtarzalnym protokołem sesji.",
+            "<strong>Obserwacje z sesji i testów:</strong> podczas testów wielokrotnie odnotowywano wyraźne wyciszenie i zasypianie po sesji (zarówno w próbach poligonowych, jak i podczas dłuższych sesji testowych), a także subiektywne odczucia odprężenia — w tym zgłoszenie subiektywnej ulgi w okolicy łopatki po serii sesji oraz chęć dłuższego pozostania na stanowisku.",
+            "<strong>Wnioski i weryfikacja:</strong> to obserwacje użytkowo-badawcze (nie wyrób medyczny), zestawiane z protokołem pomiarów <strong>PRZED i PO</strong> (ciśnienie, tętno, saturacja, wskaźnik perfuzji) oraz oceną tła EMF."
+          ]
+        },
+        resonator: {
+          title: "Zewnętrzny moduł rezonansowo-wibroakustyczny — opis i wnioski",
+          lead: "Moduł pracy rezonansowo-wibroakustycznej przewidziany do integracji ze strefą zewnętrzną (kaskada i basen).",
+          points: [
+            "<strong>Do czego służy:</strong> przekazywanie kontrolowanych drgań/rezonansu w środowisku zewnętrznym przy niskonapięciowym zasilaniu DC i weryfikacji tła EMF.",
+            "<strong>Obserwacje z testów:</strong> w próbach terenowych obserwowano reakcję ośrodka/konstrukcji na pobudzenie i falowanie/dyfrakcję wiązki optycznej w warunkach nocnych; ze względów konstrukcyjnych i eksploatacyjnych weryfikujemy wyłącznie mierzalne zjawiska fizyczne.",
+            "<strong>Status obecny:</strong> prace terenowe przy tym module znajdują się obecnie w zimowej pauzie (z odłączeniem wzmacniacza do bieżących prac), z łatwą możliwością wznowienia w sezonie."
+          ]
+        },
+        sauna: {
+          title: "Vibrosauna — opis inżynieryjny i zastosowanie",
+          lead: "Połączenie kontrolowanego bodźca cieplnego i stymulacji wibracyjnej w architekturze niskiego EMF.",
+          points: [
+            "<strong>Do czego służy:</strong> budowa stanowiska regeneracyjno-termicznego o niskim tle elektromagnetycznym z myślą o obiektach wellness, gabinetach oraz rynkach PL / DACH.",
+            "<strong>Wnioski konstrukcyjne:</strong> kluczowe jest poprawne mocowanie wzbudników z tłumieniem drgań obudowy, kontrola okablowania oraz utrzymanie niskiego tła pola.",
+            "<strong>Kierunek wdrożeniowy:</strong> podstawa pod krótkie serie pilotażowe B2B oraz modele licencyjne/partnerskie."
+          ]
+        },
+        pool: {
+          title: "Basen i strefa wodna — układ i wnioski z testów",
+          lead: "Zewnętrzna strefa wodna z kaskadą, obiegiem filtracyjno-dezynfekcyjnym oraz testami optyczno-wibracyjnymi.",
+          points: [
+            "<strong>Co robi i co obejmuje:</strong> niecka basenowa, kaskada, obieg z pompą UV 12–15 m³/h, prowadzenie linii niskonapięciowych DC oraz weryfikacja parametrów.",
+            "<strong>Obserwacje z poligonu:</strong> w testach nocnych rejestrowano falowanie powierzchni, przenoszenie drgań na elementy konstrukcji oraz zachowanie wiązek laserowych na wodzie i próbkach.",
+            "<strong>Wnioski:</strong> ujęcia i obserwacje z poligonu traktujemy jako materiał dokumentacyjny z testów terenowych, bez przypisywania im niesprawdzonych twierdzeń."
+          ]
+        },
+        ground: {
+          title: "Baterie gruntowe i zaplecze pomiarowe — opis i wnioski",
+          lead: "Zaplecze elektrochemiczno-pomiarowe oraz ekranowanie stanowisk na poligonie BIOOAZA LAB.",
+          points: [
+            "<strong>Co obejmuje:</strong> eksperymentalne ogniwo/baterie gruntowe, zbiornik Mauzer pełniący rolę klatki Faradaya, czujniki oraz rejestrację sygnałów (m.in. OWON B35T+).",
+            "<strong>Obserwacje z pomiarów:</strong> rejestrujemy logi napięciowe w czasie oraz odczyty w warunkach zewnętrznych/chłodnych, rozróżniając stabilne przebiegi od zmienności lub przerw obwodu.",
+            "<strong>Znaczenie dla projektu:</strong> twarde zaplecze inżynieryjne i dokumentacyjne wspierające wiarygodność techniczną w rozmowach B2B i badawczych."
+          ]
+        }
+      },
+      de: {
+        chair: {
+          title: "Vibroakustischer Sessel — Technik & Testbeobachtungen",
+          lead: "Zentrale Station für niederfrequente vibroakustische Stimulation im Low-/Zero-EMF-Umfeld.",
+          points: [
+            "<strong>Funktion & Aufbau:</strong> Innen- und Testfeld-Stationen (Grottgera 8) mit Schwingungsdämpfung, kupfernem Erdungselement und reproduzierbarem Session-Protokoll.",
+            "<strong>Beobachtungen aus Sessions:</strong> wiederholt wurden deutliche Entspannung und Einschlafen nach Sessions beobachtet (im Testfeld sowie bei längeren Tests) sowie subjektive Rückmeldungen (u. a. Entlastung im Schulterblattbereich und Wunsch länger zu bleiben).",
+            "<strong>Einordnung & Nachweise:</strong> anwendungsbezogene Beobachtungen (kein Medizinprodukt), ergänzt durch <strong>VOR/NACH</strong>-Messungen (OMRON, JUMPER) und EMF-Kontrolle."
+          ]
+        },
+        resonator: {
+          title: "Externes Resonanz- & Vibroakustikmodul — Funktion & Status",
+          lead: "Außenmodul für resonante/vibroakustische Kopplung im Bereich Kaskade und Pool.",
+          points: [
+            "<strong>Funktion:</strong> kontrollierte Schwingungs-/Resonanzkopplung im Außenbereich mit Niedervolt-DC und EMF-Verifikation.",
+            "<strong>Testbeobachtungen:</strong> in Feldversuchen wurden Schwingungsübertragung auf Konstruktionsteile sowie optische Muster/Beugung bei Nacht dokumentiert.",
+            "<strong>Aktueller Status:</strong> derzeit in winterlicher Feldpause (Verstärker entnommen), mit einfacher Wiederinbetriebnahme."
+          ]
+        },
+        sauna: {
+          title: "Vibrosauna — Technik & Einsatzbereich",
+          lead: "Kombination aus Wärmeimpuls und Vibration in Low-EMF-Architektur.",
+          points: [
+            "<strong>Funktion:</strong> Wärme- und Schwingungsstation mit reduziertem EMF-Hintergrund für Wellness, Regeneration und den DACH-Markt.",
+            "<strong>Konstruktionsfazit:</strong> gedämpfte Montage der Aktuatoren, saubere Kabelführung und Feldprüfung sind entscheidend.",
+            "<strong>Marktbezug:</strong> geeignet für B2B-Pilotanlagen, Partnerschaften und Lizenzen."
+          ]
+        },
+        pool: {
+          title: "Pool & Wasserzone — Aufbau & Feldbeobachtungen",
+          lead: "Wasserbereich mit Kaskade, Kreislauf mit UV-Pumpe 12–15 m³/h und optischen/mechanischen Tests.",
+          points: [
+            "<strong>Aufbau:</strong> Becken, Kaskade, Wasserkreislauf mit UV-Pumpe 12–15 m³/h sowie Niedervolt-DC-Leitungen.",
+            "<strong>Feldbeobachtungen:</strong> Nachtaufnahmen zeigten Oberflächenwellen, Schwingungen an Rahmenstrukturen sowie Laserlinien-Verhalten auf Wasser und Proben.",
+            "<strong>Einordnung:</strong> Feld-Dokumentation ohne unbewiesene Heil- oder Wunderbehauptungen."
+          ]
+        },
+        ground: {
+          title: "Bodenzellen & Messtechnik — Aufbau & Fazit",
+          lead: "Messtechnische und Abschirm-Basis am Testfeld BIOOAZA LAB.",
+          points: [
+            "<strong>Umfang:</strong> experimentelle Bodenzellen/Batterien, Mauzer-Tank als Faraday-Käfig, Sensoren und Spannungslogs (u. a. OWON B35T+).",
+            "<strong>Messerkenntnisse:</strong> Erfassung von Spannungsverläufen und Außenwerten mit klarer Trennung zwischen stabilen Phasen, Schwankungen und offenen Kreisen.",
+            "<strong>Nutzen:</strong> sachliche Messbasis für B2B-Gespräche und technische Prüfungen."
+          ]
+        }
+      },
+      en: {
+        chair: {
+          title: "Vibroacoustic chair — engineering overview & test observations",
+          lead: "Primary station for low-frequency vibroacoustic stimulation in a low/zero-EMF environment.",
+          points: [
+            "<strong>Function & setup:</strong> indoor and test-site chairs (Grottgera 8) with vibration damping, a copper grounding element, and a repeatable session protocol.",
+            "<strong>Session observations:</strong> deep relaxation and falling asleep after sessions were repeatedly observed (in outdoor and home tests), alongside subjective comfort reports (including shoulder-blade area ease and staying longer on the chair).",
+            "<strong>Validation & scope:</strong> observational test data (not a medical device), paired with <strong>BEFORE/AFTER</strong> readings (OMRON, JUMPER) and EMF checks."
+          ]
+        },
+        resonator: {
+          title: "Outdoor resonance & vibroacoustic module — role & status",
+          lead: "External resonance/vibroacoustic unit paired with the cascade and pool zone.",
+          points: [
+            "<strong>Function:</strong> controlled resonance/vibration coupling outdoors with low-voltage DC power and EMF verification.",
+            "<strong>Test observations:</strong> field tests captured structural vibration transfer and optical/laser wave patterns at night; only measurable physical effects are cited.",
+            "<strong>Current status:</strong> currently on winter field pause (amplifier pulled for ongoing bench/station work), ready to resume seasonally."
+          ]
+        },
+        sauna: {
+          title: "Vibrosauna — engineering overview & use case",
+          lead: "Thermal stimulus combined with vibration in a low-EMF architecture.",
+          points: [
+            "<strong>Function:</strong> heat and vibration station built for low EMF in wellness, recovery, and PL/DACH applications.",
+            "<strong>Engineering takeaways:</strong> damped actuator mounting, clean wiring, and low field background are key.",
+            "<strong>Commercial fit:</strong> suited for B2B pilots, distribution, and licensing."
+          ]
+        },
+        pool: {
+          title: "Pool & water zone — setup & field observations",
+          lead: "Outdoor water zone with cascade, 12–15 m³/h UV-pump loop, and optical/vibration tests.",
+          points: [
+            "<strong>Setup:</strong> pool basin, cascade, water circulation with 12–15 m³/h UV pump, and low-voltage DC lines.",
+            "<strong>Field observations:</strong> night tests showed surface ripples, frame vibration, and laser-line diffraction across water and samples.",
+            "<strong>Scope:</strong> documented field footage without unverified medical or extraordinary claims."
+          ]
+        },
+        ground: {
+          title: "Ground cells & metrology — setup & takeaways",
+          lead: "Measurement and shielding layer at the BIOOAZA LAB test site.",
+          points: [
+            "<strong>Scope:</strong> experimental ground cells/batteries, Mauzer tank as a Faraday cage, sensors, and voltage logging (e.g., OWON B35T+).",
+            "<strong>Measurement findings:</strong> recording voltage time series and outdoor readings while separating steady baselines from fluctuations or open circuits.",
+            "<strong>Value:</strong> factual measurement baseline supporting B2B and technical due diligence."
+          ]
+        }
+      }
+    };
+
+    const texts = {
+      pl: {
+        badge: "POLIGON B+R GORZÓW WLKP. • TRL 7/8 • OFF-GRID & ZERO-EMF",
+        h1: "Stanowiska wibroakustyczne i układy hybrydowe w środowisku niskiego tła (Zero-EMF)",
+        heroP: "Rozwijamy i testujemy w warunkach poligonowych (ul. Artura Grottgera 8, Gorzów Wielkopolski) stanowiska wibroakustyczne, układ strefy wodnej oraz zaplecze pomiarowe pod kątem wdrożeń B2B, pilotaży i rynków zagranicznych (w tym DACH). Rozwiązania nie stanowią wyrobu medycznego.",
+        cta: "Kontakt dla inwestorów i partnerów",
+        c1t: "Zero-EMF — kontrola tła elektromagnetycznego",
+        c1p: "Niskonapięciowe zasilanie DC, miedziany element uziemiający i wyrównanie potencjałów, ekranowanie w zbiorniku Mauzer (klatka Faradaya) oraz weryfikacja pomiarowa.",
+        c2t: "Off-Grid i zaplecze pomiarowe B+R",
+        c2p: "Praca na stanowiskach wewnętrznych i poligonowych, obieg wody z pompą UV 12–15 m³/h, logi napięciowe oraz protokoły PRZED i PO.",
+        sec1: "01 • Moduły i stanowiska (kliknij moduł, aby zobaczyć szczegóły)",
+        tagChair: "Moduł 1 • Rdzeń", titleChair: "Fotel wibroakustyczny", shortChair: "Stymulacja wibroakustyczna, miedziany element uziemiający i protokół PRZED / PO.",
+        tagRes: "Moduł 2 • Zewnętrzny", titleRes: "Moduł rezonansowo-wibroakustyczny", shortRes: "Sprzężenie z kaskadą/basenem i niskim napięciem DC (pauza zimowa).",
+        tagSauna: "Moduł 3 • Wellness / DACH", titleSauna: "Vibrosauna", shortSauna: "Połączenie bodźca cieplnego i wibracji w architekturze niskiego EMF.",
+        tagPool: "Moduł 4 • Strefa wodna", titlePool: "Basen i strefa wodna", shortPool: "Niecka basenowa, kaskada, obieg z pompą UV 12–15 m³/h i testy optyczne.",
+        tagGround: "Moduł 5 • Zaplecze B+R", titleGround: "Baterie gruntowe i pomiar", shortGround: "Ogniwo gruntowe, bufor/ekranowanie w Mauzerze i logowanie sygnałów.",
+        sec2: "02 • Architektura przestrzenna (układ „U”)",
+        u1t: "Lewe ramię „U” — regeneracja i ciepło", u1p: "Wibrofotele akustyczne, vibrosauna oraz stanowisko pomiarów fizjologicznych PRZED i PO.",
+        u2t: "Prawe ramię „U” — strefa wodna", u2p: "Zewnętrzny moduł rezonansowo-wibroakustyczny, kaskada, basen z pompą UV 12–15 m³/h oraz linie DC.",
+        u3t: "Podstawa „U” — ekranowanie i pomiar", u3p: "Zbiornik Mauzer (klatka Faradaya), czujniki, ogniwo gruntowe oraz porównanie z kosztami i tłem EMF zwykłych obiektów.",
+        sec3: "03 • Metrologia i pomiary PRZED / PO",
+        mp: "Rejestrujemy logi napięć True RMS (OWON B35T+) oraz pomiary PRZED i PO sesji (OMRON: SYS/DIA, tętno; JUMPER: SpO2, tętno, PI%). Wyniki protokołów są w toku wpisywania.",
+        sec4: "04 • Współpraca B2B, licencje i kontakt",
+        b2bp: "Prowadzimy rozmowy w zakresie pilotaży B2B, dystrybucji oraz licencjonowania (rynek krajowy i DACH) z partnerami branżowymi, obiektami wellness i inwestorami."
+      },
+      de: {
+        badge: "F&E-TESTFELD GORZÓW WLKP. • TRL 7/8 • OFF-GRID & ZERO-EMF",
+        h1: "Vibroakustische Stationen & Hybridsysteme im Low-/Zero-EMF-Umfeld",
+        heroP: "Entwicklung und Feldtests in Gorzów Wielkopolski (ul. Artura Grottgera 8): Vibroakustik, Wasserzone und Messtechnik für B2B-Piloten, Partner und den DACH-Markt. Kein Medizinprodukt.",
+        cta: "Kontakt für Investoren & Partner",
+        c1t: "Zero-EMF — Kontrolle elektromagnetischer Felder",
+        c1p: "Niedervolt-DC, kupfernes Erdungselement und Potenzialausgleich, Abschirmung im Mauzer-Tank (Faraday-Käfig) sowie laufende Messprüfung.",
+        c2t: "Off-Grid & F&E-Messtechnik",
+        c2p: "Innen- und Außenstationen, Wasserkreislauf mit UV-Pumpe 12–15 m³/h, Spannungslogs sowie VOR/NACH-Protokolle.",
+        sec1: "01 • Module & Stationen (Modul anklicken für Details)",
+        tagChair: "Modul 1 • Kern", titleChair: "Vibroakustischer Sessel", shortChair: "Vibroakustische Stimulation, Erdungselement und VOR/NACH-Protokoll.",
+        tagRes: "Modul 2 • Außenbereich", titleRes: "Resonanz- & Vibroakustikmodul", shortRes: "Kopplung mit Kaskade/Pool und Niedervolt-DC (Winterpause).",
+        tagSauna: "Modul 3 • Wellness / DACH", titleSauna: "Vibrosauna", shortSauna: "Wärmeimpuls und Vibration in Low-EMF-Architektur.",
+        tagPool: "Modul 4 • Wasserzone", titlePool: "Pool & Wasserzone", shortPool: "Becken, Kaskade, UV-Pumpe 12–15 m³/h und optische Tests.",
+        tagGround: "Modul 5 • F&E-Basis", titleGround: "Bodenzellen & Messung", shortGround: "Bodenzelle, Mauzer-Abschirmung und Signal-Logging.",
+        sec2: "02 • Raumarchitektur („U“-Layout)",
+        u1t: "Linker „U“-Schenkel — Regeneration & Wärme", u1p: "Vibroakustische Sessel, Vibrosauna und Messpunkt für VOR/NACH-Werte.",
+        u2t: "Rechter „U“-Schenkel — Wasserzone", u2p: "Externes Resonanz-/Vibroakustikmodul, Kaskade, Pool mit UV-Pumpe 12–15 m³/h und DC-Leitungen.",
+        u3t: "„U“-Basis — Abschirmung & Messung", u3p: "Mauzer-Tank (Faraday-Käfig), Sensoren, Bodenzelle sowie Vergleich zu Kosten und EMF üblicher Anlagen.",
+        sec3: "03 • Messtechnik & VOR/NACH-Messungen",
+        mp: "Erfassung von True-RMS-Spannungslogs (OWON B35T+) sowie VOR/NACH-Werten (OMRON: SYS/DIA, Puls; JUMPER: SpO2, Puls, PI%). Protokolle werden ergänzt.",
+        sec4: "04 • B2B-Kooperation, Lizenzen & Kontakt",
+        b2bp: "Gespräche zu B2B-Piloten, Vertrieb und Lizenzen (PL & DACH) mit Branchenpartnern, Wellnessbetrieben und Investoren."
+      },
+      en: {
+        badge: "R&D TEST SITE GORZÓW WLKP. • TRL 7/8 • OFF-GRID & ZERO-EMF",
+        h1: "Vibroacoustic stations & hybrid setups in a low/zero-EMF environment",
+        heroP: "Field development and testing in Gorzów Wielkopolski (ul. Artura Grottgera 8) covering vibroacoustics, water-zone setup, and metrology for B2B pilots, partners, and DACH markets. Not a medical device.",
+        cta: "Contact for investors & partners",
+        c1t: "Zero-EMF — electromagnetic background control",
+        c1p: "Low-voltage DC power, copper grounding element and equipotential bonding, Mauzer tank shielding (Faraday cage), and measurement checks.",
+        c2t: "Off-Grid & R&D measurement setup",
+        c2p: "Indoor and outdoor stations, water loop with 12–15 m³/h UV pump, voltage logs, and BEFORE/AFTER protocols.",
+        sec1: "01 • Modules & stations (click a module for details)",
+        tagChair: "Module 1 • Core", titleChair: "Vibroacoustic chair", shortChair: "Vibroacoustic stimulation, copper grounding element, and BEFORE/AFTER protocol.",
+        tagRes: "Module 2 • Outdoor", titleRes: "Resonance & vibroacoustic module", shortRes: "Paired with cascade/pool and low-voltage DC (winter pause).",
+        tagSauna: "Module 3 • Wellness / DACH", titleSauna: "Vibrosauna", shortSauna: "Thermal stimulus combined with vibration in low-EMF setup.",
+        tagPool: "Module 4 • Water zone", titlePool: "Pool & water zone", shortPool: "Pool basin, cascade, 12–15 m³/h UV-pump loop, and optical tests.",
+        tagGround: "Module 5 • R&D base", titleGround: "Ground cells & metrology", shortGround: "Ground cell, Mauzer shielding, and signal logging.",
+        sec2: "02 • Spatial architecture (“U” layout)",
+        u1t: "Left “U” arm — recovery & heat", u1p: "Vibroacoustic chairs, vibrosauna, and BEFORE/AFTER measurement point.",
+        u2t: "Right “U” arm — water zone", u2p: "Outdoor resonance/vibroacoustic module, cascade, pool with 12–15 m³/h UV pump, and DC lines.",
+        u3t: "“U” base — shielding & metrology", u3p: "Mauzer tank (Faraday cage), sensors, ground cell, and comparison with typical facility costs and EMF.",
+        sec3: "03 • Metrology & BEFORE/AFTER readings",
+        mp: "Logging True RMS voltage (OWON B35T+) and BEFORE/AFTER readings (OMRON: SYS/DIA, pulse; JUMPER: SpO2, pulse, PI%). Logs are being populated.",
+        sec4: "04 • B2B partnerships, licensing & contact",
+        b2bp: "Open to B2B pilots, distribution, and licensing discussions (PL & DACH) with industry partners, wellness venues, and investors."
+      }
+    };
+
+    function renderDetail() {
+      const m = (modulesData[currentLang] || modulesData.pl)[currentModule] || modulesData.pl.chair;
+      document.getElementById("detail-title").textContent = m.title;
+      document.getElementById("detail-lead").textContent = m.lead;
+      document.getElementById("detail-points").innerHTML = m.points.map(p => `<li>${p}</li>`).join("");
+      document.querySelectorAll(".mod-card").forEach(el => el.classList.remove("selected"));
+      const activeCard = document.getElementById("card-" + currentModule);
+      if (activeCard) activeCard.classList.add("selected");
+    }
+
+    function selectModule(key) {
+      currentModule = key;
+      renderDetail();
+    }
+
+    function setLang(l) {
+      currentLang = l;
+      const d = texts[l] || texts.pl;
+      document.documentElement.lang = l;
+      document.getElementById("t-badge").textContent = d.badge;
+      document.getElementById("t-h1").textContent = d.h1;
+      document.getElementById("t-hero-p").textContent = d.heroP;
+      document.getElementById("t-cta").textContent = d.cta;
+      document.getElementById("t-c1-t").textContent = d.c1t;
+      document.getElementById("t-c1-p").textContent = d.c1p;
+      document.getElementById("t-c2-t").textContent = d.c2t;
+      document.getElementById("t-c2-p").textContent = d.c2p;
+      document.getElementById("t-sec1").textContent = d.sec1;
+      document.getElementById("tag-chair").textContent = d.tagChair;
+      document.getElementById("title-chair").textContent = d.titleChair;
+      document.getElementById("short-chair").textContent = d.shortChair;
+      document.getElementById("tag-resonator").textContent = d.tagRes;
+      document.getElementById("title-resonator").textContent = d.titleRes;
+      document.getElementById("short-resonator").textContent = d.shortRes;
+      document.getElementById("tag-sauna").textContent = d.tagSauna;
+      document.getElementById("title-sauna").textContent = d.titleSauna;
+      document.getElementById("short-sauna").textContent = d.shortSauna;
+      document.getElementById("tag-pool").textContent = d.tagPool;
+      document.getElementById("title-pool").textContent = d.titlePool;
+      document.getElementById("short-pool").textContent = d.shortPool;
+      document.getElementById("tag-ground").textContent = d.tagGround;
+      document.getElementById("title-ground").textContent = d.titleGround;
+      document.getElementById("short-ground").textContent = d.shortGround;
+      document.getElementById("t-sec2").textContent = d.sec2;
+      document.getElementById("t-u1-t").textContent = d.u1t;
+      document.getElementById("t-u1-p").textContent = d.u1p;
+      document.getElementById("t-u2-t").textContent = d.u2t;
+      document.getElementById("t-u2-p").textContent = d.u2p;
+      document.getElementById("t-u3-t").textContent = d.u3t;
+      document.getElementById("t-u3-p").textContent = d.u3p;
+      document.getElementById("t-sec3").textContent = d.sec3;
+      document.getElementById("t-m-p").textContent = d.mp;
+      document.getElementById("t-sec4").textContent = d.sec4;
+      document.getElementById("t-b2b-p").textContent = d.b2bp;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+      document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add("active");
+      renderDetail();
+    }
+  </script>
 </body>
 </html>
