@@ -3,57 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIOOAZA Sp. z o.o. — biooaza.eu [TRL 7/8 :: AMBER / OFF-GRID / ZERO-EMF]</title>
+  <title>BIOOAZA Sp. z o.o. — biooaza.eu [TRL 7/8 :: OFF-GRID / ZERO-EMF :: PL/DACH]</title>
   <style>
     :root {
       --bg: #070604;
       --panel: #110d08;
       --card: #18120a;
+      --card-alt: #1f170d;
       --text: #fbf4e6;
       --muted: #cbb998;
       --amber: #f59e0b;
       --amber-bright: #fbbf24;
+      --amber-soft: #fde68a;
       --amber-glow: rgba(245, 158, 11, 0.28);
       --border: rgba(245, 158, 11, 0.30);
+      --border-strong: rgba(251, 191, 36, 0.52);
       --ok: #fbbf24;
       --warn: #f87171;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       background:
         radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(217, 119, 6, 0.08), transparent 40%),
         var(--bg);
       color: var(--text);
-      line-height: 1.58;
+      line-height: 1.6;
       overflow-x: hidden;
     }
-    a { color: var(--amber-bright); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+    a {
+      color: var(--amber-bright);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--amber-soft);
+      text-decoration: underline;
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
 
+    /* Nagłówek */
     header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(7, 6, 4, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 6, 4, 0.93);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; min-height: 62px; padding: 8px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 8px 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--text); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
     .brand img {
-      width: 36px; height: 36px; object-fit: cover; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--card);
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
     }
-    .links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+    }
 
-    /* Sekcja HERO z efektem WOW dla logo.jpg i przyciemnionym tłem logo2.jpg */
+    /* Sekcja HERO — tło assets/logo2.jpg + efekt WOW z assets/logo.jpg */
     .hero {
       position: relative;
-      padding: 58px 0 48px;
+      padding: 60px 0 50px;
       border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
@@ -61,7 +105,7 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(7, 6, 4, 0.78) 0%, rgba(7, 6, 4, 0.94) 100%),
+        linear-gradient(180deg, rgba(7, 6, 4, 0.78) 0%, rgba(7, 6, 4, 0.95) 100%),
         url("assets/logo2.jpg");
       background-size: cover;
       background-position: center;
@@ -76,23 +120,26 @@
       gap: 24px;
       align-items: center;
     }
-    @media (min-width: 820px) {
-      .hero-inner { grid-template-columns: 240px 1fr; gap: 32px; }
+    @media (min-width: 840px) {
+      .hero-inner {
+        grid-template-columns: 245px 1fr;
+        gap: 34px;
+      }
     }
     .wow-logo-box {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      border-radius: 20px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(24, 18, 10, 0.75) 75%);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 0 38px var(--amber-glow), inset 0 0 22px rgba(245, 158, 11, 0.16);
+      padding: 14px;
+      border-radius: 22px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(24, 18, 10, 0.82) 75%);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 0 42px var(--amber-glow), inset 0 0 24px rgba(245, 158, 11, 0.16);
     }
     .wow-logo {
       width: 100%;
-      max-width: 210px;
+      max-width: 215px;
       aspect-ratio: 1 / 1;
       object-fit: cover;
       border-radius: 14px;
@@ -100,72 +147,164 @@
       animation: wowPulse 3.6s ease-in-out infinite;
     }
     @keyframes wowPulse {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.35)); }
-      50% { transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.65)); }
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.35));
+      }
+      50% {
+        transform: scale(1.03);
+        filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.68));
+      }
     }
 
     .pill {
-      display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.05em;
-      text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14); border: 1px solid var(--border); color: var(--amber-bright);
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid var(--border);
+      color: var(--amber-bright);
       margin-bottom: 12px;
     }
-    h1 { font-size: clamp(1.5rem, 3.6vw, 2.45rem); line-height: 1.18; margin-bottom: 12px; }
-    h2 { font-size: clamp(1.22rem, 2.5vw, 1.72rem); margin-bottom: 8px; color: var(--amber-bright); }
-    h3 { font-size: 1.06rem; margin-bottom: 6px; color: var(--text); }
-    p { color: var(--muted); margin-bottom: 10px; font-size: 0.9rem; }
+    h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(1.22rem, 2.4vw, 1.72rem);
+      margin-bottom: 8px;
+      color: var(--amber-bright);
+    }
+    h3 {
+      font-size: 1.06rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    p {
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
 
-    section { padding: 42px 0; border-bottom: 1px solid rgba(245, 158, 11, 0.12); }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    section {
+      padding: 44px 0;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.12);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
 
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .card-alt {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
     .photo {
-      width: 100%; height: 195px; object-fit: cover; border-radius: 10px;
-      border: 1px solid rgba(251, 191, 36, 0.18); background: #0d0a06;
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.20);
+      background: #0d0a06;
     }
     .thumb {
-      width: 100%; height: 145px; object-fit: cover; border-radius: 8px;
-      border: 1px solid rgba(251, 191, 36, 0.16); background: #0d0a06;
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.18);
+      background: #0d0a06;
     }
-    .cap { font-size: 0.78rem; color: var(--muted); }
+    .cap {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .note-box {
+      font-size: 0.8rem;
+      color: var(--amber-soft);
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
     .missing-note {
-      font-size: 0.78rem; color: var(--warn);
-      background: rgba(248, 113, 113, 0.12); border: 1px solid rgba(248, 113, 113, 0.35);
-      padding: 8px 10px; border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--warn);
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 8px 10px;
+      border-radius: 8px;
     }
-    ul.spec { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: var(--text); }
-    ul.spec li::before { content: "[+] "; color: var(--amber-bright); font-weight: 800; }
+    ul.spec {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    ul.spec li::before {
+      content: "[+] ";
+      color: var(--amber-bright);
+      font-weight: 800;
+    }
 
-    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    th, td { padding: 11px 13px; border-bottom: 1px solid rgba(245, 158, 11, 0.14); text-align: left; font-size: 0.86rem; }
-    th { background: rgba(245, 158, 11, 0.16); color: var(--amber-bright); }
-    .ok { color: var(--ok); font-weight: 700; }
-
-    label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--amber-bright); margin-bottom: 4px; }
-    input, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: #090704; color: var(--text); font: inherit; font-size: 0.88rem;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 12px;
     }
-    textarea { min-height: 76px; }
-    button {
-      background: var(--amber); color: #140d02; border: none; border-radius: 9px;
-      padding: 10px 15px; font-weight: 800; cursor: pointer; font: inherit; font-size: 0.84rem;
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.14);
+      text-align: left;
+      font-size: 0.85rem;
     }
-    .btn-sec {
-      background: #241a0d; color: var(--amber-bright); border: 1px solid var(--border);
+    th {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber-bright);
     }
-    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    pre {
-      background: #090704; border: 1px dashed var(--border); border-radius: 9px;
-      padding: 12px; font-size: 0.8rem; white-space: pre-wrap; color: #fde68a; margin-top: 8px;
+    .ok {
+      color: var(--ok);
+      font-weight: 700;
     }
-    footer { padding: 28px 0 42px; color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
@@ -178,8 +317,9 @@
       <nav class="links">
         <a href="#filary">[01_FILARY]</a>
         <a href="#pomiary">[02_PRZED_PO]</a>
-        <a href="#architektura">[03_UKLAD_U_I_ZASOBY]</a>
-        <a href="#prompt-box">[04_PROMPT]</a>
+        <a href="#metrologia">[03_METROLOGIA]</a>
+        <a href="#architektura">[04_UKLAD_U_I_ZASOBY]</a>
+        <a href="#prompt-box">[05_PROMPT]</a>
       </nav>
     </div>
   </header>
@@ -193,8 +333,9 @@
         </div>
         <div>
           <span class="pill">[TRL 7/8] [OFF-GRID] [ZERO-EMF] [PL / DACH]</span>
-          <h1>BIOOAZA Sp. z o.o. — &lt;wibrofotele&gt;, &lt;vibrosauna&gt; i &lt;strefa_wodno_rezonansowa&gt;</h1>
-          <p>Poligon badawczo-wdrożeniowy w Gorzowie Wielkopolskim (ul. Artura Grottgera 8): zasilanie {DC}, uziemienie {Cu}, kontrola tła {EMF} oraz powtarzalne pomiary {PRZED i PO}.</p>
+          <h1>BIOOAZA Sp. z o.o. — &lt;wibrofotele&gt;, &lt;vibrosauna&gt; oraz &lt;strefa_wodno_rezonansowa&gt;</h1>
+          <p>Jednostka badawczo-wdrożeniowa w Gorzowie Wielkopolskim (ul. Artura Grottgera 8): zasilanie {DC}, uziemienie {Cu}, kontrola tła {EMF} oraz powtarzalne rejestracje {PRZED i PO}.</p>
+          <p class="note-box">Twardy filtr inżynieryjno-pomiarowy: bez ezoteryki i bajeczek, bez pierścieni tenserowych. Strefa wodna i kaskada w zimowej pauzie terenowej.</p>
           <p><a href="assets/prot1.pdf" target="_blank" rel="noopener">[OPEN :: assets/prot1.pdf — Karta Pomiarowa Sesji #01]</a></p>
         </div>
       </div>
@@ -202,37 +343,40 @@
 
     <section id="filary">
       <div class="wrap">
-        <h2>[01] Trzy główne filary (TRL 7/8)</h2>
-        <p>Twardy filtr inżynieryjno-pomiarowy: {zasilanie DC}, {uziemienie}, {pomiary PRZED i PO}, bez ezoteryki i bez pierścieni tenserowych.</p>
+        <h2>[01] Trzy główne filary wdrożeniowe (TRL 7/8)</h2>
+        <p>Każdy kierunek rozwojowy opiera się na twardych parametrach, zasilaniu niskiego tła / DC oraz weryfikacji pomiarowej dla rynków PL i DACH.</p>
         <div class="grid-3">
           <article class="card">
             <img src="assets/fotel.jpg" alt="Wibrofotel akustyczny" class="photo" data-img="assets/fotel.jpg" />
             <h3>01 :: Wibrofotele akustyczne [assets/fotel.jpg]</h3>
-            <p>Sesja [30 min] w zasilaniu {DC} z uziemieniem i twardą weryfikacją pomiarową {PRZED / PO}.</p>
+            <p>Stanowisko sesyjne [30 min] w zasilaniu {DC} z uziemieniem i pełnym zapisem {PRZED / PO}. Szczegóły konstrukcyjne chronione NDA.</p>
             <ul class="spec">
-              <li>Sesja #01: ciśnienie SYS 117 -&gt; 99 mmHg, DIA 82 -&gt; 71 mmHg</li>
+              <li>Sesja #01: SYS 117 -&gt; 99 mmHg, DIA 82 -&gt; 71 mmHg</li>
               <li>Szybka prezentacja działania na żywo [PL / DACH]</li>
+              <li>Powiązanie z kartą pomiarową <a href="assets/prot1.pdf" target="_blank" rel="noopener">[assets/prot1.pdf]</a></li>
             </ul>
-            <a href="#pomiary">-&gt; Zobacz tabelę pomiarów [PRZED / PO]</a>
+            <a href="#pomiary">-&gt; Przejdź do tabeli pomiarów [PRZED / PO]</a>
           </article>
 
           <article class="card">
             <img src="assets/sauna1.jpg" alt="Vibrosauna" class="photo" data-img="assets/sauna1.jpg" />
             <h3>02 :: Vibrosauna [assets/sauna1.jpg]</h3>
-            <p>Połączenie bodźca cieplnego i wibracji niskiej częstotliwości w architekturze niskiego tła pod wdrożenia B2B i rynek DACH.</p>
+            <p>Połączenie bodźca cieplnego i wibracji niskiej częstotliwości w środowisku niskiego tła EMF, przygotowywane pod pilotaże, licencjonowanie i rynek DACH.</p>
             <ul class="spec">
-              <li>Potencjał wdrożeniowy: wellness, regeneracja, licencje DACH</li>
-              <li>Twarde założenia niskiego tła i zasilania DC</li>
+              <li>Kierunek wdrożeniowy: strefy regeneracji, wellness, B2B</li>
+              <li>Kontrola tła i zasilania w architekturze niskiego napięcia</li>
+              <li>Weryfikacja w warunkach poligonu BIOOAZA</li>
             </ul>
           </article>
 
           <article class="card">
             <img src="assets/basen1.jpg" alt="Strefa wodno-rezonansowa" class="photo" data-img="assets/basen1.jpg" />
             <h3>03 :: Strefa wodno-rezonansowa [assets/basen1.jpg]</h3>
-            <p>Zewnętrzny układ rezonansowy, basen i kaskada (pompa UV 12–15 m³/h) — status: [zimowa pauza terenowa].</p>
+            <p>Układ zewnętrzny [basen / kaskada / pompa UV 12–15 m³/h] oraz próby optyczno-rezonansowe — aktualnie [zimowa pauza terenowa].</p>
             <ul class="spec">
               <li>Ujęcia poligonowe: <a href="assets/basen2.jpg" target="_blank" rel="noopener">[assets/basen2.jpg]</a>, <a href="assets/laser.jpg" target="_blank" rel="noopener">[assets/laser.jpg]</a></li>
-              <li>Moduł rezonansowy i próbki: <a href="assets/kam1.jpg" target="_blank" rel="noopener">[assets/kam1.jpg]</a>, <a href="assets/kubeczki.jpg" target="_blank" rel="noopener">[assets/kubeczki.jpg]</a></li>
+              <li>Moduł i próbki: <a href="assets/kam1.jpg" target="_blank" rel="noopener">[assets/kam1.jpg]</a>, <a href="assets/kubeczki.jpg" target="_blank" rel="noopener">[assets/kubeczki.jpg]</a></li>
+              <li>Zimowa pauza terenowa — bez weryfikacji na mrozie</li>
             </ul>
           </article>
         </div>
@@ -242,7 +386,7 @@
     <section id="pomiary">
       <div class="wrap">
         <h2>[02] Protokół pomiarowy {PRZED / PO} — [Sesja #01 :: 08.12.2026 :: 30 min :: 20 °C]</h2>
-        <p>Stanowisko: wibrofotel akustyczny (DC + uziemienie Cu). Przyrządy: [OMRON Intelli sense], [JUMPER], [OWON B35T+], [WT3122 :: E = 56–109 V/m przy 230 V AC obok, H = 0,00–0,23 µT].</p>
+        <p>Przyrządy pomiarowe: [OMRON Intelli sense], [JUMPER], [OWON B35T+], [WT3122 :: E = 56–109 V/m przy 230 V AC obok, H = 0,00–0,23 µT]. Wniosek: odsunięcie zasilaczy AC od strefy siedziska obniża składową elektryczną E do poziomu tła.</p>
         <table>
           <thead>
             <tr>
@@ -253,8 +397,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>SYS — OMRON</td><td>117 mmHg</td><td>99 mmHg</td><td class="ok">-18 mmHg</td></tr>
-            <tr><td>DIA — OMRON</td><td>82 mmHg</td><td>71 mmHg</td><td class="ok">-11 mmHg</td></tr>
+            <tr><td>SYS — OMRON (Intelli sense)</td><td>117 mmHg</td><td>99 mmHg</td><td class="ok">-18 mmHg</td></tr>
+            <tr><td>DIA — OMRON (Intelli sense)</td><td>82 mmHg</td><td>71 mmHg</td><td class="ok">-11 mmHg</td></tr>
             <tr><td>Tętno — OMRON</td><td>88 ud./min</td><td>87 ud./min</td><td>-1 ud./min</td></tr>
             <tr><td>SpO2 — JUMPER</td><td>99 %</td><td>99 %</td><td>0 %</td></tr>
             <tr><td>PR — JUMPER</td><td>81 bpm</td><td>82 bpm</td><td>+1 bpm</td></tr>
@@ -263,101 +407,35 @@
       </div>
     </section>
 
-    <section id="architektura">
+    <section id="metrologia">
       <div class="wrap">
-        <h2>[03] Układ [U] i dokumentacja z folderu {assets/}</h2>
-        <p>[Lewe_ramie_U :: wibrofotele, vibrosauna] | [Podstawa_U :: zbiornik Mauzer / klatka Faradaya, zasilanie DC, uziemienie, bufor/ogniwo] | [Prawe_ramie_U :: basen, kaskada, moduł rezonansowy].</p>
-
-        <div class="grid-4">
-          <div class="card">
-            <img src="assets/bateria.jpg" alt="Bateria i bufor" class="thumb" data-img="assets/bateria.jpg" />
-            <span class="cap">[assets/bateria.jpg] :: zasilanie / bufor</span>
+        <h2>[03] Metrologia i logi z multimetru [OWON B35T+ / WT3122]</h2>
+        <p>Rejestracje układów i ogniw w zmiennych warunkach temperaturowych — bez sztucznego koloryzowania, z pełnym odniesieniem do warunków pomiarowych.</p>
+        <div class="grid-2">
+          <div class="card-alt">
+            <h3>Parametry temperaturowe i rezystancyjne [OWON B35T+]</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>[METRYKA]</th>
+                  <th>[ZAREJESTROWANA WARTOSC]</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Napięcie bazowe (1–12 °C)</td><td class="ok">303,1–303,6 mV</td></tr>
+                <tr><td>Cykl termiczny</td><td class="ok">346,1–370,9 mV</td></tr>
+                <tr><td>Rezystancja wewnętrzna</td><td class="ok">1925 Ω -&gt; 634 Ω</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="card">
-            <img src="assets/wtab.jpg" alt="Pomiar WTAB" class="thumb" data-img="assets/wtab.jpg" />
-            <span class="cap">[assets/wtab.jpg] :: weryfikacja pomiarowa</span>
-          </div>
-          <div class="card">
-            <img src="assets/basen2.jpg" alt="Basen 2" class="thumb" data-img="assets/basen2.jpg" />
-            <span class="cap">[assets/basen2.jpg] :: strefa zewnętrzna</span>
-          </div>
-          <div class="card">
-            <img src="assets/kam1.jpg" alt="Kamerton / moduł rezonansowy" class="thumb" data-img="assets/kam1.jpg" />
-            <span class="cap">[assets/kam1.jpg] :: moduł rezonansowy</span>
-          </div>
-          <div class="card">
-            <img src="assets/laser.jpg" alt="Optyka laserowa" class="thumb" data-img="assets/laser.jpg" />
-            <span class="cap">[assets/laser.jpg] :: optyka na zbiorniku</span>
-          </div>
-          <div class="card">
-            <img src="assets/kubeczki.jpg" alt="Próbki wody" class="thumb" data-img="assets/kubeczki.jpg" />
-            <span class="cap">[assets/kubeczki.jpg] :: test próbek na wodzie</span>
+          <div class="card-alt">
+            <h3>Kontrola tła i buforowania [WT3122 / DC]</h3>
+            <ul class="spec">
+              <li>Zakres pola magnetycznego H-field: 0,00–0,23 µT (w próbach poligonowych 0,04–0,21 µT)</li>
+              <li>Składowa elektryczna E: 56–109 V/m przy zasilaczach 230 V AC w pobliżu stanowiska</li>
+              <li>Dokument źródłowy: <a href="assets/prot1.pdf" target="_blank" rel="noopener">[assets/prot1.pdf]</a></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
-
-    <section id="prompt-box">
-      <div class="wrap">
-        <h2>[04] Okienko pod nazwą pliku — krótki prompt co z nim zrobić</h2>
-        <div class="card">
-          <label for="fName">[file_name :: nazwa w assets/]</label>
-          <input id="fName" type="text" placeholder="np. fotel.jpg lub sauna1.jpg" />
-          <label for="fCmd" style="margin-top:8px;">[short_prompt :: co zrobić z plikiem lub zawartością]</label>
-          <textarea id="fCmd" placeholder="np. Potwierdź w kafelku i powiąż z wynikami pomiarów PRZED/PO"></textarea>
-          <div class="row-btns">
-            <button type="button" id="bGen">[ZLOZ_PROMPT()]</button>
-            <button type="button" class="btn-sec" id="bCopy">[KOPIUJ()]</button>
-            <button type="button" class="btn-sec" id="bMail">[WYSLIJ_MAIL()]</button>
-          </div>
-          <pre id="pOut">{ entity: "BIOOAZA Sp. z o.o.", capital: "5 000 zł", file: "assets/fotel.jpg", prompt: "Potwierdź w kafelku Wibrofotele akustyczne i powiąż z sesją #01 PRZED/PO." }</pre>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <strong>BIOOAZA Sp. z o.o.</strong> // ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski //
-      KRS: 0001275359 // NIP: 5993318938 // Kapitał zakładowy: 5 000 zł //
-      <a href="mailto:kadziewiczpawel@gmail.com">kadziewiczpawel@gmail.com</a>
-    </div>
-  </footer>
-
-  <script>
-    document.querySelectorAll("img[data-img]").forEach(function (img) {
-      img.addEventListener("error", function () {
-        if (img.dataset.done) return;
-        img.dataset.done = "1";
-        const note = document.createElement("div");
-        note.className = "missing-note";
-        note.textContent = "[ERR_404] Brak pliku: " + img.getAttribute("data-img");
-        img.insertAdjacentElement("afterend", note);
-        img.style.display = "none";
-      });
-    });
-
-    const fName = document.getElementById("fName");
-    const fCmd = document.getElementById("fCmd");
-    const pOut = document.getElementById("pOut");
-
-    function makePrompt() {
-      const n = (fName.value || "assets/fotel.jpg").trim();
-      const c = (fCmd.value || "Przypisz plik do właściwego kafelka i zaktualizuj opis").trim();
-      const txt = '{ entity: "BIOOAZA Sp. z o.o.", capital: "5 000 zł", file: "' + n + '", prompt: "' + c + '" }';
-      pOut.textContent = txt;
-      return txt;
-    }
-
-    document.getElementById("bGen").addEventListener("click", makePrompt);
-    document.getElementById("bCopy").addEventListener("click", function () {
-      const txt = makePrompt();
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
-    });
-    document.getElementById("bMail").addEventListener("click", function () {
-      const txt = encodeURIComponent(makePrompt());
-      window.location.href = "mailto:kadziewiczpawel@gmail.com?subject=" + encodeURIComponent("[BIOOAZA.EU] Prompt") + "&body=" + txt;
-    });
-  </script>
-</body>
-</html>
