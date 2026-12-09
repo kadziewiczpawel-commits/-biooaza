@@ -439,3 +439,124 @@
         </div>
       </div>
     </section>
+    <section id="architektura">
+      <div class="wrap">
+        <h2>[04] Układ [U] i komplet zasobów z folderu {assets/}</h2>
+        <p>[Lewe_ramie_U :: wibrofotele, vibrosauna] | [Podstawa_U :: zbiornik Mauzer / klatka Faradaya, zasilanie DC, uziemienie, bufor/ogniwo] | [Prawe_ramie_U :: basen, kaskada, moduł rezonansowy].</p>
+        <div class="grid-4">
+          <div class="card">
+            <img src="assets/logo.jpg" alt="Logo główne" class="thumb" data-img="assets/logo.jpg" />
+            <span class="cap">[assets/logo.jpg] :: logo główne / hero</span>
+          </div>
+          <div class="card">
+            <img src="assets/logo2.jpg" alt="Tło logo2" class="thumb" data-img="assets/logo2.jpg" />
+            <span class="cap">[assets/logo2.jpg] :: tło sekcji hero</span>
+          </div>
+          <div class="card">
+            <img src="assets/fotel.jpg" alt="Wibrofotel" class="thumb" data-img="assets/fotel.jpg" />
+            <span class="cap">[assets/fotel.jpg] :: stanowisko fotelowe</span>
+          </div>
+          <div class="card">
+            <img src="assets/sauna1.jpg" alt="Vibrosauna" class="thumb" data-img="assets/sauna1.jpg" />
+            <span class="cap">[assets/sauna1.jpg] :: vibrosauna</span>
+          </div>
+          <div class="card">
+            <img src="assets/basen1.jpg" alt="Basen 1" class="thumb" data-img="assets/basen1.jpg" />
+            <span class="cap">[assets/basen1.jpg] :: basen / strefa wodna</span>
+          </div>
+          <div class="card">
+            <img src="assets/basen2.jpg" alt="Basen 2" class="thumb" data-img="assets/basen2.jpg" />
+            <span class="cap">[assets/basen2.jpg] :: ujęcie terenowe</span>
+          </div>
+          <div class="card">
+            <img src="assets/bateria.jpg" alt="Bateria / bufor" class="thumb" data-img="assets/bateria.jpg" />
+            <span class="cap">[assets/bateria.jpg] :: zasilanie / bufor</span>
+          </div>
+          <div class="card">
+            <img src="assets/wtab.jpg" alt="Pomiar WTAB" class="thumb" data-img="assets/wtab.jpg" />
+            <span class="cap">[assets/wtab.jpg] :: weryfikacja pomiarowa</span>
+          </div>
+          <div class="card">
+            <img src="assets/kam1.jpg" alt="Moduł rezonansowy" class="thumb" data-img="assets/kam1.jpg" />
+            <span class="cap">[assets/kam1.jpg] :: moduł rezonansowy</span>
+          </div>
+          <div class="card">
+            <img src="assets/laser.jpg" alt="Optyka laserowa" class="thumb" data-img="assets/laser.jpg" />
+            <span class="cap">[assets/laser.jpg] :: optyka na zbiorniku</span>
+          </div>
+          <div class="card">
+            <img src="assets/kubeczki.jpg" alt="Próbki na wodzie" class="thumb" data-img="assets/kubeczki.jpg" />
+            <span class="cap">[assets/kubeczki.jpg] :: test próbek</span>
+          </div>
+          <div class="card">
+            <span class="cap">[assets/prot1.pdf] :: karta pomiarowa sesji #01</span>
+            <a href="assets/prot1.pdf" target="_blank" rel="noopener">[OPEN :: assets/prot1.pdf]</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prompt-box">
+      <div class="wrap">
+        <h2>[05] Okienko pod nazwą pliku — krótki prompt co z nim zrobić</h2>
+        <div class="card">
+          <label for="fName">[file_name :: nazwa w assets/]</label>
+          <input id="fName" type="text" placeholder="np. fotel.jpg lub sauna1.jpg" />
+          <label for="fCmd" style="margin-top:8px;">[short_prompt :: co zrobić z plikiem lub zawartością]</label>
+          <textarea id="fCmd" placeholder="np. Potwierdź w kafelku i powiąż z wynikami pomiarów PRZED/PO"></textarea>
+          <div class="row-btns">
+            <button type="button" id="bGen">[ZLOZ_PROMPT()]</button>
+            <button type="button" class="btn-sec" id="bCopy">[KOPIUJ()]</button>
+            <button type="button" class="btn-sec" id="bMail">[WYSLIJ_MAIL()]</button>
+          </div>
+          <pre id="pOut">{ entity: "BIOOAZA Sp. z o.o.", capital: "5 000 zł", file: "assets/fotel.jpg", prompt: "Potwierdź w kafelku Wibrofotele akustyczne i powiąż z sesją #01 PRZED/PO." }</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>BIOOAZA Sp. z o.o.</strong> // ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski //
+      KRS: 0001275359 // NIP: 5993318938 // Kapitał zakładowy: 5 000 zł //
+      <a href="mailto:kontakt@biooaza.eu">kontakt@biooaza.eu</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll("img[data-img]").forEach(function (img) {
+      img.addEventListener("error", function () {
+        if (img.dataset.done) return;
+        img.dataset.done = "1";
+        const note = document.createElement("div");
+        note.className = "missing-note";
+        note.textContent = "[ERR_404] Brak pliku: " + img.getAttribute("data-img");
+        img.insertAdjacentElement("afterend", note);
+        img.style.display = "none";
+      });
+    });
+
+    const fName = document.getElementById("fName");
+    const fCmd = document.getElementById("fCmd");
+    const pOut = document.getElementById("pOut");
+
+    function makePrompt() {
+      const n = (fName.value || "assets/fotel.jpg").trim();
+      const c = (fCmd.value || "Przypisz plik do właściwego kafelka i zaktualizuj opis").trim();
+      const txt = '{ entity: "BIOOAZA Sp. z o.o.", capital: "5 000 zł", file: "' + n + '", prompt: "' + c + '" }';
+      pOut.textContent = txt;
+      return txt;
+    }
+
+    document.getElementById("bGen").addEventListener("click", makePrompt);
+    document.getElementById("bCopy").addEventListener("click", function () {
+      const txt = makePrompt();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+    });
+    document.getElementById("bMail").addEventListener("click", function () {
+      const txt = encodeURIComponent(makePrompt());
+      window.location.href = "mailto:kontakt@biooaza.eu?subject=" + encodeURIComponent("[BIOOAZA.EU] Prompt") + "&body=" + txt;
+    });
+  </script>
+</body>
+</html>
