@@ -3,146 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIOOAZA LAB</title>
+  <title>BIOOAZA LAB — TRL 7/8 • Zero-EMF & Off-Grid</title>
   <style>
-    * { box-sizing: border-box; text-align: center; }
+    * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; color: #eef6f4;
-      background: #05090c; font-family: system-ui, sans-serif; overflow-x: hidden;
+      margin: 0;
+      min-height: 100vh;
+      background: #05090c;
+      color: #eef6f4;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
     }
-    .bg-wow {
-      position: fixed; inset: -8%; z-index: -1; pointer-events: none;
-      background: radial-gradient(circle, rgba(45,212,191,.2), rgba(5,9,12,.92) 70%),
-        url("assets/ogo2.jpg") center/cover no-repeat;
-      animation: spinPulse 20s linear infinite alternate; opacity: .65;
+    .bg-old-logo {
+      position: fixed;
+      inset: -6%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(45, 212, 191, 0.18), rgba(5, 9, 12, 0.94) 72%),
+        url("assets/ogo.jpg") center / cover no-repeat;
+      opacity: 0.45;
+      filter: blur(1px) saturate(1.15);
     }
-    @keyframes spinPulse {
-      from { transform: scale(1) rotate(0deg); }
-      to { transform: scale(1.08) rotate(8deg); }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 14px 40px; }
-    .hero {
-      padding: 28px 16px; border-radius: 16px; margin-bottom: 18px;
-      background: rgba(7,15,20,.82); border: 1px solid rgba(45,212,191,.35);
+    header.hero {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 20px;
+      background: rgba(7, 15, 20, 0.86);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      margin-bottom: 30px;
     }
-    .hero img {
-      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
-      border: 2px solid #2dd4bf; box-shadow: 0 0 32px rgba(45,212,191,.45);
+    header.hero img {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #2dd4bf;
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.42);
     }
-    h1 { margin: 12px 0 6px; font-size: 1.7rem; }
-    .hero p { margin: 0 auto; max-width: 600px; color: #bfd4d0; font-size: .95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .card {
-      padding: 14px; border-radius: 14px; cursor: pointer;
-      background: rgba(7,15,20,.85); border: 1px solid rgba(45,212,191,.28);
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
     }
-    .card.wide { grid-column: 1 / -1; border-color: #2dd4bf; }
-    .card img.main { width: 100%; height: 190px; object-fit: cover; border-radius: 10px; }
-    .card h2 { margin: 10px 0 4px; font-size: 1.1rem; color: #2dd4bf; }
-    .card p { margin: 0 auto; max-width: 680px; color: #d4e5e1; font-size: .9rem; }
-    .more { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(45,212,191,.2); }
-    .card.open .more { display: block; }
-    table { width: 100%; max-width: 520px; margin: 8px auto; border-collapse: collapse; font-size: .85rem; }
-    th, td { padding: 5px; border-bottom: 1px solid rgba(45,212,191,.2); }
-    .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
-    .gallery img { width: 110px; height: 80px; object-fit: cover; border-radius: 6px; }
-    footer {
-      margin-top: 20px; padding: 14px; border-radius: 12px;
-      background: rgba(7,15,20,.85); border: 1px solid rgba(45,212,191,.25);
-      font-size: .82rem; color: #a7beb9;
+    header.hero h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.6rem, 3.8vw, 2.15rem);
+      line-height: 1.2;
     }
+    header.hero p {
+      margin: 0 auto 14px;
+      max-width: 680px;
+      color: #c6dcd8;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .stats span {
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: #d9f3ee;
+      background: rgba(13, 28, 35, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+    }
+
+    .block {
+      padding: 24px 18px;
+      border-radius: 18px;
+      background: rgba(7, 15, 20, 0.82);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+      margin-bottom: 22px;
+    }
+    .strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .shot {
+      flex: 1 1 210px;
+      max-width: 280px;
+    }
+    .shot:nth-child(odd) { margin-top: 0; }
+    .shot:nth-child(even) { margin-top: 26px; }
+    .shot img {
+      width: 100%;
+      height: 142px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      background: #0a1419;
+    }
+    .cap {
+      margin-top: 6px;
+      font-size: 0.77rem;
+      color: #a2bcb7;
+      text-align: center;
+    }
+
+    .text-col {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .text-col h2 {
+      margin: 0 0 8px;
+      font-size: 1.22rem;
+      color: #2dd4bf;
+    }
+    .text-col p {
+      margin: 0 0 10px;
+      color: #dcebe8;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .nda-real-note {
+      margin: 10px 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(45, 212, 191, 0.08);
+      border-left: 3px solid #2dd4bf;
+      color: #e6f6f3;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    table {
+      width: 100%;
+      max-width: 580px;
+      border-collapse: collapse;
+      margin: 10px 0 8px;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+      text-align: left;
+    }
+    th { color: #2dd4bf; }
     a { color: #2dd4bf; }
+
+    footer.company-footer {
+      margin-top: 28px;
+      padding: 18px 16px;
+      border-radius: 14px;
+      background: rgba(7, 15, 20, 0.9);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      text-align: center;
+      font-size: 0.84rem;
+      color: #b4c9c5;
+      line-height: 1.55;
+    }
+    footer.company-footer strong { color: #eef6f4; }
+
+    @media (max-width: 640px) {
+      .shot { max-width: 100%; flex-basis: 100%; }
+      .shot:nth-child(even) { margin-top: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="bg-wow"></div>
-  <div class="wrap">
-    <section class="hero">
-      <img src="assets/ogo.jpg" alt="Logo" />
+  <div class="bg-old-logo" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="hero">
+      <img src="assets/ogo2.jpg" alt="BIOOAZA LAB" />
+      <div><span class="badge">TRL 7/8 • ZERO-EMF & OFF-GRID • PL / DACH</span></div>
       <h1>BIOOAZA LAB</h1>
-      <p>TRL 7/8 • Zero-EMF & Off-Grid • Realne ujęcia z poligonu (bez AI)</p>
+      <p>Poligon badawczo-wdrożeniowy i architektura w układzie „U” na ul. Artura Grottgera 8 w Gorzowie Wielkopolskim — niskie pola EMF, weryfikacja PRZED/PO oraz autonomiczne systemy off-grid.</p>
+      <div class="stats">
+        <span>H-field: 0,04–0,21 µT</span>
+        <span>SYS/DIA: 117/82 → 99/71 mmHg</span>
+        <span>Ogniwa Cu–Zn: 303–370,9 mV</span>
+        <span>Testy terenowe do -3 °C</span>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="strip">
+        <div class="shot">
+          <img src="assets/otel.jpg" alt="Stanowisko osłonięte pod NDA" />
+          <div class="cap">Stanowisko pod ochroną NDA</div>
+        </div>
+        <div class="shot">
+          <img src="assets/wtab.jpg" alt="Pomiar pola na stanowisku" />
+          <div class="cap">Weryfikacja pola elektromagnetycznego</div>
+        </div>
+      </div>
+      <div class="text-col">
+        <h2>Stanowisko wibroakustyczne (NDA • kierunek Zero-Gravity)</h2>
+        <p>Stanowisko w trakcie dopracowywania i objęte ochroną NDA — bryła osłonięta płachtą, weryfikacja ergonomii w kierunku Zero-Gravity oraz rejestracja parametrów PRZED i PO sesji w środowisku niskiego tła EMF.</p>
+        <div class="nda-real-note">
+          <strong>Ochrona NDA i autentyczność materiału:</strong> Żadne z prezentowanych zdjęć nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz <strong>BIOOAZING LIVING LAB</strong>.
+        </div>
+        <table>
+          <tr><th>Parametr (Sesja #01, 30 min, 20 °C)</th><th>PRZED</th><th>PO</th></tr>
+          <tr><td>Ciśnienie krwi SYS / DIA [mmHg]</td><td>117 / 82</td><td>99 / 71</td></tr>
+          <tr><td>Tętno [bpm] / SpO2 [%]</td><td>88/81 • 99%</td><td>87/82 • 99%</td></tr>
+          <tr><td>Pole H-field w strefie stanowiska</td><td>&lt; 0,40 µT próg</td><td>0,04–0,21 µT</td></tr>
+        </table>
+        <a href="assets/rot1.pdf" target="_blank" rel="noopener">Karta pomiarowa rot1.pdf</a>
+      </div>
     </section>
 
-    <main class="grid">
-      <article class="card wide" onclick="this.classList.toggle('open')">
-        <img class="main" src="assets/otel.jpg" alt="Fotel" />
-        <h2>1. Fotel wibroakustyczny (NDA)</h2>
-        <p>Bryła fotela osłonięta w ramach NDA, pomiar PRZED / PO i uziemienie DC.</p>
-        <div class="more" onclick="event.stopPropagation()">
-          <p>Sesja #01 (08.12.2026): ciśnienie 117/82 → 99/71 mmHg, tętno 88/81 → 87/82, SpO2 99%.</p>
-          <table>
-            <tr><th>Pomiar</th><th>PRZED</th><th>PO</th></tr>
-            <tr><td>SYS / DIA</td><td>117 / 82</td><td>99 / 71</td></tr>
-            <tr><td>Tętno / SpO2</td><td>88/81 • 99%</td><td>87/82 • 99%</td></tr>
-          </table>
-          <a href="assets/rot1.pdf" target="_blank">Karta pomiarowa rot1.pdf</a>
-          <div class="gallery">
-            <img src="assets/otel.jpg" alt="" />
-            <img src="assets/wtab.jpg" alt="" />
-          </div>
+    <section class="block">
+      <div class="strip">
+        <div class="shot">
+          <img src="assets/asen1.jpg" alt="Basen i kaskada na poligonie" />
+          <div class="cap">Basen i kaskada — ujęcie 1</div>
         </div>
-      </article>
-
-      <article class="card" onclick="this.classList.toggle('open')">
-        <img class="main" src="assets/asen1.jpg" alt="Basen" />
-        <h2>2. Basen i rezonans</h2>
-        <p>Prawdziwe zdjęcie z poligonu (nie AI) — strefa wodna i kaskada.</p>
-        <div class="more" onclick="event.stopPropagation()">
-          <p>Realne ujęcia z ogrodu i strefy wodnej na zasilaniu DC.</p>
-          <div class="gallery">
-            <img src="assets/asen1.jpg" alt="" />
-            <img src="assets/asen2.jpg" alt="" />
-            <img src="assets/asen3.jpg" alt="" />
-            <img src="assets/am1.jpg" alt="" />
-            <img src="assets/am2.jpg" alt="" />
-          </div>
+        <div class="shot">
+          <img src="assets/asen3.jpg" alt="Basen w planie ogólnym" />
+          <div class="cap">Strefa wodna — ujęcie 2</div>
         </div>
-      </article>
-
-      <article class="card" onclick="this.classList.toggle('open')">
-        <img class="main" src="assets/auna1.jpg" alt="Vibrosauna" />
-        <h2>3. Vibrosauna</h2>
-        <p>Ciepło i drgania w niskim tle EMF pod rynki PL i DACH.</p>
-        <div class="more" onclick="event.stopPropagation()">
-          <p>Konfiguracja regeneracyjna i pilotażowa B2B.</p>
-          <div class="gallery">
-            <img src="assets/auna1.jpg" alt="" />
-            <img src="assets/auna2.jpg" alt="" />
-          </div>
+        <div class="shot">
+          <img src="assets/am1.jpg" alt="Element układu cewkowego / moduł" />
+          <div class="cap">Moduł / cewka w układzie</div>
         </div>
-      </article>
+      </div>
+      <div class="text-col">
+        <h2>Basen 15 m³, kaskada i elementy rezonansowe</h2>
+        <p>Prawdziwe ujęcia z poligonu w zabudowie „U” (bez grafiki AI): basen 15 m³ i kaskada pracujące bez chloru oraz elementy układu cewkowego i ogrodowego, testowane pod kątem stabilności i odporności w niskich temperaturach (do -3 °C / odczuwalna -8 °C).</p>
+      </div>
+    </section>
 
-      <article class="card" onclick="this.classList.toggle('open')">
-        <img class="main" src="assets/aser.jpg" alt="Pomiary" />
-        <h2>4. Pomiary i próby</h2>
-        <p>Optyka, próby wodne oraz logi z aparatury pomiarowej.</p>
-        <div class="more" onclick="event.stopPropagation()">
-          <p>Weryfikacja terenowa z poligonu na Grottgera 8.</p>
-          <div class="gallery">
-            <img src="assets/aser.jpg" alt="" />
-            <img src="assets/ubeczki.jpg" alt="" />
-            <img src="assets/ubeczki1.jpg" alt="" />
-            <img src="assets/wt1.jpg" alt="" />
-          </div>
+    <section class="block">
+      <div class="strip">
+        <div class="shot">
+          <img src="assets/auna1.jpg" alt="Vibrosauna ujęcie 1" />
+          <div class="cap">Vibrosauna — stanowisko cieplne</div>
         </div>
-      </article>
-
-      <article class="card" onclick="this.classList.toggle('open')">
-        <img class="main" src="assets/ateria.jpg" alt="B2B" />
-        <h2>5. Off-Grid i B2B</h2>
-        <p>Zaplecze zasilania, licencje i współpraca inwestorska.</p>
-        <div class="more" onclick="event.stopPropagation()">
-          <p>Pilotaże B2B, licencjonowanie oraz kierunek PL / DACH.</p>
-          <div class="gallery">
-            <img src="assets/ateria.jpg" alt="" />
-            <img src="assets/ole.jpg" alt="" />
-          </div>
+        <div class="shot">
+          <img src="assets/auna2.jpg" alt="Vibrosauna ujęcie 2" />
+          <div class="cap">Strefa regeneracji i temperatury</div>
         </div>
-      </article>
-    </main>
+      </div>
+      <div class="text-col">
+        <h2>Vibrosauna i regeneracja B2B / DACH</h2>
+        <p>Połączenie bodźca cieplnego i stymulacji wibracyjnej w środowisku niskiego EMF, rozwijane pod kątem pilotaży wdrożeniowych, licencjonowania oraz współpracy z partnerami na rynkach Polski i krajów DACH.</p>
+      </div>
+    </section>
 
-    <footer>
-      BIOOAZA Sp. z o.o. • ul. Artura Grottgera 8, Gorzów Wlkp. • KRS 0001275359 • NIP 5993318938
+    <section class="block">
+      <div class="strip">
+        <div class="shot">
+          <img src="assets/aser.jpg" alt="Weryfikacja wiązką laserową" />
+          <div class="cap">Pomiar optyczny</div>
+        </div>
+        <div class="shot">
+          <img src="assets/wt1.jpg" alt="Pomiar aparatury terenowej" />
+          <div class="cap">Odczyt z aparatury</div>
+        </div>
+        <div class="shot">
+          <img src="assets/ole.jpg" alt="Obserwacja wiązki w ośrodku" />
+          <div class="cap">Weryfikacja pola / wiązki</div>
+        </div>
+      </div>
+      <div class="text-col">
+        <h2>Pomiary OWON B35T+, optyka i architektura off-grid</h2>
+        <p>Logi z multimetru OWON B35T+ dla układów gruntowo-solnych: stabilne napięcie bazowe 303,1–303,6 mV (1–12 °C), zakres 346,1–370,9 mV w cyklu termicznym oraz spadek rezystancji wewnętrznej z 1925 Ω do 634 Ω. Całość rozwijana wokół niskonapięciowej architektury, ochrony EMF oraz współpracy B2B i badawczej.</p>
+      </div>
+    </section>
+
+    <footer class="company-footer">
+      <div><strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski</div>
+      <div>KRS: 0001275359 • NIP: 5993318938 • TRL 7/8 • Zero-EMF &amp; Off-Grid • PL / DACH</div>
+      <div><a href="mailto:kontakt@biooaza.eu">kontakt@biooaza.eu</a> • © 2026 BIOOAZA Sp. z o.o.</div>
     </footer>
   </div>
 </body>
