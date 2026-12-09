@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #04080b;
-      --card: rgba(7, 16, 22, 0.9);
-      --card-sub: rgba(11, 24, 32, 0.86);
+      --card: rgba(7, 16, 22, 0.92);
+      --card-sub: rgba(11, 24, 32, 0.88);
       --text: #eef8f6;
       --muted: #a7c4be;
       --accent: #2dd4bf;
@@ -18,8 +18,13 @@
       --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -155,4 +160,282 @@
     .tile p {
       margin: 0 0 10px;
       color: #dfeeeb;
-      font-
+      font-size: 0.93rem;
+    }
+
+    .nda {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(45, 212, 191, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 0.86rem;
+    }
+
+    .real-note {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--card-sub);
+      border: 1px solid var(--line-soft);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+    }
+
+    th,
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+    }
+
+    th {
+      color: var(--accent);
+    }
+
+    details {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-sub);
+      border: 1px solid var(--line-soft);
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    details[open] summary {
+      margin-bottom: 8px;
+    }
+
+    ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: #d6ebe6;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .f-mono {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #c5e0db;
+    }
+
+    footer a {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="grid-layer" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-logo">
+        <img src="assets/ogo.jpg" alt="BIOOAZA LAB" />
+      </div>
+      <div>
+        <span class="badge">TRL 7/8 • ZERO-EMF &amp; OFF-GRID • PL / DACH</span>
+      </div>
+      <h1>BIOOAZA LAB — Protokoły i Układy Badawcze</h1>
+      <p>
+        Jednostka badawczo-wdrożeniowa BIOOAZA Sp. z o.o. — pięć obszarów pomiarowych i
+        wdrożeniowych: fotel flagowy (NDA), basen bez chemii, vibrosauna, ogniwa pomiarowe oraz
+        maszt wibroakustyczny.
+      </p>
+    </header>
+
+    <main class="tiles">
+      <!-- 1. FOTEL FLAGOWY -->
+      <article class="tile">
+        <div class="tile-num">01 // ELEMENT FLAGOWY • NDA</div>
+        <h2>Fotel wibroakustyczny (kierunek Zero-Gravity)</h2>
+        <div class="tile-photo">
+          <img src="assets/otel.jpg" alt="Fotel wibroakustyczny objęty NDA" />
+        </div>
+        <p>
+          Stanowisko flagowe w trakcie dopracowywania pod kątem ergonomii Zero-Gravity oraz
+          powtarzalności rejestracji PRZED i PO w środowisku niskiego pola elektromagnetycznego.
+        </p>
+        <div class="nda">
+          <strong>Ochrona NDA:</strong> Szczegóły konstrukcyjne oraz budowa stanowiska podlegają NDA i nie są ujawniane.
+        </div>
+        <div class="real-note">
+          Żadne zdjęcie nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz BIOOAZING LIVING LAB.
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Pomiar (Sesja #01, 30 min, 20 °C)</th>
+              <th>PRZED</th>
+              <th>PO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ciśnienie SYS / DIA [mmHg]</td>
+              <td>117 / 82</td>
+              <td>99 / 71</td>
+            </tr>
+            <tr>
+              <td>Tętno [bpm] / SpO2 [%]</td>
+              <td>88/81 • 99%</td>
+              <td>87/82 • 99%</td>
+            </tr>
+            <tr>
+              <td>Pole H-field (próg &lt; 0,40 µT)</td>
+              <td>&lt; 0,40 µT</td>
+              <td>0,04–0,21 µT</td>
+            </tr>
+          </tbody>
+        </table>
+        <details>
+          <summary>Protokół rejestracji i weryfikacja tła</summary>
+          <ul>
+            <li>Porównanie parametrów fizjologicznych PRZED oraz PO sesji 30-minutowej przy 20 °C.</li>
+            <li>Weryfikacja niskiego tła pola magnetycznego H-field w warunkach testowych.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 2. BASEN -->
+      <article class="tile">
+        <div class="tile-num">02 // UKŁAD WODNY 15 M³</div>
+        <h2>Basen bez chemii i testy terenowe</h2>
+        <div class="tile-photo">
+          <img src="assets/asen1.jpg" alt="Basen 15 m3" />
+        </div>
+        <p>
+          Prawdziwe ujęcie basenu 15 m³ pracującego bez chloru — obserwacja pracy obiegu oraz
+          testy w niskich temperaturach (do -3 °C / odczuwalna -8 °C).
+        </p>
+        <div class="real-note">
+          Żadne zdjęcie nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz BIOOAZING LIVING LAB.
+        </div>
+        <details>
+          <summary>Parametry układu wodnego</summary>
+          <ul>
+            <li>Objętość 15 m³ w obiegu bez użycia chloru.</li>
+            <li>Testy terenowe w niskich temperaturach do -3 °C (odczuwalna -8 °C).</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 3. VIBROSAUNA -->
+      <article class="tile">
+        <div class="tile-num">03 // REGENERACJA CIEPLNO-WIBRACYJNA</div>
+        <h2>Vibrosauna (niskie EMF • PL / DACH)</h2>
+        <div class="tile-photo">
+          <img src="assets/auna2.jpg" alt="Vibrosauna" />
+        </div>
+        <p>
+          Połączenie bodźca cieplnego i stymulacji wibracyjnej w środowisku niskiego EMF, rozwijane
+          pod pilotaże wdrożeniowe, licencjonowanie oraz współpracę na rynkach Polski i krajów DACH.
+        </p>
+        <div class="real-note">
+          Żadne zdjęcie nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz BIOOAZING LIVING LAB.
+        </div>
+        <details>
+          <summary>Zakres zastosowań i kierunek wdrożeniowy</summary>
+          <ul>
+            <li>Praca w środowisku o obniżonym poziomie pola elektromagnetycznego.</li>
+            <li>Przygotowanie pod pilotaże oraz partnerstwa na rynkach PL i DACH.</li>
+          </ul>
+        </details>
+      </article>
+
+      <!-- 4. OGNIWA / POMIARY -->
+      <article class="tile">
+        <div class="tile-num">04 // OGNIWA POMIAROWE • OWON B35T+</div>
+        <h2>Układy pomiarowe i logi z multimetru</h2>
+        <div class="tile-photo">
+          <img src="assets/am1.jpg" alt="Układ pomiarowy i moduł" />
+        </div>
+        <p>
+          Pomiary układów rejestrowane multimetrem OWON B35T+ w zmiennych warunkach temperaturowych.
+        </p>
+        <div class="real-note">
+          Żadne zdjęcie nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz BIOOAZING LIVING LAB.
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Metryka (OWON B35T+)</th>
+              <th>Wartość</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Napięcie bazowe (1–12 °C)</td>
+              <td>303,1–303,6 mV</td>
+            </tr>
+            <tr>
+              <td>Cykl termiczny</td>
+              <td>346,1–370,9 mV</td>
+            </tr>
+            <tr>
+              <td>Rezystancja wewnętrzna</td>
+              <td>1925 Ω → 634 Ω</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- 5. MASZT WIBROAKUSTYCZNY -->
+      <article class="tile">
+        <div class="tile-num">05 // UKŁAD REZONANSOWY</div>
+        <h2>Maszt wibroakustyczny</h2>
+        <div class="tile-photo">
+          <img src="assets/ateria.jpg" alt="Maszt wibroakustyczny i infrastruktura" />
+        </div>
+        <p>
+          Maszt wibroakustyczny / układ rezonansowy weryfikowany w warunkach niskiego pola
+          magnetycznego (H-field 0,04–0,21 µT) oraz niskonapięciowej architektury off-grid.
+        </p>
+        <div class="real-note">
+          Żadne zdjęcie nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz BIOOAZING LIVING LAB.
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div><strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski</div>
+      <div class="f-mono">
+        KRS: 0001275359 • NIP: 5993318938 • Kapitał zakładowy: 5 000 zł • TRL 7/8 • Zero-EMF &amp; Off-Grid • PL / DACH
+      </div>
+      <div class="f-mono">
+        Kontakt: <a href="mailto:kontakt@biooaza.eu">kontakt@biooaza.eu</a> • © 2026 BIOOAZA Sp. z o.o.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
