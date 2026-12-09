@@ -1,0 +1,13 @@
+Zbuduj stronę wizytówkę BIOOAZA LAB (BIOOAZA Sp. z o.o., ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski, KRS 0001275359, NIP 5993318938) na poziomie gotowości technologicznej TRL 7/8, w ciemnym motywie z akcentem szmaragdowym (#2dd4bf).
+
+Zasady i ograniczenia:
+1. Tło całej strony: starsze logo (assets/ogo.jpg), delikatnie przyciemnione i rozmyte, żeby tekst był w pełni czytelny.
+2. Sekcja Hero na górze: główne logo (assets/ogo2.jpg), oznaczenie TRL 7/8 • Zero-EMF & Off-Grid • PL / DACH, krótki opis poligonu w zabudowie „U” w Gorzowie Wielkopolskim oraz kluczowe wskaźniki z pomiarów.
+3. Ochrona NDA i autentyczność: nie zdradzamy szczegółów konstrukcyjnych ani „kuchni” budowy fotela (żadnych wzmianek o warstwach styroduru, kamieniach, przetwornikach czy detalach montażu). Stanowisko fotela jest w trakcie dopracowywania i objęte ochroną NDA (osłonięte płachtą), a kierunek Zero-Gravity podajemy jako obszar weryfikacji. Pod stanowiskiem wyraźnie zaznaczamy, że żadne zdjęcia nie są przerabiane ani generowane przez AI — to prawdziwe zdjęcia z naszego poligonu oraz BIOOAZING LIVING LAB.
+4. Układ sekcji i zdjęcia z folderu assets/:
+   - Sekcja 1 (assets/otel.jpg): Stanowisko wibroakustyczne (NDA • kierunek Zero-Gravity) + pomiary PRZED i PO (Sesja #01, 30 min, 20 °C: ciśnienie 117/82 -> 99/71 mmHg, tętno 88/81 -> 87/82 bpm, SpO2 99%, pole H-field 0,04–0,21 µT poniżej progu 0,40 µT) + link do karty pomiarowej rot1.pdf.
+   - Sekcja 2 (assets/asen1.jpg): Basen 15 m³ i kaskada bez chemii — realne ujęcie z poligonu, praca bez chloru oraz testy w niskich temperaturach (do -3 °C / odczuwalna -8 °C).
+   - Sekcja 3 (assets/auna2.jpg): Vibrosauna i regeneracja B2B / DACH — bodziec cieplny i wibracyjny w środowisku niskiego EMF pod pilotaże i współpracę w PL oraz DACH.
+   - Sekcja 4 (assets/aser.jpg): Pomiary OWON B35T+ i optyka — logi z ogniw gruntowo-solnych (303,1–303,6 mV w bazie 1–12 °C, 346,1–370,9 mV w cyklu termicznym, spadek rezystancji wewnętrznej z 1925 Ω do 634 Ω) oraz weryfikacja optyczna.
+   - Sekcja 5 (assets/wtab.jpg): Zero-EMF, Off-Grid i współpraca B2B — niskonapięciowa architektura, kontrola pola EMF oraz pilotaże i licencjonowanie.
+5. Na dole stopka firmy z pełnymi danymi BIOOAZA Sp. z o.o. (adres, KRS, NIP, kierunek TRL 7/8 • Zero-EMF & Off-Grid • PL / DACH).
