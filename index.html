@@ -21,12 +21,12 @@
       pointer-events: none;
       background:
         radial-gradient(circle at 50% 22%, rgba(45, 212, 191, 0.18), rgba(5, 9, 12, 0.94) 72%),
-        url("ogo.jpg") center / cover no-repeat;
+        url("assets/ogo.jpg") center / cover no-repeat;
       opacity: 0.45;
       filter: blur(1px) saturate(1.15);
     }
     .page {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 28px 16px 48px;
     }
@@ -37,11 +37,11 @@
       background: rgba(7, 15, 20, 0.86);
       border: 1px solid rgba(45, 212, 191, 0.38);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      margin-bottom: 30px;
+      margin-bottom: 26px;
     }
     header.hero img {
-      width: 128px;
-      height: 128px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid #2dd4bf;
@@ -60,7 +60,7 @@
     }
     header.hero h1 {
       margin: 10px 0 8px;
-      font-size: clamp(1.6rem, 3.8vw, 2.15rem);
+      font-size: clamp(1.6rem, 3.8vw, 2.1rem);
       line-height: 1.2;
     }
     header.hero p {
@@ -86,29 +86,19 @@
     }
 
     .block {
-      padding: 24px 18px;
+      padding: 22px 18px;
       border-radius: 18px;
-      background: rgba(7, 15, 20, 0.82);
+      background: rgba(7, 15, 20, 0.84);
       border: 1px solid rgba(45, 212, 191, 0.22);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
-    .strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 18px;
+    .single-photo {
+      max-width: 440px;
+      margin: 0 auto 16px;
     }
-    .shot {
-      flex: 1 1 210px;
-      max-width: 280px;
-    }
-    .shot:nth-child(odd) { margin-top: 0; }
-    .shot:nth-child(even) { margin-top: 26px; }
-    .shot img {
+    .single-photo img {
       width: 100%;
-      height: 142px;
+      height: 190px;
       object-fit: cover;
       border-radius: 12px;
       display: block;
@@ -117,19 +107,19 @@
     }
     .cap {
       margin-top: 6px;
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: #a2bcb7;
       text-align: center;
     }
 
     .text-col {
-      max-width: 760px;
+      max-width: 740px;
       margin: 0 auto;
       text-align: left;
     }
     .text-col h2 {
       margin: 0 0 8px;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       color: #2dd4bf;
     }
     .text-col p {
@@ -175,11 +165,6 @@
       line-height: 1.55;
     }
     footer.company-footer strong { color: #eef6f4; }
-
-    @media (max-width: 640px) {
-      .shot { max-width: 100%; flex-basis: 100%; }
-      .shot:nth-child(even) { margin-top: 0; }
-    }
   </style>
 </head>
 <body>
@@ -187,7 +172,7 @@
 
   <div class="page">
     <header class="hero">
-      <img src="ogo2.jpg" alt="BIOOAZA LAB" />
+      <img src="assets/ogo2.jpg" alt="BIOOAZA LAB" />
       <div><span class="badge">TRL 7/8 • ZERO-EMF & OFF-GRID • PL / DACH</span></div>
       <h1>BIOOAZA LAB</h1>
       <p>Poligon badawczo-wdrożeniowy i architektura w układzie „U” na ul. Artura Grottgera 8 w Gorzowie Wielkopolskim — niskie pola EMF, weryfikacja PRZED/PO oraz autonomiczne systemy off-grid.</p>
@@ -200,18 +185,12 @@
     </header>
 
     <section class="block">
-      <div class="strip">
-        <div class="shot">
-          <img src="otel.jpg" alt="Stanowisko osłonięte pod NDA" />
-          <div class="cap">Stanowisko pod ochroną NDA</div>
-        </div>
-        <div class="shot">
-          <img src="wtab.jpg" alt="Pomiar pola na stanowisku" />
-          <div class="cap">Weryfikacja pola elektromagnetycznego</div>
-        </div>
+      <div class="single-photo">
+        <img src="assets/otel.jpg" alt="Stanowisko osłonięte pod NDA" />
+        <div class="cap">Stanowisko pod ochroną NDA</div>
       </div>
       <div class="text-col">
-        <h2>Stanowisko wibroakustyczne (NDA • kierunek Zero-Gravity)</h2>
+        <h2>1. Stanowisko wibroakustyczne (NDA • kierunek Zero-Gravity)</h2>
         <p>Stanowisko w trakcie dopracowywania i objęte ochroną NDA — bryła osłonięta płachtą, weryfikacja ergonomii w kierunku Zero-Gravity oraz rejestracja parametrów PRZED i PO sesji w środowisku niskiego tła EMF.</p>
         <div class="nda-real-note">
           <strong>Ochrona NDA i autentyczność materiału:</strong> Żadne z prezentowanych zdjęć nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz <strong>BIOOAZING LIVING LAB</strong>.
@@ -222,74 +201,37 @@
           <tr><td>Tętno [bpm] / SpO2 [%]</td><td>88/81 • 99%</td><td>87/82 • 99%</td></tr>
           <tr><td>Pole H-field w strefie stanowiska</td><td>&lt; 0,40 µT próg</td><td>0,04–0,21 µT</td></tr>
         </table>
-        <a href="rot1.pdf" target="_blank" rel="noopener">Karta pomiarowa rot1.pdf</a>
+        <a href="assets/rot1.pdf" target="_blank" rel="noopener">Karta pomiarowa rot1.pdf</a>
       </div>
     </section>
 
     <section class="block">
-      <div class="strip">
-        <div class="shot">
-          <img src="asen1.jpg" alt="Basen i kaskada na poligonie" />
-          <div class="cap">Basen i kaskada — ujęcie 1</div>
-        </div>
-        <div class="shot">
-          <img src="asen3.jpg" alt="Basen w planie ogólnym" />
-          <div class="cap">Strefa wodna — ujęcie 2</div>
-        </div>
-        <div class="shot">
-          <img src="am1.jpg" alt="Element układu cewkowego / moduł" />
-          <div class="cap">Moduł / cewka w układzie</div>
-        </div>
+      <div class="single-photo">
+        <img src="assets/asen1.jpg" alt="Basen i kaskada na poligonie" />
+        <div class="cap">Basen 15 m³ i kaskada na poligonie</div>
       </div>
       <div class="text-col">
-        <h2>Basen 15 m³, kaskada i elementy rezonansowe</h2>
-        <p>Prawdziwe ujęcia z poligonu w zabudowie „U” (bez grafiki AI): basen 15 m³ i kaskada pracujące bez chloru oraz elementy układu cewkowego i ogrodowego, testowane pod kątem stabilności i odporności w niskich temperaturach (do -3 °C / odczuwalna -8 °C).</p>
+        <h2>2. Basen 15 m³ i kaskada bez chemii</h2>
+        <p>Prawdziwe ujęcie z poligonu w zabudowie „U” (bez grafiki AI): obieg wodny pracujący bez chloru oraz weryfikacja odporności w niskich temperaturach (do -3 °C / odczuwalna -8 °C).</p>
       </div>
     </section>
 
     <section class="block">
-      <div class="strip">
-        <div class="shot">
-          <img src="auna2.jpg" alt="Vibrosauna i strefa regeneracji" />
-          <div class="cap">Vibrosauna i regeneracja</div>
-        </div>
-        <div class="shot">
-          <img src="ateria.jpg" alt="Zaplecze i infrastruktura poligonu" />
-          <div class="cap">Infrastruktura na poligonie</div>
-        </div>
+      <div class="single-photo">
+        <img src="assets/auna2.jpg" alt="Vibrosauna i regeneracja" />
+        <div class="cap">Vibrosauna i strefa regeneracji</div>
       </div>
       <div class="text-col">
-        <h2>Vibrosauna, infrastruktura i regeneracja B2B / DACH</h2>
-        <p>Połączenie bodźca cieplnego i stymulacji wibracyjnej w środowisku niskiego EMF, rozwijane pod kątem pilotaży wdrożeniowych, licencjonowania oraz współpracy z partnerami na rynkach Polski i krajów DACH.</p>
+        <h2>3. Vibrosauna i regeneracja B2B / DACH</h2>
+        <p>Połączenie bodźca cieplnego i stymulacji wibracyjnej w środowisku niskiego EMF, rozwijane pod kątem pilotaży wdrożeniowych, licencjonowania oraz współpracy na rynkach Polski i krajów DACH.</p>
       </div>
     </section>
 
     <section class="block">
-      <div class="strip">
-        <div class="shot">
-          <img src="aser.jpg" alt="Weryfikacja wiązką laserową" />
-          <div class="cap">Pomiar optyczny</div>
-        </div>
-        <div class="shot">
-          <img src="wt1.jpg" alt="Pomiar aparatury terenowej" />
-          <div class="cap">Odczyt z aparatury</div>
-        </div>
-        <div class="shot">
-          <img src="ole.jpg" alt="Obserwacja wiązki w ośrodku" />
-          <div class="cap">Weryfikacja pola / wiązki</div>
-        </div>
+      <div class="single-photo">
+        <img src="assets/aser.jpg" alt="Pomiary i optyka" />
+        <div class="cap">Weryfikacja optyczna i pomiary</div>
       </div>
       <div class="text-col">
-        <h2>Pomiary OWON B35T+, optyka i architektura off-grid</h2>
-        <p>Logi z multimetru OWON B35T+ dla układów gruntowo-solnych: stabilne napięcie bazowe 303,1–303,6 mV (1–12 °C), zakres 346,1–370,9 mV w cyklu termicznym oraz spadek rezystancji wewnętrznej z 1925 Ω do 634 Ω. Całość rozwijana wokół niskonapięciowej architektury, ochrony EMF oraz współpracy B2B i badawczej.</p>
-      </div>
-    </section>
-
-    <footer class="company-footer">
-      <div><strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski</div>
-      <div>KRS: 0001275359 • NIP: 5993318938 • TRL 7/8 • Zero-EMF &amp; Off-Grid • PL / DACH</div>
-      <div><a href="mailto:kontakt@biooaza.eu">kontakt@biooaza.eu</a> • © 2026 BIOOAZA Sp. z o.o.</div>
-    </footer>
-  </div>
-</body>
-</html>
+        <h2>4. Pomiary OWON B35T+ i optyka</h2>
+        <p>Logi z multimetru OWON B35
