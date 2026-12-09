@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #05090c;
-      --card: rgba(8, 15, 20, 0.86);
+      --card: rgba(8, 15, 20, 0.88);
       --border: rgba(45, 212, 191, 0.28);
       --text: #eef6f4;
       --muted: #b4c7c3;
@@ -19,86 +19,137 @@
       min-height: 100vh;
       background-color: var(--bg);
       background-image:
-        linear-gradient(180deg, rgba(5, 9, 12, 0.78) 0%, rgba(5, 9, 12, 0.9) 100%),
+        linear-gradient(180deg, rgba(5, 9, 12, 0.8), rgba(5, 9, 12, 0.92)),
         url("assets/IMG-20261201-WA0013.jpg");
       background-position: center;
       background-size: cover;
-      background-attachment: fixed;
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       line-height: 1.5;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
-    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 18px 16px 36px; }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--card);
-      margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--card); margin-bottom: 18px;
     }
-    .logo-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo-box img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--accent);
-    }
-    .brand-name { font-weight: 700; font-size: 1rem; }
-    .brand-meta { font-size: 0.78rem; color: var(--accent); }
-    .lang-bar { display: flex; gap: 6px; }
-    .lang-bar button {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .lang-bar button.active {
-      background: var(--accent);
-      color: #041311;
-      border-color: var(--accent);
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 1px solid var(--accent);
     }
     .hero {
-      padding: 24px 20px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--card);
-      margin-bottom: 22px;
+      padding: 20px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--card); margin-bottom: 18px;
     }
     .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px 10px;
-      margin-bottom: 10px;
+      display: inline-block; font-size: 0.74rem; font-weight: 700;
+      color: var(--accent); border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px 10px; margin-bottom: 8px;
     }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.45rem, 3.5vw, 2.15rem);
-      line-height: 1.25;
-    }
-    .hero p { margin: 0; color: var(--muted); max-width: 780px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.4rem, 3.5vw, 2rem); line-height: 1.25; }
+    .hero p { margin: 0; color: var(--muted); }
     .tiles {
-      display: grid;
-      grid-template-columns:
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+    }
+    .tile {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--card);
+      padding: 15px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .tile-main { grid-column: 1 / -1; border-color: var(--accent); }
+    .tile img {
+      width: 100%; height: 200px; object-fit: cover;
+      border-radius: 8px; background: #071015;
+    }
+    .tile h2 { margin: 0; font-size: 1.12rem; color: #fff; }
+    .tile p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid rgba(45, 212, 191, 0.16); text-align: left; }
+    th { color: var(--accent); }
+    footer {
+      margin-top: 20px; padding: 14px 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--card); color: var(--muted);
+      font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/Logo.jpg" alt="BIOOAZA Logo" onerror="this.style.display='none'" />
+        <div>
+          <strong>BIOOAZA LAB</strong><br />
+          <small style="color:var(--accent)">biooaza.eu • TRL 7/8</small>
+        </div>
+      </div>
+      <div>
+        <a href="#fotel">Fotel</a> • <a href="#sauna">Vibrosauna</a> • <a href="#basen">Basen</a> • <a href="#pomiary">Pomiary</a> • <a href="#b2b">B2B</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="tag">TRL 7/8 • ZERO-EMF & OFF-GRID • PL / DACH</span>
+      <h1>Fotel wibroakustyczny i systemy BIOOAZA LAB</h1>
+      <p>Poligon badawczo-wdrożeniowy BIOOAZA Sp. z o.o. w Gorzowie Wielkopolskim (ul. Artura Grottgera 8): wibrofotele akustyczne, pomiary PRZED i PO, vibrosauna, strefa wodna oraz zaplecze pomiarowe.</p>
+    </section>
+
+    <main class="tiles">
+      <article id="fotel" class="tile tile-main">
+        <img src="assets/Fotel.jpg" alt="Fotel wibroakustyczny" onerror="this.style.display='none'" />
+        <span class="tag">KAFELEK 1 • FOTEL WIBROAKUSTYCZNY</span>
+        <h2>Fotel wibroakustyczny (niskie EMF, uziemienie Cu / DC)</h2>
+        <p>Stymulacja wibroakustyczna w środowisku niskiego tła elektromagnetycznego z uziemieniem i rzemieniem do dłoni. Sesja #01 (08.12.2026, 30 min, 20 °C): SYS 117 → 99 mmHg (-18), DIA 82 → 71 mmHg (-11), wyraźne rozluźnienie i senność po sesji.</p>
+        <table>
+          <thead><tr><th>Parametr</th><th>PRZED</th><th>PO</th></tr></thead>
+          <tbody>
+            <tr><td>Ciśnienie SYS / DIA [mmHg] (OMRON)</td><td>117 / 82</td><td>99 / 71</td></tr>
+            <tr><td>Tętno OMRON / JUMPER</td><td>88 / 81</td><td>87 / 82</td></tr>
+            <tr><td>Saturacja SpO2 [%] (JUMPER)</td><td>99%</td><td>99%</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article id="sauna" class="tile">
+        <img src="assets/Sauna1.jpg" alt="Vibrosauna" onerror="this.style.display='none'" />
+        <span class="tag">KAFELEK 2 • VIBROSAUNA</span>
+        <h2>Vibrosauna i regeneracja</h2>
+        <p>Połączenie bodźca cieplnego i wibracji w architekturze niskiego EMF — kierunek wdrożeniowy dla wellness, regeneracji oraz rynków PL i DACH.</p>
+      </article>
+
+      <article id="basen" class="tile">
+        <img src="assets/Basen1.jpg" alt="Basen i strefa wodna" onerror="this.style.display='none'" />
+        <span class="tag">KAFELEK 3 • STREFA WODNA</span>
+        <h2>Basen, kaskada i moduł rezonansowy</h2>
+        <p>Zewnętrzna strefa wodna i instalacja rezonansowa na zasilaniu niskonapięciowym DC (obecnie w zimowej pauzie terenowej).</p>
+      </article>
+
+      <article id="pomiary" class="tile">
+        <img src="assets/WT1.jpg" alt="Pomiary EMF i napięć" onerror="this.style.display='none'" />
+        <span class="tag">KAFELEK 4 • METROLOGIA</span>
+        <h2>Pomiary EMF i logowanie napięć</h2>
+        <p>Weryfikacja z użyciem WT3122 i OWON B35T+ oraz <a href="assets/Prot1.pdf" target="_blank" rel="noopener">karta pomiarowa Prot1.pdf</a>.</p>
+      </article>
+
+      <article id="b2b" class="tile">
+        <img src="assets/Bateria.jpg" alt="Zaplecze off-grid i B2B" onerror="this.style.display='none'" />
+        <span class="tag">KAFELEK 5 • ZAPLECZE & B2B / DACH</span>
+        <h2>Zaplecze off-grid i współpraca B2B</h2>
+        <p>Rozwiązania off-grid, pilotaże B2B, licencjonowanie oraz partnerstwa badawcze w Polsce i krajach DACH.</p>
+      </article>
+    </main>
+
+    <footer>
+      <div>
+        <strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski<br />
+        KRS: 0001275359 • NIP: 5993318938
+      </div>
+      <div>
+        <a href="mailto:kontakt@biooaza.eu">kontakt@biooaza.eu</a> • © 2026 BIOOAZA Sp. z o.o.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
