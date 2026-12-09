@@ -3,579 +3,634 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIOOAZA LAB — biooaza.eu • TRL 7/8</title>
+  <title>BIOOAZA LIVING LAB — TRL 7/8 | biooaza.eu</title>
   <style>
-    :root {
-      --bg: #040908;
-      --bg-grid: rgba(31, 209, 165, 0.04);
-      --panel: #0a1412;
-      --panel-2: #0f1e1b;
-      --panel-3: #142824;
-      --text: #f0f8f5;
-      --muted: #93aba4;
-      --accent: #1fd1a5;
-      --accent-glow: rgba(31, 209, 165, 0.28);
-      --border: rgba(31, 209, 165, 0.25);
-    }
-    * { box-sizing: border-box; scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(31, 209, 165, 0.16) 0%, transparent 55%),
-        linear-gradient(var(--bg-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
-      color: var(--text);
+      background: #060b0e;
+      color: #eef6f4;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 16px 16px 72px; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 10px; padding: 12px 14px; margin: 0 -16px 18px;
-      background: rgba(4, 9, 8, 0.88); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    .bio-topbar {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .brand { font-weight: 800; letter-spacing: 0.08em; font-size: 14px; color: var(--accent); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    .nav-links a:hover { color: var(--accent); }
-    .lang-switch { display: flex; gap: 5px; }
-    .lang-btn {
-      background: var(--panel); color: var(--text); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 12px;
+    .bio-brand-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9fc2bc;
+      letter-spacing: 0.03em;
     }
-    .lang-btn.active { background: var(--accent); color: #03100d; border-color: var(--accent); }
-
-    .hero {
-      display: grid; grid-template-columns: 1fr; gap: 22px;
-      padding: 20px 0 28px; border-bottom: 1px solid var(--border);
+    .bio-lang-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(12, 24, 28, 0.92);
+      border: 1px solid rgba(126, 240, 220, 0.25);
+      padding: 4px;
+      border-radius: 12px;
     }
-    @media (min-width: 760px) { .hero { grid-template-columns: 1.35fr 0.65fr; align-items: center; } }
-    .badge {
-      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent);
-      background: rgba(31, 209, 165, 0.12); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+    .bio-lang-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #c7ded9;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    h1 { margin: 0 0 14px; font-size: 29px; line-height: 1.18; letter-spacing: -0.01em; }
-    h2 {
-      margin: 34px 0 14px; font-size: 19px; letter-spacing: 0.03em; text-transform: uppercase;
-      color: var(--accent); display: flex; align-items: center; gap: 8px;
+    .bio-lang-btn.active {
+      background: rgba(56, 212, 188, 0.2);
+      border-color: rgba(56, 212, 188, 0.55);
+      color: #7ef0dc;
     }
-    h3 { margin: 0 0 8px; font-size: 16px; }
-    p { margin: 0 0 12px; }
-    .muted { color: var(--muted); font-size: 14px; }
-
-    .hero-box {
-      background: linear-gradient(160deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--accent); border-radius: 16px;
-      padding: 16px; text-align: center;
-      box-shadow: 0 0 32px rgba(31, 209, 165, 0.14);
+    .bio-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
     }
-    .hero-box img { width: 100%; max-width: 260px; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
-
-    .kpi-strip {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px;
+    .bio-hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      padding: 26px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(45, 212, 191, 0.24), transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(224, 159, 90, 0.22), transparent 50%),
+        linear-gradient(135deg, rgba(11, 36, 40, 0.96), rgba(24, 18, 14, 0.96));
+      border: 1px solid rgba(56, 212, 188, 0.4);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
     }
-    @media (min-width: 680px) { .kpi-strip { grid-template-columns: repeat(4, 1fr); } }
-    .kpi {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    .bio-logo-hero {
+      width: 142px;
+      height: 142px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(224, 159, 90, 0.75);
+      box-shadow: 0 0 28px rgba(45, 212, 191, 0.3);
     }
-    .kpi-val { font-size: 18px; font-weight: 800; color: var(--accent); }
-    .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .grid-5 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 680px) {
-      .grid-2 { grid-template-columns: repeat(2, 1fr); }
-      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+    .bio-hero-copy { flex: 1 1 320px; }
+    .bio-hero-copy h1 {
+      margin: 6px 0 8px;
+      font-size: 30px;
+      letter-spacing: 0.03em;
+      color: #7ef0dc;
     }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    .bio-hero-copy h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #ffffff;
     }
-
-    .mod-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-      cursor: pointer; transition: all 0.18s ease;
+    .bio-hero-copy p { margin: 0; color: #cde3de; font-size: 14px; }
+    .bio-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 212, 188, 0.16);
+      color: #7ef0dc;
+      border: 1px solid rgba(56, 212, 188, 0.4);
     }
-    .mod-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .mod-card.selected {
-      border-color: var(--accent); background: var(--panel-2);
-      box-shadow: 0 0 24px var(--accent-glow);
+    .bio-status-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(15, 38, 42, 0.92), rgba(26, 21, 16, 0.92));
+      border: 1px solid rgba(224, 159, 90, 0.42);
+      color: #dceee9;
+      font-size: 13.5px;
     }
-    .mod-img {
-      width: 100%; height: 180px; object-fit: cover; border-radius: 10px;
-      display: block; margin-bottom: 10px; border: 1px solid var(--border);
-      background: #07110f;
+    .bio-status-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: #38d4bc;
+      box-shadow: 0 0 12px rgba(56, 212, 188, 0.9);
+      flex: 0 0 auto;
     }
-    .mod-scheme {
-      width: 100%; height: 180px; border-radius: 10px; margin-bottom: 10px;
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at center, #14362f 0%, #07110f 85%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 12px; color: var(--accent);
+    .bio-status-strip p { margin: 0; }
+    .bio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 20px;
     }
-    .mod-tag { font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
-    .mod-cta {
-      display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--accent);
+    .bio-card {
+      background: linear-gradient(180deg, rgba(13, 25, 29, 0.94), rgba(9, 16, 20, 0.96));
+      border: 1px solid rgba(126, 240, 220, 0.22);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
-
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 50;
-      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px);
-      align-items: center; justify-content: center; padding: 16px;
+    .bio-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #e09f5a;
+      margin-bottom: 6px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 640px; max-height: 86vh; overflow-y: auto;
-      background: linear-gradient(180deg, var(--panel-3), var(--panel));
-      border: 2px solid var(--accent); border-radius: 16px; padding: 20px;
-      box-shadow: 0 0 40px rgba(31, 209, 165, 0.25);
+    .bio-card h3 { margin: 0 0 10px; font-size: 18px; color: #ffffff; }
+    .bio-img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: #080d10;
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 10px;
+    .bio-caption { font-size: 12px; color: #9fc2bc; margin: 8px 0 10px; }
+    .bio-switch-row { margin-bottom: 10px; }
+    .bio-next-btn, .bio-pdf-link {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(224, 159, 90, 0.65);
+      background: rgba(224, 159, 90, 0.16);
+      color: #ffd9a8;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
     }
-    .close-btn {
-      background: var(--panel); color: var(--accent); border: 1px solid var(--accent);
-      border-radius: 8px; padding: 6px 12px; font-weight: 800; cursor: pointer;
+    .bio-desc { margin: 0; font-size: 14px; color: #d3e6e2; }
+    .bio-evidence-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(126, 240, 220, 0.18);
     }
-    .detail-list { margin: 10px 0 14px; padding-left: 18px; color: var(--text); font-size: 14px; }
-    .detail-list li { margin-bottom: 8px; }
-
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
-    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
-    th { background: var(--panel-2); color: var(--accent); }
-
-    .btn {
-      display: inline-block; background: var(--accent); color: #03100d; text-decoration: none;
-      font-weight: 800; padding: 11px 18px; border-radius: 10px; margin-top: 6px;
-      box-shadow: 0 0 20px rgba(31, 209, 165, 0.25);
+    .bio-evidence-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #7ef0dc;
     }
-    footer {
-      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
-      font-size: 13px; color: var(--muted);
+    .bio-meta, .bio-notes { font-size: 12.5px; color: #c7ded9; line-height: 1.45; margin: 6px 0; }
+    .bio-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 12.5px;
     }
+    .bio-table th, .bio-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(126, 240, 220, 0.15);
+      text-align: left;
+    }
+    .bio-table th { color: #7ef0dc; }
+    .bio-footer {
+      max-width: 1140px;
+      margin: 0 auto 36px;
+      padding: 0 16px;
+      color: #9fc2bc;
+      font-size: 13px;
+    }
+    .bio-footer-inner {
+      background: rgba(11, 19, 23, 0.95);
+      border: 1px solid rgba(126, 240, 220, 0.22);
+      border-radius: 14px;
+      padding: 16px 20px;
+      line-height: 1.55;
+    }
+    .bio-footer-legal { margin: 0 0 6px; color: #e2f2ee; }
+    .bio-footer-note { margin: 0; font-size: 12px; color: #8cb0aa; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">BIOOAZA LAB • biooaza.eu • TRL 7/8</div>
-      <nav class="nav-links">
-        <a href="#moduly">01 Moduły</a>
-        <a href="#metrologia">02 Metrologia</a>
-        <a href="#kontakt">03 Inwestorzy</a>
-      </nav>
-      <div class="lang-switch">
-        <button class="lang-btn active" onclick="setLang('pl')">PL</button>
-        <button class="lang-btn" onclick="setLang('de')">DE</button>
-        <button class="lang-btn" onclick="setLang('en')">EN</button>
-      </div>
-    </header>
-
-    <section class="hero">
-      <div>
-        <div class="badge" id="t-badge">POLIGON B+R GORZÓW WLKP. • TRL 7/8 • OFF-GRID &amp; ZERO-EMF</div>
-        <h1 id="t-h1">Stanowiska wibroakustyczne i układy hybrydowe w środowisku niskiego tła (Zero-EMF)</h1>
-        <p id="t-hero-p">Rozwijamy i testujemy w warunkach poligonowych (ul. Artura Grottgera 8, Gorzów Wielkopolski) stanowiska wibroakustyczne, układ strefy wodnej oraz zaplecze pomiarowe pod kątem wdrożeń B2B, pilotaży i rynków zagranicznych (w tym DACH). Rozwiązania nie stanowią wyrobu medycznego.</p>
-        <a class="btn" href="#kontakt" id="t-cta">Kontakt dla inwestorów i partnerów</a>
-      </div>
-      <div class="hero-box">
-        <img src="assets/1796734383693.jpg" alt="BIOOAZA LAB" />
-        <div class="muted" style="margin-top:10px; font-weight:700;">BIOOAZA Sp. z o.o. • TRL 7/8</div>
-      </div>
-    </section>
-
-    <div class="kpi-strip">
-      <div class="kpi">
-        <div class="kpi-val">TRL 7 / 8</div>
-        <div class="kpi-lbl">Prototypy poligonowe i stanowiskowe</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val">Zero-EMF</div>
-        <div class="kpi-lbl">Zasilanie DC + klatka Faradaya</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val">320.5 mV</div>
-        <div class="kpi-lbl">Odczyt ogniwa gruntowego OWON B35T+</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-val">12–15 m³/h</div>
-        <div class="kpi-lbl">Obieg strefy wodnej z pompą UV</div>
-      </div>
+  <div class="bio-topbar">
+    <span class="bio-brand-tag">biooaza.eu • BIOOAZA Sp. z o.o. • TRL 7/8</span>
+    <div class="bio-lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="bio-lang-btn active" data-lang="pl">PL</button>
+      <button type="button" class="bio-lang-btn" data-lang="de">DE</button>
+      <button type="button" class="bio-lang-btn" data-lang="en">EN</button>
     </div>
-
-    <div class="grid-2" style="margin-top:16px;">
-      <div class="card">
-        <h3 id="t-c1-t">Zero-EMF — kontrola tła elektromagnetycznego</h3>
-        <p class="muted" id="t-c1-p">Niskonapięciowe zasilanie DC, miedziany element uziemiający i wyrównanie potencjałów, ekranowanie w zbiorniku Mauzer (klatka Faradaya) oraz weryfikacja pomiarowa.</p>
-      </div>
-      <div class="card">
-        <h3 id="t-c2-t">Off-Grid i zaplecze pomiarowe B+R</h3>
-        <p class="muted" id="t-c2-p">Praca na stanowiskach wewnętrznych i poligonowych, obieg wody z pompą UV 12–15 m³/h, logi napięciowe True RMS oraz protokoły PRZED i PO.</p>
-      </div>
-    </div>
-
-    <h2 id="moduly">01 • Moduły i stanowiska (kliknij kartę, aby otworzyć okno ze szczegółami)</h2>
-    <div class="grid-5">
-      <div class="mod-card selected" id="card-chair" onclick="openModuleModal('chair')">
-        <img class="mod-img" src="assets/20261208_183009.jpg" alt="Fotel wibroakustyczny" />
-        <div class="mod-tag" id="tag-chair">Moduł 1 • Rdzeń</div>
-        <h3 id="title-chair">Fotel wibroakustyczny</h3>
-        <p class="muted" id="short-chair">Stymulacja wibroakustyczna, miedziany element uziemiający i protokół PRZED / PO.</p>
-        <span class="mod-cta">Otwórz dane i obserwacje →</span>
-      </div>
-
-      <div class="mod-card" id="card-resonator" onclick="openModuleModal('resonator')">
-        <div class="mod-scheme">
-          <div style="font-size:11px; letter-spacing:0.08em; opacity:0.8;">DC LOW-VOLTAGE • OUTDOOR</div>
-          <div style="font-size:18px; font-weight:800; margin:6px 0;">MODUŁ REZONANSOWY</div>
-          <div style="font-size:12px; color:#eef6f3;">Sprzężenie kaskada / niecka • Weryfikacja EMF</div>
-        </div>
-        <div class="mod-tag" id="tag-resonator">Moduł 2 • Zewnętrzny</div>
-        <h3 id="title-resonator">Moduł rezonansowo-wibroakustyczny</h3>
-        <p class="muted" id="short-resonator">Sprzężenie z kaskadą/basenem i niskim napięciem DC (pauza zimowa).</p>
-        <span class="mod-cta">Otwórz dane i status →</span>
-      </div>
-
-      <div class="mod-card" id="card-sauna" onclick="openModuleModal('sauna')">
-        <img class="mod-img" src="assets/20261208_182221.jpg" alt="Vibrosauna" />
-        <div class="mod-tag" id="tag-sauna">Moduł 3 • Wellness / DACH</div>
-        <h3 id="title-sauna">Vibrosauna</h3>
-        <p class="muted" id="short-sauna">Połączenie bodźca cieplnego i wibracji w architekturze niskiego EMF.</p>
-        <span class="mod-cta">Otwórz dane i wdrożenie →</span>
-      </div>
-
-      <div class="mod-card" id="card-pool" onclick="openModuleModal('pool')">
-        <img class="mod-img" src="assets/IMG-20260711-WA0001(2).jpg" alt="Basen i strefa wodna" />
-        <div class="mod-tag" id="tag-pool">Moduł 4 • Strefa wodna</div>
-        <h3 id="title-pool">Basen i strefa wodna</h3>
-        <p class="muted" id="short-pool">Niecka basenowa, kaskada, obieg z pompą UV 12–15 m³/h i testy optyczne.</p>
-        <span class="mod-cta">Otwórz dane i testy →</span>
-      </div>
-
-      <div class="mod-card" id="card-ground" onclick="openModuleModal('ground')">
-        <!-- Podmień WPISZ_PELNA_NAZWE_Z_ASSETS.jpg na dokładną nazwę zrzutu z folderu assets -->
-        <img class="mod-img" src="assets/WPISZ_PELNA_NAZWE_Z_ASSETS.jpg" alt="Baterie gruntowe i miernik OWON B35T+" onerror="this.src='assets/1796734383693.jpg'" />
-        <div class="mod-tag" id="tag-ground">Moduł 5 • Zaplecze B+R</div>
-        <h3 id="title-ground">Baterie gruntowe i pomiar</h3>
-        <p class="muted" id="short-ground">Trzy ogniwa gruntowe, bufor/ekranowanie w Mauzerze i logi OWON B35T+ (320.5 mV).</p>
-        <span class="mod-cta">Otwórz pomiary i logi →</span>
-      </div>
-    </div>
-
-    <div class="modal-backdrop" id="module-modal" onclick="if(event.target===this) closeModuleModal()">
-      <div class="modal-box">
-        <div class="modal-head">
-          <h3 id="modal-title" style="margin:0; color:var(--accent);">Szczegóły modułu</h3>
-          <button class="close-btn" onclick="closeModuleModal()">Zamknij ✕</button>
-        </div>
-        <p class="muted" id="modal-lead"></p>
-        <ul class="detail-list" id="modal-points"></ul>
-      </div>
-    </div>
-
-    <h2 id="metrologia">02 • Metrologia i pomiary PRZED / PO</h2>
-    <div class="card">
-      <p class="muted" id="t-m-p">Rejestrujemy logi napięć True RMS (OWON B35T+: m.in. 320.5 mV na wyjściu modułu gruntowego oraz serie 0.427–0.433 V i 0.144–0.998 V) oraz pomiary PRZED i PO sesji (OMRON: SYS/DIA, tętno; JUMPER: SpO2, tętno, PI%).</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Stanowisko / moduł</th>
-            <th>Tor / aparatura</th>
-            <th>Dane / status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Fotel #01 i #02</td>
-            <td>Wibroakustyka + OMRON / JUMPER</td>
-            <td>Protokół PRZED / PO w toku</td>
-          </tr>
-          <tr>
-            <td>Vibrosauna</td>
-            <td>Ciepło + wibracje + kontrola EMF</td>
-            <td>Konfiguracja TRL 7/8</td>
-          </tr>
-          <tr>
-            <td>Baterie gruntowe (3 moduły)</td>
-            <td>Multimetr OWON B35T+ True RMS</td>
-            <td>Odczyt 320.5 mV + logi CSV</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 id="kontakt">03 • Współpraca B2B, licencje i kontakt</h2>
-    <div class="card">
-      <p id="t-b2b-p">Prowadzimy rozmowy w zakresie pilotaży B2B, dystrybucji oraz licencjonowania (rynek krajowy i DACH) z partnerami branżowymi, obiektami wellness i inwestorami.</p>
-      <p class="muted"><strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski • KRS: 0001275359 • NIP: 5993318938</p>
-      <p class="muted">E-mail: <a href="mailto:kontakt@biooaza.eu" style="color:var(--accent);">kontakt@biooaza.eu</a></p>
-    </div>
-
-    <footer>
-      BIOOAZA Sp. z o.o. • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski • KRS: 0001275359 • NIP: 5993318938 • © 2026 BIOOAZA Sp. z o.o.
-    </footer>
   </div>
 
+  <section id="moduly-biooaza" class="bio-section">
+    <div class="bio-hero-banner">
+      <img src="assets/Logo.jpg" alt="BIOOAZA LIVING LAB" class="bio-logo-hero" />
+      <div class="bio-hero-copy">
+        <span class="bio-badge" data-i18n="badge">TRL 7/8 • 100% REALNYCH ZDJĘĆ Z POLIGONU (BEZ AI)</span>
+        <h1>BIOOAZA LIVING LAB</h1>
+        <h2 data-i18n="hero_h2">Autentyczny poligon badawczo-wdrożeniowy — zero grafik generowanych przez AI</h2>
+        <p data-i18n="hero_p">
+          Wszystkie zdjęcia i pomiary na stronie pochodzą z rzeczywistych stanowisk w Gorzowie Wielkopolskim
+          (bez „żółtego AI”). Ekosystem BIOOAZA Sp. z o.o. rozwijany jest w architekturze niskiego tła
+          elektromagnetycznego (Low-EMF) oraz zasilania niskonapięciowego DC.
+        </p>
+      </div>
+    </div>
+
+    <div class="bio-status-strip">
+      <span class="bio-status-dot"></span>
+      <p data-i18n="status_html">
+        <strong>Aktywny rozwój i ścieżka wdrożeniowa:</strong> złożone karty projektowe w <strong>GOT</strong>
+        (aktualizacja podmiotu na <strong>BIOOAZA Sp. z o.o.</strong> oraz gotowość <strong>TRL 7/8</strong>)
+        oraz bieżący dialog z otoczeniem inwestycyjnym — m.in. odzew po kontakcie z <strong>eCapital</strong>
+        — przy ciągłej pracy poligonowej i pomiarowej w Gorzowie Wielkopolskim.
+      </p>
+    </div>
+
+    <div class="bio-grid">
+      <!-- 01. FOTEL FLAGOWY + PROTOKÓŁ -->
+      <article class="bio-card" data-module="m1">
+        <div class="bio-num" data-i18n="m1_num">01 • OBIEKT FLAGOWY • DOWÓD BADAŃ B+R</div>
+        <h3 data-i18n="m1_title">Modułowy System Wibroakustyczno-Termiczny (Fotel B+R)</h3>
+        <img src="assets/Fotel.jpg" alt="Modułowy fotel B+R" class="bio-img" />
+        <p class="bio-caption"></p>
+        <p class="bio-desc" data-i18n="m1_desc">
+          Flagowa, modułowa platforma regeneracyjna w architekturze niskiego tła EMF (zasilanie DC, uziemienie),
+          łącząca stymulację wibroakustyczną niskiej częstotliwości, podgrzewanie strefowe oraz układ
+          mechaniczno-refleksologiczny (kamienie/krzemienie i elementy miedziane w protokole sesyjnym). Osłona
+          welurowa chroni wewnętrzną geometrię konstrukcyjną (szczegóły w ramach NDA).
+        </p>
+
+        <div class="bio-evidence-box">
+          <div class="bio-evidence-top">
+            <strong data-i18n="prot_head">Protokół PRZED / PO — Sesja #01/2026-12-08 (Ola, 30 min, 20 °C)</strong>
+            <a href="assets/Prot1.pdf" target="_blank" rel="noopener" class="bio-pdf-link" data-i18n="prot_pdf">Karta PDF (Prot1.pdf)</a>
+          </div>
+          <p class="bio-meta" data-i18n="prot_meta_html">
+            Układ: <strong>wibroakustyka + uziemienie Cu (DC)</strong>, elementy miedziane (szyja, kończyny) i krzemień
+            w prawej dłoni • WT3122: <strong>E: 56–109 V/m</strong> (tło gniazd 230 V AC i zasilacza obok),
+            <strong>H: 0,00–0,23 μT</strong>. Rozwiązanie B+R (nie wyrób medyczny).
+          </p>
+          <table class="bio-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_param">Parametr</th>
+                <th data-i18n="th_before">PRZED</th>
+                <th data-i18n="th_after">PO</th>
+                <th data-i18n="th_diff">Różnica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="row_bp">Ciśnienie SYS / DIA [mmHg] (OMRON)</td>
+                <td>117 / 82</td>
+                <td>99 / 71</td>
+                <td>-18 / -11</td>
+              </tr>
+              <tr>
+                <td data-i18n="row_hr_omron">Tętno OMRON [ud./min]</td>
+                <td>88</td>
+                <td>87</td>
+                <td>-1</td>
+              </tr>
+              <tr>
+                <td data-i18n="row_spo2">Saturacja SpO2 [%] (JUMPER)</td>
+                <td>99</td>
+                <td>99</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td data-i18n="row_hr_jumper">Tętno PR [bpm] (JUMPER)</td>
+                <td>81</td>
+                <td>82</td>
+                <td>+1</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="bio-notes" data-i18n="prot_notes_html">
+            <strong>PRZED:</strong> stres, zmęczenie po pracy. <strong>PO:</strong> rozluźnienie, senność; szybki upływ
+            czasu, chęć dłuższego pozostania na fotelu. <em>Pierwszy protokół w bazie — kolejne sesje będą
+            systematycznie dopisywane.</em>
+          </p>
+        </div>
+      </article>
+
+      <!-- 02. BIOBASEN (4 ZDJĘCIA) -->
+      <article class="bio-card" data-module="m2">
+        <div class="bio-num" data-i18n="m2_num">02 • STREFA WODNA (4 UJĘCIA • BEZ AI)</div>
+        <h3 data-i18n="m2_title">Biobasen — Cymatyczny System Rezonansu Wodnego</h3>
+        <img src="assets/Basen1.jpg" alt="Biobasen" class="bio-img" />
+        <p class="bio-caption"></p>
+        <div class="bio-switch-row">
+          <button type="button" class="bio-next-btn"></button>
+        </div>
+        <p class="bio-desc" data-i18n="m2_desc_html">
+          <strong>Prawdziwe zdjęcia, nie grafiki AI.</strong> Zewnętrzny układ hydro-wibroakustyczny z przetwornikiem
+          rezonansowym, promiennikiem weryfikowanym miernikiem oraz cyrkulacją i pompą UV (12–15 m³/h) bez agresywnej chemii.
+        </p>
+      </article>
+
+      <!-- 03. VIBROSAUNA -->
+      <article class="bio-card" data-module="m3">
+        <div class="bio-num" data-i18n="m3_num">03 • WELLNESS &amp; DACH</div>
+        <h3 data-i18n="m3_title">Vibrosauna — Hybryda Termomechaniczna Low-EMF</h3>
+        <img src="assets/Sauna1.jpg" alt="Vibrosauna" class="bio-img" />
+        <p class="bio-caption"></p>
+        <div class="bio-switch-row">
+          <button type="button" class="bio-next-btn"></button>
+        </div>
+        <p class="bio-desc" data-i18n="m3_desc">
+          Połączenie bodźca cieplnego i drgań mechanicznych niskiej częstotliwości w architekturze niskiego tła
+          EMF — kierunek wdrożeniowy dla stref regeneracji i rynków PL / DACH.
+        </p>
+      </article>
+
+      <!-- 04. OGNIWA GRUNTOWO-GALWANICZNE -->
+      <article class="bio-card" data-module="m4">
+        <div class="bio-num" data-i18n="m4_num">04 • OFF-GRID &amp; B+R</div>
+        <h3 data-i18n="m4_title">Ogniwa Gruntowo-Galwaniczne</h3>
+        <img src="assets/Bateria.jpg" alt="Ogniwa gruntowo-galwaniczne" class="bio-img" />
+        <p class="bio-caption"></p>
+        <p class="bio-desc" data-i18n="m4_desc">
+          Eksperymentalny układ ogniw gruntowo-galwanicznych rozwijany w ramach zaplecza off-grid i weryfikacji
+          niskonapięciowych potencjałów elektrochemicznych na poligonie badawczym.
+        </p>
+      </article>
+
+      <!-- 05. PLENEROWY REZONATOR -->
+      <article class="bio-card" data-module="m5">
+        <div class="bio-num" data-i18n="m5_num">05 • REZONANS PLENEROWY</div>
+        <h3 data-i18n="m5_title">Plenerowy Rezonator Akustyczno-Cymatyczny</h3>
+        <img src="assets/Kam1.jpg" alt="Plenerowy rezonator" class="bio-img" />
+        <p class="bio-caption"></p>
+        <div class="bio-switch-row">
+          <button type="button" class="bio-next-btn"></button>
+        </div>
+        <p class="bio-desc" data-i18n="m5_desc">
+          Zewnętrzny moduł wzbudzania drgań mechanicznych i rezonansu w strefie ogrodowej (obecnie w planowej
+          pauzie zimowej, z zachowaniem dokumentacji pomiarowej).
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="bio-footer">
+    <div class="bio-footer-inner">
+      <p class="bio-footer-legal" data-i18n="footer_legal_html">
+        <strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski •
+        KRS: <strong>0001275359</strong> • NIP: <strong>5993318938</strong> •
+        Kapitał zakładowy: <strong>5 000 zł</strong>
+      </p>
+      <p class="bio-footer-note" data-i18n="footer_note">
+        BIOOAZA LIVING LAB — poligon badawczo-wdrożeniowy (TRL 7/8), 100% rzeczywistych ujęć i pomiarów (bez AI).
+        Materiały mają charakter informacyjno-rozwojowy i nie stanowią wyrobu medycznego.
+      </p>
+    </div>
+  </footer>
+
   <script>
-    let currentLang = 'pl';
-    let currentModule = 'chair';
-
-    const modulesData = {
+    const TRANSLATIONS = {
       pl: {
-        chair: {
-          title: "Fotel wibroakustyczny — opis inżynieryjny i obserwacje z testów",
-          lead: "Podstawowe stanowisko do nisko-częstotliwościowej stymulacji wibroakustycznej w środowisku niskiego tła elektromagnetycznego.",
-          points: [
-            "<strong>Przeznaczenie i układ:</strong> stanowiska fotelowe (wewnętrzne i poligonowe na Grottgera 8) z tłumieniem drgań, miedzianym elementem uziemiającym oraz powtarzalnym protokołem sesji.",
-            "<strong>Obserwacje z sesji i testów:</strong> podczas testów wielokrotnie odnotowywano wyraźne wyciszenie i zasypianie po sesji (zarówno w próbach poligonowych, jak i podczas dłuższych sesji testowych), a także subiektywne odczucia odprężenia — w tym zgłoszenie subiektywnej ulgi w okolicy łopatki po serii sesji oraz chęć dłuższego pozostania na stanowisku.",
-            "<strong>Wnioski i weryfikacja:</strong> to obserwacje użytkowo-badawcze (nie wyrób medyczny), zestawiane z protokołem pomiarów <strong>PRZED i PO</strong> (ciśnienie, tętno, saturacja, wskaźnik perfuzji) oraz oceną tła EMF."
-          ]
-        },
-        resonator: {
-          title: "Zewnętrzny moduł rezonansowo-wibroakustyczny — opis i wnioski",
-          lead: "Moduł pracy rezonansowo-wibroakustycznej przewidziany do integracji ze strefą zewnętrzną (kaskada i basen).",
-          points: [
-            "<strong>Do czego służy:</strong> przekazywanie kontrolowanych drgań/rezonansu w środowisku zewnętrznym przy niskonapięciowym zasilaniu DC i weryfikacji tła EMF.",
-            "<strong>Obserwacje z testów:</strong> w próbach terenowych obserwowano reakcję ośrodka/konstrukcji na pobudzenie i falowanie/dyfrakcję wiązki optycznej w warunkach nocnych; weryfikujemy wyłącznie mierzalne zjawiska fizyczne.",
-            "<strong>Status obecny:</strong> prace terenowe przy tym module znajdują się obecnie w zimowej pauzie (z odłączeniem wzmacniacza do bieżących prac), z łatwą możliwością wznowienia w sezonie."
-          ]
-        },
-        sauna: {
-          title: "Vibrosauna — opis inżynieryjny i zastosowanie",
-          lead: "Połączenie kontrolowanego bodźca cieplnego i stymulacji wibracyjnej w architekturze niskiego EMF.",
-          points: [
-            "<strong>Do czego służy:</strong> budowa stanowiska regeneracyjno-termicznego o niskim tle elektromagnetycznym z myślą o obiektach wellness, gabinetach oraz rynkach PL / DACH.",
-            "<strong>Wnioski konstrukcyjne:</strong> kluczowe jest poprawne mocowanie wzbudników z tłumieniem drgań obudowy, kontrola okablowania oraz utrzymanie niskiego tła pola.",
-            "<strong>Kierunek wdrożeniowy:</strong> podstawa pod krótkie serie pilotażowe B2B oraz modele licencyjne/partnerskie."
-          ]
-        },
-        pool: {
-          title: "Basen i strefa wodna — układ i wnioski z testów",
-          lead: "Zewnętrzna strefa wodna z kaskadą, obiegiem filtracyjno-dezynfekcyjnym oraz testami optyczno-wibracyjnymi.",
-          points: [
-            "<strong>Co robi i co obejmuje:</strong> niecka basenowa, kaskada, obieg z pompą UV 12–15 m³/h, prowadzenie linii niskonapięciowych DC oraz weryfikacja parametrów.",
-            "<strong>Obserwacje z poligonu:</strong> w testach nocnych rejestrowano falowanie powierzchni, przenoszenie drgań na elementy konstrukcji oraz zachowanie wiązek laserowych na wodzie i próbkach.",
-            "<strong>Wnioski:</strong> ujęcia i obserwacje z poligonu traktujemy jako materiał dokumentacyjny z testów terenowych, bez przypisywania im niesprawdzonych twierdzeń."
-          ]
-        },
-        ground: {
-          title: "Baterie gruntowe i pomiar OWON B35T+ — dane z poligonu",
-          lead: "Trzy moduły ogniw gruntowych zestawione na poligonie z bezpośrednim pomiarem napięcia True RMS.",
-          points: [
-            "<strong>Konfiguracja stanowiska:</strong> trzy obudowane moduły ogniw gruntowych spięte przewodami pomiarowymi z multimetrem cyfrowym <strong>OWON B35T+ True RMS</strong> oraz zbiornik Mauzer pełniący rolę klatki Faradaya.",
-            "<strong>Twarde odczyty i logi:</strong> bezpośredni odczyt z wyświetlacza <strong>320.5 mV DC</strong> (0.3205 V) oraz zarejestrowane serie czasowe CSV z poligonu w warunkach chłodu (stabilny przebieg <strong>0.4270–0.4334 V</strong>, śr. 0.4281 V, oraz seria dynamiczna <strong>0.1442–0.9980 V</strong>, śr. 0.5528 V).",
-            "<strong>Wnioski inżynieryjne:</strong> logi dokumentują realną pracę elektrochemiczną układu w terenie oraz pozwalają oddzielić stabilne stany pracy od wahań obciążenia i warunków zewnętrznych."
+        badge: "TRL 7/8 • 100% REALNYCH ZDJĘĆ Z POLIGONU (BEZ AI)",
+        hero_h2: "Autentyczny poligon badawczo-wdrożeniowy — zero grafik generowanych przez AI",
+        hero_p: "Wszystkie zdjęcia i pomiary na stronie pochodzą z rzeczywistych stanowisk w Gorzowie Wielkopolskim (bez „żółtego AI”). Ekosystem BIOOAZA Sp. z o.o. rozwijany jest w architekturze niskiego tła elektromagnetycznego (Low-EMF) oraz zasilania niskonapięciowego DC.",
+        status_html: "<strong>Aktywny rozwój i ścieżka wdrożeniowa:</strong> złożone karty projektowe w <strong>GOT</strong> (aktualizacja podmiotu na <strong>BIOOAZA Sp. z o.o.</strong> oraz gotowość <strong>TRL 7/8</strong>) oraz bieżący dialog z otoczeniem inwestycyjnym — m.in. odzew po kontakcie z <strong>eCapital</strong> — przy ciągłej pracy poligonowej i pomiarowej w Gorzowie Wielkopolskim.",
+        m1_num: "01 • OBIEKT FLAGOWY • DOWÓD BADAŃ B+R",
+        m1_title: "Modułowy System Wibroakustyczno-Termiczny (Fotel B+R)",
+        m1_desc: "Flagowa, modułowa platforma regeneracyjna w architekturze niskiego tła EMF (zasilanie DC, uziemienie), łącząca stymulację wibroakustyczną niskiej częstotliwości, podgrzewanie strefowe oraz układ mechaniczno-refleksologiczny (kamienie/krzemienie i elementy miedziane w protokole sesyjnym). Osłona welurowa chroni wewnętrzną geometrię konstrukcyjną (szczegóły w ramach NDA).",
+        prot_head: "Protokół PRZED / PO — Sesja #01/2026-12-08 (Ola, 30 min, 20 °C)",
+        prot_pdf: "Karta PDF (Prot1.pdf)",
+        prot_meta_html: "Układ: <strong>wibroakustyka + uziemienie Cu (DC)</strong>, elementy miedziane (szyja, kończyny) i krzemień w prawej dłoni • WT3122: <strong>E: 56–109 V/m</strong> (tło gniazd 230 V AC i zasilacza obok), <strong>H: 0,00–0,23 μT</strong>. Rozwiązanie B+R (nie wyrób medyczny).",
+        th_param: "Parametr",
+        th_before: "PRZED",
+        th_after: "PO",
+        th_diff: "Różnica",
+        row_bp: "Ciśnienie SYS / DIA [mmHg] (OMRON)",
+        row_hr_omron: "Tętno OMRON [ud./min]",
+        row_spo2: "Saturacja SpO2 [%] (JUMPER)",
+        row_hr_jumper: "Tętno PR [bpm] (JUMPER)",
+        prot_notes_html: "<strong>PRZED:</strong> stres, zmęczenie po pracy. <strong>PO:</strong> rozluźnienie, senność; szybki upływ czasu, chęć dłuższego pozostania na fotelu. <em>Pierwszy protokół w bazie — kolejne sesje będą systematycznie dopisywane.</em>",
+        m2_num: "02 • STREFA WODNA (4 UJĘCIA • BEZ AI)",
+        m2_title: "Biobasen — Cymatyczny System Rezonansu Wodnego",
+        m2_desc_html: "<strong>Prawdziwe zdjęcia, nie grafiki AI.</strong> Zewnętrzny układ hydro-wibroakustyczny z przetwornikiem rezonansowym, promiennikiem weryfikowanym miernikiem oraz cyrkulacją i pompą UV (12–15 m³/h) bez agresywnej chemii.",
+        m3_num: "03 • WELLNESS & DACH",
+        m3_title: "Vibrosauna — Hybryda Termomechaniczna Low-EMF",
+        m3_desc: "Połączenie bodźca cieplnego i drgań mechanicznych niskiej częstotliwości w architekturze niskiego tła EMF — kierunek wdrożeniowy dla stref regeneracji i rynków PL / DACH.",
+        m4_num: "04 • OFF-GRID & B+R",
+        m4_title: "Ogniwa Gruntowo-Galwaniczne",
+        m4_desc: "Eksperymentalny układ ogniw gruntowo-galwanicznych rozwijany w ramach zaplecza off-grid i weryfikacji niskonapięciowych potencjałów elektrochemicznych na poligonie badawczym.",
+        m5_num: "05 • REZONANS PLENEROWY",
+        m5_title: "Plenerowy Rezonator Akustyczno-Cymatyczny",
+        m5_desc: "Zewnętrzny moduł wzbudzania drgań mechanicznych i rezonansu w strefie ogrodowej (obecnie w planowej pauzie zimowej, z zachowaniem dokumentacji pomiarowej).",
+        footer_legal_html: "<strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski • KRS: <strong>0001275359</strong> • NIP: <strong>5993318938</strong> • Kapitał zakładowy: <strong>5 000 zł</strong>",
+        footer_note: "BIOOAZA LIVING LAB — poligon badawczo-wdrożeniowy (TRL 7/8), 100% rzeczywistych ujęć i pomiarów (bez AI). Materiały mają charakter informacyjno-rozwojowy i nie stanowią wyrobu medycznego.",
+        switch_btn: (i, n) => `Zmień ujęcie (${i}/${n})`,
+        captions: {
+          m1: ["Prawdziwe zdjęcie z poligonu (bez AI) — modułowy fotel B+R w osłonie welurowej (NDA)"],
+          m2: [
+            "Prawdziwe zdjęcie (bez AI) — biobasen, widok nocny strefy wodnej (1/4)",
+            "Prawdziwe zdjęcie (bez AI) — strefa basenowa w nocy (2/4)",
+            "Prawdziwe zdjęcie (bez AI) — tafla wody i struktura powierzchniowa (3/4)",
+            "Prawdziwe zdjęcie (bez AI) — miernik przyłożony do promiennika przy basenie (4/4)"
+          ],
+          m3: [
+            "Prawdziwe zdjęcie (bez AI) — vibrosauna, wejście i komora drewniana (1/2)",
+            "Prawdziwe zdjęcie (bez AI) — wnętrze komory i układ grzewczy (2/2)"
+          ],
+          m4: ["Prawdziwe zdjęcie (bez AI) — ogniwa gruntowo-galwaniczne"],
+          m5: [
+            "Prawdziwe zdjęcie (bez AI) — plenerowy rezonator akustyczno-cymatyczny (1/2)",
+            "Prawdziwe zdjęcie (bez AI) — plenerowy rezonator w warunkach nocnych (2/2)"
           ]
         }
       },
       de: {
-        chair: {
-          title: "Vibroakustischer Sessel — Technik & Testbeobachtungen",
-          lead: "Zentrale Station für niederfrequente vibroakustische Stimulation im Low-/Zero-EMF-Umfeld.",
-          points: [
-            "<strong>Funktion & Aufbau:</strong> Innen- und Testfeld-Stationen (Grottgera 8) mit Schwingungsdämpfung, kupfernem Erdungselement und reproduzierbarem Session-Protokoll.",
-            "<strong>Beobachtungen aus Sessions:</strong> wiederholt wurden deutliche Entspannung und Einschlafen nach Sessions beobachtet sowie subjektive Rückmeldungen (u. a. Entlastung im Schulterblattbereich).",
-            "<strong>Einordnung & Nachweise:</strong> anwendungsbezogene Beobachtungen (kein Medizinprodukt), ergänzt durch <strong>VOR/NACH</strong>-Messungen (OMRON, JUMPER) und EMF-Kontrolle."
-          ]
-        },
-        resonator: {
-          title: "Externes Resonanz- & Vibroakustikmodul — Funktion & Status",
-          lead: "Außenmodul für resonante/vibroakustische Kopplung im Bereich Kaskade und Pool.",
-          points: [
-            "<strong>Funktion:</strong> kontrollierte Schwingungs-/Resonanzkopplung im Außenbereich mit Niedervolt-DC und EMF-Verifikation.",
-            "<strong>Testbeobachtungen:</strong> in Feldversuchen wurden Schwingungsübertragung sowie optische Muster bei Nacht dokumentiert.",
-            "<strong>Aktueller Status:</strong> derzeit in winterlicher Feldpause (Verstärker entnommen)."
-          ]
-        },
-        sauna: {
-          title: "Vibrosauna — Technik & Einsatzbereich",
-          lead: "Kombination aus Wärmeimpuls und Vibration in Low-EMF-Architektur.",
-          points: [
-            "<strong>Funktion:</strong> Wärme- und Schwingungsstation mit reduziertem EMF-Hintergrund für Wellness und den DACH-Markt.",
-            "<strong>Konstruktionsfazit:</strong> gedämpfte Montage der Aktuatoren und saubere Kabelführung.",
-            "<strong>Marktbezug:</strong> geeignet für B2B-Pilotanlagen und Lizenzen."
-          ]
-        },
-        pool: {
-          title: "Pool & Wasserzone — Aufbau & Feldbeobachtungen",
-          lead: "Wasserbereich mit Kaskade, Kreislauf mit UV-Pumpe 12–15 m³/h und optischen Tests.",
-          points: [
-            "<strong>Aufbau:</strong> Becken, Kaskade, Wasserkreislauf mit UV-Pumpe 12–15 m³/h sowie Niedervolt-DC-Leitungen.",
-            "<strong>Feldbeobachtungen:</strong> Nachtaufnahmen zeigten Oberflächenwellen und Rahmenvibrationen.",
-            "<strong>Einordnung:</strong> Feld-Dokumentation ohne unbewiesene Heilbehauptungen."
-          ]
-        },
-        ground: {
-          title: "Bodenzellen & OWON B35T+ Messung — Feldwerte",
-          lead: "Drei gekoppelte Bodenzellen-Module mit direkter True-RMS-Spannungsmessung.",
-          points: [
-            "<strong>Aufbau:</strong> drei Bodenzellen-Gehäuse verbunden mit dem Digitalmultimeter <strong>OWON B35T+ True RMS</strong> sowie Mauzer-Tank als Faraday-Käfig.",
-            "<strong>Messwerte & Logs:</strong> direkte Anzeige <strong>320.5 mV DC</strong> (0.3205 V) sowie CSV-Zeitreihen bei Kälte (stabil <strong>0.4270–0.4334 V</strong> und dynamisch <strong>0.1442–0.9980 V</strong>).",
-            "<strong>Fazit:</strong> sachliche Messbasis für B2B-Gespräche und technische Prüfungen."
+        badge: "TRL 7/8 • 100 % ECHTE FOTOS VOM TESTGELAENDE (OHNE KI)",
+        hero_h2: "Authentisches F&E-Testgelaende — keine KI-generierten Grafiken",
+        hero_p: "Alle Fotos und Messungen stammen von realen Aufbauten in Gorzow Wielkopolski (ohne KI-Grafiken). Das Oekosystem von BIOOAZA Sp. z o.o. nutzt eine Low-EMF-Architektur sowie Kleinspannung (DC).",
+        status_html: "<strong>Aktive Entwicklung &amp; Umsetzung:</strong> Projektkarten bei <strong>GOT</strong> eingereicht (Aktualisierung auf <strong>BIOOAZA Sp. z o.o.</strong> sowie <strong>TRL 7/8</strong>) sowie laufender Dialog mit Investoren und Partnern (u. a. Rueckmeldung nach Kontakt mit <strong>eCapital</strong>) bei fortlaufender Testarbeit vor Ort.",
+        m1_num: "01 • FLAGGSCHIFF • F&E-NACHWEIS",
+        m1_title: "Modulares Vibroakustik- &amp; Thermosystem (F&amp;E-Sessel)",
+        m1_desc: "Modulare Regenerationsplattform in Low-EMF-Bauweise (DC, Erdung) mit niederfrequenter Vibroakustik, Zonenwaerme sowie mechanisch-reflexologischer Anordnung (Steine/Feuerstein und Kupfer im Protokoll). Samtbezug schuetzt die innere Konstruktion (Details unter NDA).",
+        prot_head: "VORHER / NACHHER-Protokoll — Sitzung #01/2026-12-08 (Ola, 30 Min., 20 °C)",
+        prot_pdf: "PDF-Karte (Prot1.pdf)",
+        prot_meta_html: "Aufbau: <strong>Vibroakustik + Cu-Erdung (DC)</strong>, Kupfer (Hals, Extremitaeten) und Feuerstein in der rechten Hand • WT3122: <strong>E: 56–109 V/m</strong> (230-V-AC-Steckdosen und Netzteil am Tisch), <strong>H: 0,00–0,23 μT</strong>. F&amp;E-System (kein Medizinprodukt).",
+        th_param: "Parameter",
+        th_before: "VORHER",
+        th_after: "NACHHER",
+        th_diff: "Differenz",
+        row_bp: "Blutdruck SYS / DIA [mmHg] (OMRON)",
+        row_hr_omron: "Puls OMRON [/Min.]",
+        row_spo2: "Saettigung SpO2 [%] (JUMPER)",
+        row_hr_jumper: "Puls PR [bpm] (JUMPER)",
+        prot_notes_html: "<strong>VORHER:</strong> Stress, Muedigkeit nach der Arbeit. <strong>NACHHER:</strong> Entspannung, Muedigkeit/Schlaefrigkeit; schnelles Zeitgefuehl, Wunsch laenger zu bleiben. <em>Erstes Protokoll — weitere Sitzungen folgen laufend.</em>",
+        m2_num: "02 • WASSERBEREICH (4 AUFNAHMEN • OHNE KI)",
+        m2_title: "Biopool — Kymatisches Wasserresonanzsystem",
+        m2_desc_html: "<strong>Echte Fotos, keine KI-Grafiken.</strong> Externes Hydro-Vibroakustik-System mit Resonanzwandler, Messgeraet am Strahler sowie Umwaelzung und UV-Pumpe (12–15 m³/h) ohne aggressive Chemie.",
+        m3_num: "03 • WELLNESS & DACH",
+        m3_title: "Vibrosauna — Thermomechanische Low-EMF-Hybride",
+        m3_desc: "Kombination aus Waermeimpuls und niederfrequenter mechanischer Schwingung in Holz- und Low-EMF-Architektur — Ausrichtung auf Regeneration und DACH / PL.",
+        m4_num: "04 • OFF-GRID & F&E",
+        m4_title: "Boden-Galvanische Zellen",
+        m4_desc: "Experimenteller Aufbau galvanischer Bodenzellen im Off-Grid-Bereich zur Erfassung niedriger elektrochemischer Potenziale auf dem Testgelaende.",
+        m5_num: "05 • FREILAND-RESONATOR",
+        m5_title: "Akustisch-Kymatischer Freiland-Resonator",
+        m5_desc: "Externes Schwingungs- und Resonanzmodul im Garten-/Kaskadenbereich (derzeit in geplanter Winterpause mit dokumentierten Messdaten).",
+        footer_legal_html: "<strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzow Wielkopolski • KRS: <strong>0001275359</strong> • NIP: <strong>5993318938</strong> • Stammkapital: <strong>5 000 PLN</strong>",
+        footer_note: "BIOOAZA LIVING LAB — F&amp;E-Testgelaende (TRL 7/8), 100 % echte Aufnahmen und Messungen (ohne KI). Keine medizinischen Aussagen oder Medizinprodukte.",
+        switch_btn: (i, n) => `Ansicht wechseln (${i}/${n})`,
+        captions: {
+          m1: ["Echtes Foto vom Testgelaende (ohne KI) — modularer F&E-Sessel mit Samtschutz (NDA)"],
+          m2: [
+            "Echtes Foto (ohne KI) — Biopool, Nachtansicht Wasserbereich (1/4)",
+            "Echtes Foto (ohne KI) — Poolbereich bei Nacht (2/4)",
+            "Echtes Foto (ohne KI) — Wasseroberflaeche und Struktur (3/4)",
+            "Echtes Foto (ohne KI) — Messgeraet am Strahler beim Pool (4/4)"
+          ],
+          m3: [
+            "Echtes Foto (ohne KI) — Vibrosauna, Zugang und Holzkabine (1/2)",
+            "Echtes Foto (ohne KI) — Kabineninneres und Heizeinheit (2/2)"
+          ],
+          m4: ["Echtes Foto (ohne KI) — boden-galvanische Zellen"],
+          m5: [
+            "Echtes Foto (ohne KI) — akustisch-kymatischer Freiland-Resonator (1/2)",
+            "Echtes Foto (ohne KI) — Freiland-Resonator bei Nacht (2/2)"
           ]
         }
       },
       en: {
-        chair: {
-          title: "Vibroacoustic chair — engineering overview & test observations",
-          lead: "Primary station for low-frequency vibroacoustic stimulation in a low/zero-EMF environment.",
-          points: [
-            "<strong>Function & setup:</strong> indoor and test-site chairs (Grottgera 8) with vibration damping, a copper grounding element, and a repeatable session protocol.",
-            "<strong>Session observations:</strong> deep relaxation and falling asleep after sessions were repeatedly observed, alongside subjective comfort reports (including shoulder-blade area ease).",
-            "<strong>Validation & scope:</strong> observational test data (not a medical device), paired with <strong>BEFORE/AFTER</strong> readings (OMRON, JUMPER) and EMF checks."
-          ]
-        },
-        resonator: {
-          title: "Outdoor resonance & vibroacoustic module — role & status",
-          lead: "External resonance/vibroacoustic unit paired with the cascade and pool zone.",
-          points: [
-            "<strong>Function:</strong> controlled resonance/vibration coupling outdoors with low-voltage DC power and EMF verification.",
-            "<strong>Test observations:</strong> field tests captured structural vibration transfer and optical wave patterns at night.",
-            "<strong>Current status:</strong> currently on winter field pause (amplifier pulled for bench work)."
-          ]
-        },
-        sauna: {
-          title: "Vibrosauna — engineering overview & use case",
-          lead: "Thermal stimulus combined with vibration in a low-EMF architecture.",
-          points: [
-            "<strong>Function:</strong> heat and vibration station built for low EMF in wellness and PL/DACH applications.",
-            "<strong>Engineering takeaways:</strong> damped actuator mounting and clean wiring.",
-            "<strong>Commercial fit:</strong> suited for B2B pilots and licensing."
-          ]
-        },
-        pool: {
-          title: "Pool & water zone — setup & field observations",
-          lead: "Outdoor water zone with cascade, 12–15 m³/h UV-pump loop, and optical tests.",
-          points: [
-            "<strong>Setup:</strong> pool basin, cascade, water circulation with 12–15 m³/h UV pump, and low-voltage DC lines.",
-            "<strong>Field observations:</strong> night tests showed surface ripples and frame vibration.",
-            "<strong>Scope:</strong> documented field footage without unverified medical claims."
-          ]
-        },
-        ground: {
-          title: "Ground cells & OWON B35T+ metrology — field logs",
-          lead: "Three ground-cell modules paired with direct True RMS voltage measurement.",
-          points: [
-            "<strong>Setup:</strong> three ground-cell enclosures wired to an <strong>OWON B35T+ True RMS</strong> multimeter plus Mauzer tank Faraday shielding.",
-            "<strong>Measured readings & logs:</strong> live meter reading of <strong>320.5 mV DC</strong> (0.3205 V) and cold-weather CSV logs (steady <strong>0.4270–0.4334 V</strong> and dynamic <strong>0.1442–0.9980 V</strong>).",
-            "<strong>Value:</strong> factual measurement baseline supporting B2B and technical due diligence."
+        badge: "TRL 7/8 • 100% REAL FIELD PHOTOS (NO AI)",
+        hero_h2: "Authentic R&D living lab — zero AI-generated visuals",
+        hero_p: "All photos and measurements come from real test rigs in Gorzow Wielkopolski (no AI imagery). BIOOAZA Sp. z o.o. develops its ecosystem around low-EMF architecture and low-voltage DC power.",
+        status_html: "<strong>Active R&amp;D &amp; rollout path:</strong> project cards submitted to <strong>GOT</strong> (entity update to <strong>BIOOAZA Sp. z o.o.</strong> and <strong>TRL 7/8</strong> readiness) alongside ongoing investor/partner outreach (including response following contact with <strong>eCapital</strong>) and continuous field testing.",
+        m1_num: "01 • FLAGSHIP UNIT • R&D EVIDENCE",
+        m1_title: "Modular Vibroacoustic-Thermal System (R&amp;D Chair)",
+        m1_desc: "Modular recovery platform built for low-EMF operation (DC power, earthing), combining low-frequency vibroacoustic stimulation, zone heating, and reflexology/stone-flint/copper elements per protocol. Velour cover protects internal geometry (details under NDA).",
+        prot_head: "BEFORE / AFTER Protocol — Session #01/2026-12-08 (Ola, 30 min, 20 °C)",
+        prot_pdf: "PDF Sheet (Prot1.pdf)",
+        prot_meta_html: "Setup: <strong>vibroacoustics + Cu earthing (DC)</strong>, copper (neck, limbs) and flint in right hand • WT3122: <strong>E: 56–109 V/m</strong> (nearby 230 V AC outlets and table PSU), <strong>H: 0.00–0.23 μT</strong>. R&amp;D prototype (not a medical device).",
+        th_param: "Parameter",
+        th_before: "BEFORE",
+        th_after: "AFTER",
+        th_diff: "Delta",
+        row_bp: "Blood pressure SYS / DIA [mmHg] (OMRON)",
+        row_hr_omron: "Heart rate OMRON [/min]",
+        row_spo2: "Saturation SpO2 [%] (JUMPER)",
+        row_hr_jumper: "Pulse PR [bpm] (JUMPER)",
+        prot_notes_html: "<strong>BEFORE:</strong> stress, post-work fatigue. <strong>AFTER:</strong> relaxation, drowsiness; time passed quickly, desire to stay longer. <em>First protocol logged — further sessions will be added continuously.</em>",
+        m2_num: "02 • WATER ZONE (4 SHOTS • NO AI)",
+        m2_title: "Biopool — Cymatic Water Resonance System",
+        m2_desc_html: "<strong>Real photos, not AI renders.</strong> Outdoor hydro-vibroacoustic assembly with resonance transducer, meter check on emitter, and circulation with UV pump (12–15 m³/h) without harsh chemicals.",
+        m3_num: "03 • WELLNESS & DACH",
+        m3_title: "Vibrosauna — Low-EMF Thermomechanical Hybrid",
+        m3_desc: "Combines thermal input and low-frequency mechanical vibration in a low-EMF timber setup aimed at recovery spaces and PL / DACH markets.",
+        m4_num: "04 • OFF-GRID & R&D",
+        m4_title: "Ground-Galvanic Cells",
+        m4_desc: "Experimental ground-galvanic cell array supporting off-grid R&amp;D and low-voltage electrochemical potential logging on the test site.",
+        m5_num: "05 • OUTDOOR RESONATOR",
+        m5_title: "Outdoor Acoustic-Cymatic Resonator",
+        m5_desc: "External mechanical vibration and resonance module by the garden/cascade zone (currently on planned winter pause with test records kept).",
+        footer_legal_html: "<strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzow Wielkopolski • KRS: <strong>0001275359</strong> • NIP: <strong>5993318938</strong> • Share capital: <strong>5,000 PLN</strong>",
+        footer_note: "BIOOAZA LIVING LAB — R&amp;D testbed (TRL 7/8), 100% real captures and measurements (no AI). Informational/R&amp;D material only; not a medical device.",
+        switch_btn: (i, n) => `Next shot (${i}/${n})`,
+        captions: {
+          m1: ["Real field photo (no AI) — modular R&D chair in velour cover (NDA)"],
+          m2: [
+            "Real photo (no AI) — biopool, night view of water zone (1/4)",
+            "Real photo (no AI) — pool area at night (2/4)",
+            "Real photo (no AI) — water surface and structure (3/4)",
+            "Real photo (no AI) — meter placed on emitter by the pool (4/4)"
+          ],
+          m3: [
+            "Real photo (no AI) — vibrosauna, entry and timber cabin (1/2)",
+            "Real photo (no AI) — cabin interior and heating setup (2/2)"
+          ],
+          m4: ["Real photo (no AI) — ground-galvanic cells"],
+          m5: [
+            "Real photo (no AI) — outdoor acoustic-cymatic resonator (1/2)",
+            "Real photo (no AI) — outdoor resonator at night (2/2)"
           ]
         }
       }
     };
 
-    const texts = {
-      pl: {
-        badge: "POLIGON B+R GORZÓW WLKP. • TRL 7/8 • OFF-GRID & ZERO-EMF",
-        h1: "Stanowiska wibroakustyczne i układy hybrydowe w środowisku niskiego tła (Zero-EMF)",
-        heroP: "Rozwijamy i testujemy w warunkach poligonowych (ul. Artura Grottgera 8, Gorzów Wielkopolski) stanowiska wibroakustyczne, układ strefy wodnej oraz zaplecze pomiarowe pod kątem wdrożeń B2B, pilotaży i rynków zagranicznych (w tym DACH). Rozwiązania nie stanowią wyrobu medycznego.",
-        cta: "Kontakt dla inwestorów i partnerów",
-        c1t: "Zero-EMF — kontrola tła elektromagnetycznego",
-        c1p: "Niskonapięciowe zasilanie DC, miedziany element uziemiający i wyrównanie potencjałów, ekranowanie w zbiorniku Mauzer (klatka Faradaya) oraz weryfikacja pomiarowa.",
-        c2t: "Off-Grid i zaplecze pomiarowe B+R",
-        c2p: "Praca na stanowiskach wewnętrznych i poligonowych, obieg wody z pompą UV 12–15 m³/h, logi napięciowe True RMS oraz protokoły PRZED i PO.",
-        tagChair: "Moduł 1 • Rdzeń", titleChair: "Fotel wibroakustyczny", shortChair: "Stymulacja wibroakustyczna, miedziany element uziemiający i protokół PRZED / PO.",
-        tagRes: "Moduł 2 • Zewnętrzny", titleRes: "Moduł rezonansowo-wibroakustyczny", shortRes: "Sprzężenie z kaskadą/basenem i niskim napięciem DC (pauza zimowa).",
-        tagSauna: "Moduł 3 • Wellness / DACH", titleSauna: "Vibrosauna", shortSauna: "Połączenie bodźca cieplnego i wibracji w architekturze niskiego EMF.",
-        tagPool: "Moduł 4 • Strefa wodna", titlePool: "Basen i strefa wodna", shortPool: "Niecka basenowa, kaskada, obieg z pompą UV 12–15 m³/h i testy optyczne.",
-        tagGround: "Moduł 5 • Zaplecze B+R", titleGround: "Baterie gruntowe i pomiar", shortGround: "Trzy ogniwa gruntowe, bufor/ekranowanie w Mauzerze i logi OWON B35T+ (320.5 mV).",
-        mp: "Rejestrujemy logi napięć True RMS (OWON B35T+: m.in. 320.5 mV na wyjściu modułu gruntowego oraz serie 0.427–0.433 V i 0.144–0.998 V) oraz pomiary PRZED i PO sesji (OMRON: SYS/DIA, tętno; JUMPER: SpO2, tętno, PI%).",
-        b2bp: "Prowadzimy rozmowy w zakresie pilotaży B2B, dystrybucji oraz licencjonowania (rynek krajowy i DACH) z partnerami branżowymi, obiektami wellness i inwestorami."
-      },
-      de: {
-        badge: "F&E-TESTFELD GORZÓW WLKP. • TRL 7/8 • OFF-GRID & ZERO-EMF",
-        h1: "Vibroakustische Stationen & Hybridsysteme im Low-/Zero-EMF-Umfeld",
-        heroP: "Entwicklung und Feldtests in Gorzów Wielkopolski (ul. Artura Grottgera 8): Vibroakustik, Wasserzone und Messtechnik für B2B-Piloten, Partner und den DACH-Markt. Kein Medizinprodukt.",
-        cta: "Kontakt für Investoren & Partner",
-        c1t: "Zero-EMF — Kontrolle elektromagnetischer Felder",
-        c1p: "Niedervolt-DC, kupfernes Erdungselement und Potenzialausgleich, Abschirmung im Mauzer-Tank (Faraday-Käfig) sowie laufende Messprüfung.",
-        c2t: "Off-Grid & F&E-Messtechnik",
-        c2p: "Innen- und Außenstationen, Wasserkreislauf mit UV-Pumpe 12–15 m³/h, True-RMS-Spannungslogs sowie VOR/NACH-Protokolle.",
-        tagChair: "Modul 1 • Kern", titleChair: "Vibroakustischer Sessel", shortChair: "Vibroakustische Stimulation, Erdungselement und VOR/NACH-Protokoll.",
-        tagRes: "Modul 2 • Außenbereich", titleRes: "Resonanz- & Vibroakustikmodul", shortRes: "Kopplung mit Kaskade/Pool und Niedervolt-DC (Winterpause).",
-        tagSauna: "Modul 3 • Wellness / DACH", titleSauna: "Vibrosauna", shortSauna: "Wärmeimpuls und Vibration in Low-EMF-Architektur.",
-        tagPool: "Modul 4 • Wasserzone", titlePool: "Pool & Wasserzone", shortPool: "Becken, Kaskade, UV-Pumpe 12–15 m³/h und optische Tests.",
-        tagGround: "Modul 5 • F&E-Basis", titleGround: "Bodenzellen & Messung", shortGround: "Drei Bodenzellen, Mauzer-Abschirmung und OWON B35T+ Logs (320.5 mV).",
-        mp: "Erfassung von True-RMS-Spannungslogs (OWON B35T+: u. a. 320.5 mV sowie Reihen 0.427–0.433 V und 0.144–0.998 V) sowie VOR/NACH-Werten (OMRON, JUMPER).",
-        b2bp: "Gespräche zu B2B-Piloten, Vertrieb und Lizenzen (PL & DACH) mit Branchenpartnern, Wellnessbetrieben und Investoren."
-      },
-      en: {
-        badge: "R&D TEST SITE GORZÓW WLKP. • TRL 7/8 • OFF-GRID & ZERO-EMF",
-        h1: "Vibroacoustic stations & hybrid setups in a low/zero-EMF environment",
-        heroP: "Field development and testing in Gorzów Wielkopolski (ul. Artura Grottgera 8) covering vibroacoustics, water-zone setup, and metrology for B2B pilots, partners, and DACH markets. Not a medical device.",
-        cta: "Contact for investors & partners",
-        c1t: "Zero-EMF — electromagnetic background control",
-        c1p: "Low-voltage DC power, copper grounding element and equipotential bonding, Mauzer tank shielding (Faraday cage), and measurement checks.",
-        c2t: "Off-Grid & R&D measurement setup",
-        c2p: "Indoor and outdoor stations, water loop with 12–15 m³/h UV pump, True RMS voltage logs, and BEFORE/AFTER protocols.",
-        tagChair: "Module 1 • Core", titleChair: "Vibroacoustic chair", shortChair: "Vibroacoustic stimulation, copper grounding element, and BEFORE/AFTER protocol.",
-        tagRes: "Module 2 • Outdoor", titleRes: "Resonance & vibroacoustic module", shortRes: "Paired with cascade/pool and low-voltage DC (winter pause).",
-        tagSauna: "Module 3 • Wellness / DACH", titleSauna: "Vibrosauna", shortSauna: "Thermal stimulus combined with vibration in low-EMF setup.",
-        tagPool: "Module 4 • Water zone", titlePool: "Pool & water zone", shortPool: "Pool basin, cascade, 12–15 m³/h UV-pump loop, and optical tests.",
-        tagGround: "Module 5 • R&D base", titleGround: "Ground cells & metrology", shortGround: "Three ground cells, Mauzer shielding, and OWON B35T+ logs (320.5 mV).",
-        mp: "Logging True RMS voltage (OWON B35T+: e.g. 320.5 mV live reading plus 0.427–0.433 V and 0.144–0.998 V logs) and BEFORE/AFTER readings (OMRON, JUMPER).",
-        b2bp: "Open to B2B pilots, distribution, and licensing discussions (PL & DACH) with industry partners, wellness venues, and investors."
-      }
+    const GALLERIES = {
+      m1: ["assets/Fotel.jpg"],
+      m2: ["assets/Basen1.jpg", "assets/Basen2.jpg", "assets/Basen3.jpg", "assets/WTB.jpg"],
+      m3: ["assets/Sauna1.jpg", "assets/Sauna2.jpg"],
+      m4: ["assets/Bateria.jpg"],
+      m5: ["assets/Kam1.jpg", "assets/Kam2.jpg"]
     };
 
-    function renderModalContent() {
-      const m = (modulesData[currentLang] || modulesData.pl)[currentModule] || modulesData.pl.chair;
-      document.getElementById("modal-title").textContent = m.title;
-      document.getElementById("modal-lead").textContent = m.lead;
-      document.getElementById("modal-points").innerHTML = m.points.map(p => `<li>${p}</li>`).join("");
-      document.querySelectorAll(".mod-card").forEach(el => el.classList.remove("selected"));
-      const activeCard = document.getElementById("card-" + currentModule);
-      if (activeCard) activeCard.classList.add("selected");
+    let currentLang = "pl";
+    const cardIndex = { m1: 0, m2: 0, m3: 0, m4: 0, m5: 0 };
+
+    function renderCards() {
+      const t = TRANSLATIONS[currentLang];
+      document.querySelectorAll(".bio-card[data-module]").forEach((card) => {
+        const mod = card.getAttribute("data-module");
+        const srcs = GALLERIES[mod];
+        const caps = t.captions[mod];
+        const idx = cardIndex[mod] % srcs.length;
+        const img = card.querySelector(".bio-img");
+        const cap = card.querySelector(".bio-caption");
+        const btn = card.querySelector(".bio-next-btn");
+        if (img) img.src = srcs[idx];
+        if (cap) cap.textContent = caps[idx] || "";
+        if (btn) {
+          if (srcs.length > 1) {
+            btn.style.display = "inline-block";
+            btn.textContent = t.switch_btn(idx + 1, srcs.length);
+          } else {
+            btn.style.display = "none";
+          }
+        }
+      });
     }
 
-    function openModuleModal(key) {
-      currentModule = key;
-      renderModalContent();
-      document.getElementById("module-modal").classList.add("open");
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "pl";
+      document.documentElement.lang = currentLang;
+      const t = TRANSLATIONS[currentLang];
+
+      document.querySelectorAll(".bio-lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (!(key in t)) return;
+        if (key.endsWith("_html")) {
+          el.innerHTML = t[key];
+        } else {
+          el.textContent = t[key];
+        }
+      });
+
+      renderCards();
     }
 
-    function closeModuleModal() {
-      document.getElementById("module-modal").classList.remove("open");
-    }
+    document.querySelectorAll(".bio-lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+    });
 
-    function setLang(l) {
-      currentLang = l;
-      const d = texts[l] || texts.pl;
-      document.documentElement.lang = l;
-      document.getElementById("t-badge").textContent = d.badge;
-      document.getElementById("t-h1").textContent = d.h1;
-      document.getElementById("t-hero-p").textContent = d.heroP;
-      document.getElementById("t-cta").textContent = d.cta;
-      document.getElementById("t-c1-t").textContent = d.c1t;
-      document.getElementById("t-c1-p").textContent = d.c1p;
-      document.getElementById("t-c2-t").textContent = d.c2t;
-      document.getElementById("t-c2-p").textContent = d.c2p;
-      document.getElementById("tag-chair").textContent = d.tagChair;
-      document.getElementById("title-chair").textContent = d.titleChair;
-      document.getElementById("short-chair").textContent = d.shortChair;
-      document.getElementById("tag-resonator").textContent = d.tagRes;
-      document.getElementById("title-resonator").textContent = d.titleRes;
-      document.getElementById("short-resonator").textContent = d.shortRes;
-      document.getElementById("tag-sauna").textContent = d.tagSauna;
-      document.getElementById("title-sauna").textContent = d.titleSauna;
-      document.getElementById("short-sauna").textContent = d.shortSauna;
-      document.getElementById("tag-pool").textContent = d.tagPool;
-      document.getElementById("title-pool").textContent = d.titlePool;
-      document.getElementById("short-pool").textContent = d.shortPool;
-      document.getElementById("tag-ground").textContent = d.tagGround;
-      document.getElementById("title-ground").textContent = d.titleGround;
-      document.getElementById("short-ground").textContent = d.shortGround;
-      document.getElementById("t-m-p").textContent = d.mp;
-      document.getElementById("t-b2b-p").textContent = d.b2bp;
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-      document.querySelector(`.lang-btn[onclick="setLang('${l}')"]`).classList.add("active");
-      renderModalContent();
-    }
+    document.querySelectorAll(".bio-card[data-module]").forEach((card) => {
+      const mod = card.getAttribute("data-module");
+      const btn = card.querySelector(".bio-next-btn");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        cardIndex[mod] = (cardIndex[mod] + 1) % GALLERIES[mod].length;
+        renderCards();
+      });
+    });
+
+    applyLanguage("pl");
   </script>
 </body>
 </html>
