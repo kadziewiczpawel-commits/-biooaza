@@ -8,32 +8,63 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #060b0e;
+      background: #05090c;
       color: #eef6f4;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.55;
     }
-    .bio-topbar {
+    @keyframes logoEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    @keyframes haloPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1px rgba(224, 159, 90, 0.7),
+          0 0 38px rgba(45, 212, 191, 0.36),
+          0 18px 45px rgba(0, 0, 0, 0.65);
+      }
+      50% {
+        box-shadow:
+          0 0 0 1px rgba(242, 185, 118, 0.95),
+          0 0 56px rgba(45, 212, 191, 0.55),
+          0 20px 55px rgba(0, 0, 0, 0.72);
+      }
+    }
+    .bio-section {
       max-width: 1140px;
-      margin: 18px auto 0;
-      padding: 0 16px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+    .bio-hero-banner {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
+      text-align: center;
+      gap: 18px;
+      padding: 32px 22px 28px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(45, 212, 191, 0.28), transparent 52%),
+        radial-gradient(circle at 50% 88%, rgba(224, 159, 90, 0.22), transparent 55%),
+        linear-gradient(160deg, rgba(9, 34, 38, 0.98), rgba(18, 15, 13, 0.98));
+      border: 1px solid rgba(56, 212, 188, 0.45);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+      margin-bottom: 18px;
     }
-    .bio-brand-tag {
-      font-size: 13px;
-      font-weight: 600;
-      color: #9fc2bc;
-      letter-spacing: 0.03em;
-    }
-    .bio-lang-switch {
+    .bio-lang-floating {
+      align-self: flex-end;
       display: inline-flex;
       gap: 6px;
-      background: rgba(12, 24, 28, 0.92);
-      border: 1px solid rgba(126, 240, 220, 0.25);
+      background: rgba(8, 17, 20, 0.88);
+      border: 1px solid rgba(126, 240, 220, 0.28);
       padding: 4px;
       border-radius: 12px;
     }
@@ -41,69 +72,71 @@
       border: 1px solid transparent;
       background: transparent;
       color: #c7ded9;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 13px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .bio-lang-btn.active {
-      background: rgba(56, 212, 188, 0.2);
-      border-color: rgba(56, 212, 188, 0.55);
+      background: rgba(56, 212, 188, 0.22);
+      border-color: rgba(56, 212, 188, 0.6);
       color: #7ef0dc;
     }
-    .bio-section {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 18px 16px 36px;
-    }
-    .bio-hero-banner {
+    .bio-logo-stage {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 24px;
-      padding: 26px;
-      border-radius: 20px;
-      background:
-        radial-gradient(circle at 12% 20%, rgba(45, 212, 191, 0.24), transparent 45%),
-        radial-gradient(circle at 88% 80%, rgba(224, 159, 90, 0.22), transparent 50%),
-        linear-gradient(135deg, rgba(11, 36, 40, 0.96), rgba(24, 18, 14, 0.96));
-      border: 1px solid rgba(56, 212, 188, 0.4);
-      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
-      margin-bottom: 18px;
+      width: 100%;
+      animation: logoEntrance 0.7s ease-out both;
     }
     .bio-logo-hero {
-      width: 142px;
-      height: 142px;
+      width: 220px;
+      max-width: 72vw;
+      height: auto;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid rgba(224, 159, 90, 0.75);
-      box-shadow: 0 0 28px rgba(45, 212, 191, 0.3);
+      border-radius: 22px;
+      border: 2px solid rgba(224, 159, 90, 0.8);
+      animation: haloPulse 3.6s ease-in-out infinite;
     }
-    .bio-hero-copy { flex: 1 1 320px; }
+    .bio-hero-copy {
+      max-width: 780px;
+      width: 100%;
+      text-align: center;
+    }
     .bio-hero-copy h1 {
-      margin: 6px 0 8px;
+      margin: 10px 0 8px;
       font-size: 30px;
+      line-height: 1.2;
       letter-spacing: 0.03em;
       color: #7ef0dc;
     }
+    .bio-living-lab {
+      white-space: nowrap;
+    }
     .bio-hero-copy h2 {
       margin: 0 0 10px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       color: #ffffff;
     }
-    .bio-hero-copy p { margin: 0; color: #cde3de; font-size: 14px; }
+    .bio-hero-copy p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #cde3de;
+      font-size: 14px;
+    }
     .bio-badge {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.05em;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(56, 212, 188, 0.16);
       color: #7ef0dc;
-      border: 1px solid rgba(56, 212, 188, 0.4);
+      border: 1px solid rgba(56, 212, 188, 0.42);
     }
     .bio-status-strip {
       display: flex;
@@ -216,24 +249,40 @@
     }
     .bio-footer-legal { margin: 0 0 6px; color: #e2f2ee; }
     .bio-footer-note { margin: 0; font-size: 12px; color: #8cb0aa; }
+    @media (max-width: 640px) {
+      .bio-hero-banner {
+        padding: 20px 14px 24px;
+        gap: 14px;
+      }
+      .bio-logo-hero {
+        width: 190px;
+        max-width: 68vw;
+      }
+      .bio-hero-copy h1 {
+        font-size: 22px;
+      }
+      .bio-hero-copy h2 {
+        font-size: 16px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="bio-topbar">
-    <span class="bio-brand-tag">biooaza.eu • BIOOAZA Sp. z o.o. • TRL 7/8</span>
-    <div class="bio-lang-switch" role="group" aria-label="Language switch">
-      <button type="button" class="bio-lang-btn active" data-lang="pl">PL</button>
-      <button type="button" class="bio-lang-btn" data-lang="de">DE</button>
-      <button type="button" class="bio-lang-btn" data-lang="en">EN</button>
-    </div>
-  </div>
-
   <section id="moduly-biooaza" class="bio-section">
     <div class="bio-hero-banner">
-      <img src="assets/Logo.jpg" alt="BIOOAZA LIVING LAB" class="bio-logo-hero" />
+      <div class="bio-lang-floating" role="group" aria-label="Language switch">
+        <button type="button" class="bio-lang-btn active" data-lang="pl">PL</button>
+        <button type="button" class="bio-lang-btn" data-lang="de">DE</button>
+        <button type="button" class="bio-lang-btn" data-lang="en">EN</button>
+      </div>
+
+      <div class="bio-logo-stage">
+        <img src="assets/Logo.jpg" alt="BIOOAZA LIVING LAB" class="bio-logo-hero" />
+      </div>
+
       <div class="bio-hero-copy">
         <span class="bio-badge" data-i18n="badge">TRL 7/8 • 100% REALNYCH ZDJĘĆ Z POLIGONU (BEZ AI)</span>
-        <h1>BIOOAZA LIVING LAB</h1>
+        <h1>BIOOAZA <span class="bio-living-lab">LIVING LAB</span></h1>
         <h2 data-i18n="hero_h2">Autentyczny poligon badawczo-wdrożeniowy — zero grafik generowanych przez AI</h2>
         <p data-i18n="hero_p">
           Wszystkie zdjęcia i pomiary na stronie pochodzą z rzeczywistych stanowisk w Gorzowie Wielkopolskim
@@ -537,7 +586,7 @@
         m5_title: "Outdoor Acoustic-Cymatic Resonator",
         m5_desc: "External mechanical vibration and resonance module by the garden/cascade zone (currently on planned winter pause with test records kept).",
         footer_legal_html: "<strong>BIOOAZA Sp. z o.o.</strong> • ul. Artura Grottgera 8, 66-400 Gorzow Wielkopolski • KRS: <strong>0001275359</strong> • NIP: <strong>5993318938</strong> • Share capital: <strong>5,000 PLN</strong>",
-        footer_note: "BIOOAZA LIVING LAB — R&amp;D testbed (TRL 7/8), 100% real captures and measurements (no AI). Informational/R&amp;D material only; not a medical device.",
+        footer_note: "BIOOAZA LIVING LAB — R&amp;D testbed (TRL 7/8), 100% real captures and measurements (no AI). Informational/R&D material only; not a medical device.",
         switch_btn: (i, n) => `Next shot (${i}/${n})`,
         captions: {
           m1: ["Real field photo (no AI) — modular R&D chair in velour cover (NDA)"],
