@@ -1,25 +1,289 @@
-Wygeneruj kompletny, gotowy do wklejenia kod HTML strony wizytówki BIOOAZA LAB dla BIOOAZA Sp. z o.o. (ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski, KRS 0001275359, NIP 5993318938, kapitał zakładowy: 5 000 zł) na poziomie TRL 7/8 — pojedynczy plik index.html z wbudowanym CSS, bez zewnętrznych zależności.
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIOOAZA LAB — Protokoły Pomiarowe • TRL 7/8 • Zero-EMF &amp; Off-Grid</title>
+  <style>
+    :root {
+      --bg: #04080b;
+      --card: rgba(7, 16, 22, 0.9);
+      --card-sub: rgba(11, 24, 32, 0.86);
+      --text: #eef8f6;
+      --muted: #a7c4be;
+      --accent: #2dd4bf;
+      --line: rgba(45, 212, 191, 0.34);
+      --line-soft: rgba(45, 212, 191, 0.16);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-1. Język i wygląd naukowo-laboratoryjny:
-- Ciemne tło badawcze, subtelna siatka pomiarowa, akcenty szmaragdowe (#2dd4bf), przejrzyste karty/kafle o charakterze modułów pomiarowych i protokołów testowych z możliwością rozwinięcia szczegółów i dokumentacji.
-- Rzeczowy, eksperymentalny język rejestracji PRZED/PO, progów odniesienia, stabilności napięcia oraz rezystancji wewnętrznej.
-- Nie opisuj zabudowy w poligonie ani układu zabudowy.
-- Nigdzie nie używaj słowa „kamerton” — używaj wyłącznie określeń naukowo-technicznych (np. maszt wibroakustyczny, układ rezonansowy, rezonator akustyczno-wibracyjny, vibrosauna).
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-2. Tło i nagłówek Hero:
-- W tle strony zastosuj efekt oparty na pliku assets/ogo2.jpg (przyciemniony i subtelnie rozmyty, bez ograniczania czytelności treści).
-- Na samej górze w sekcji Hero umieść assets/ogo.jpg jako główne logo z wyraźnym efektem wow, oznaczenie TRL 7/8 • Zero-EMF & Off-Grid • PL / DACH, krótki opis BIOOAZA LAB (BIOOAZING LIVING LAB) oraz kluczowe wskaźniki.
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
 
-3. Ochrona NDA i autentyczność zdjęć:
-- Nie ujawniaj żadnych szczegółów konstrukcyjnych ani „kuchni” budowy stanowiska/fotela (żadnych opisów warstw, przetworników, elementów wykonawczych ani detali montażu).
-- Pod zdjęciami wyraźnie zaznaczaj, że żadne zdjęcie nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz BIOOAZING LIVING LAB.
+    .bg-layer {
+      position: fixed;
+      inset: -8%;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(45, 212, 191, 0.16), rgba(4, 8, 11, 0.95) 72%),
+        url("assets/ogo2.jpg") center / cover no-repeat;
+      opacity: 0.42;
+      filter: blur(2px);
+    }
 
-4. Pięć elementów / kafli z wykorzystaniem wybranych zdjęć z folderu assets/:
-- 01. Fotel wibroakustyczny (kierunek Zero-Gravity, ochrona NDA) — zdjęcie assets/otel.jpg (z zapasowym przejściem na assets/nda-stanowisko.jpg): stanowisko flagowe w trakcie dopracowywania i objęte ochroną NDA (bez kuchni konstrukcyjnej). Zestawienie PRZED / PO (Sesja #01, 30 min, 20 °C: ciśnienie krwi SYS/DIA 117/82 -> 99/71 mmHg, tętno 88/81 -> 87/82 bpm, SpO2 99%, pole H-field 0,04–0,21 µT wobec progu < 0,40 µT), link do karty pomiarowej assets/rot1.pdf oraz udokumentowane przypadki i dopisek o prawdziwych zdjęciach bez AI.
-- 02. Basen 15 m³ bez chemii — zdjęcie assets/asen1.jpg: prawdziwe ujęcie z poligonu (bez AI), praca bez chloru oraz testy w niskich temperaturach (do -3 °C / odczuwalna -8 °C), bez opisu zabudowy w poligonie.
-- 03. Vibrosauna — zdjęcie assets/auna2.jpg: połączenie bodźca cieplnego i stymulacji wibracyjnej w środowisku niskiego EMF, rozwijane pod pilotaże, licencjonowanie oraz współpracę na rynkach Polski i krajów DACH, z dopiskiem o prawdziwych zdjęciach bez AI.
-- 04. Baterie gruntowe (ogniwa gruntowo-solne) i logi z multimetru OWON B35T+ — zdjęcie assets/ubeczki.jpg: stabilne napięcie bazowe 303,1–303,6 mV (1–12 °C), zakres 346,1–370,9 mV w cyklu termicznym oraz spadek rezystancji wewnętrznej z 1925 Ω do 634 Ω, z dopiskiem o prawdziwych zdjęciach bez AI.
-- 05. Maszt wibroakustyczny (układ rezonansowy) — zdjęcie assets/wtab.jpg: weryfikacja w warunkach niskiego pola magnetycznego (H-field 0,04–0,21 µT) oraz niskonapięciowej architektury off-grid pod kątem pilotaży i licencjonowania B2B (PL / DACH), bez używania zakazanego słowa i z dopiskiem o prawdziwych zdjęciach bez AI.
+    .grid-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
 
-5. Stopka firmowa na dole:
-- BIOOAZA Sp. z o.o., ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski, KRS 0001275359, NIP 5993318938, kapitał zakładowy: 5 000 zł, TRL 7/8 • Zero-EMF & Off-Grid • PL / DACH, kontakt (kontakt@biooaza.eu).
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 16px 56px;
+    }
+
+    .hero {
+      padding: 28px 20px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-logo {
+      display: inline-flex;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      padding: 5px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 38px rgba(45, 212, 191, 0.42);
+      background: var(--card-sub);
+    }
+
+    .hero-logo img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid var(--line);
+    }
+
+    .hero h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.55rem, 3.6vw, 2.1rem);
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tiles {
+      display: grid;
+      gap: 18px;
+    }
+
+    .tile {
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+    }
+
+    .tile-num {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tile h2 {
+      margin: 4px 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .tile-photo {
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    .tile-photo img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid var(--line);
+      background: var(--card-sub);
+    }
+
+    .tile p {
+      margin: 0 0 10px;
+      color: #dfeeeb;
+      font-size: 0.93rem;
+    }
+
+    .nda {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(45, 212, 191, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 0.86rem;
+    }
+
+    .real-note {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--card-sub);
+      border: 1px solid var(--line-soft);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+    }
+
+    th, td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+    }
+
+    th { color: var(--accent); }
+
+    details {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-sub);
+      border: 1px solid var(--line-soft);
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    details[open] summary { margin-bottom: 8px; }
+
+    ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: #d6ebe6;
+    }
+
+    a {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .f-mono {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: #c5e0db;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="grid-layer" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-logo">
+        <img src="assets/ogo.jpg" alt="BIOOAZA LAB" />
+      </div>
+      <div><span class="badge">TRL 7/8 • ZERO-EMF &amp; OFF-GRID • PL / DACH</span></div>
+      <h1>BIOOAZA LAB — Protokoły i Układy Badawcze</h1>
+      <p>
+        Jednostka badawczo-wdrożeniowa BIOOAZA Sp. z o.o. — pięć obszarów pomiarowych i
+        wdrożeniowych: fotel flagowy (NDA), basen bez chemii, vibrosauna, baterie gruntowe oraz
+        maszt wibroakustyczny.
+      </p>
+    </header>
+
+    <main class="tiles">
+      <!-- 1. FOTEL FLAGOWY -->
+      <article class="tile">
+        <div class="tile-num">01 // ELEMENT FLAGOWY • NDA</div>
+        <h2>Fotel wibroakustyczny (kierunek Zero-Gravity)</h2>
+        <div class="tile-photo">
+          <img
+            src="assets/otel.jpg"
+            onerror="this.onerror=null;this.src='assets/nda-stanowisko.jpg';"
+            alt="Fotel wibroakustyczny objęty NDA"
+          />
+        </div>
+        <p>
+          Stanowisko flagowe w trakcie dopracowywania pod kątem ergonomii Zero-Gravity oraz
+          powtarzalności rejestracji PRZED i PO w środowisku niskiego pola elektromagnetycznego.
+        </p>
+        <div class="nda">
+          <strong>Ochrona NDA:</strong> Szczegóły konstrukcyjne oraz wewnętrzna budowa stanowiska podlegają NDA i nie są ujawniane.
+        </div>
+        <div class="real-note">
+          Żadne zdjęcie nie jest przerabiane ani generowane przez AI — to prawdziwe zdjęcia naszego poligonu oraz BIOOAZING LIVING LAB.
+        </div>
+        <table>
+          <thead>
+            <tr><th>Pomiar (Sesja #01, 30 min, 20 °C)</th><th>
