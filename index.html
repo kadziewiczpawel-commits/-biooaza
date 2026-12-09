@@ -72,7 +72,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(4, 8, 11, 0.88);
+      background: rgba(4, 8, 11, 0.90);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
@@ -101,7 +101,7 @@
       border-radius: 10px;
       object-fit: cover;
       border: 1px solid var(--border);
-      background: #0a171e;
+      background: #0b1c24;
       flex-shrink: 0;
     }
 
@@ -186,7 +186,7 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(180deg, rgba(4, 8, 11, 0.80) 0%, rgba(4, 8, 11, 0.90) 65%, #04080b 100%),
+        linear-gradient(180deg, rgba(4, 8, 11, 0.82) 0%, rgba(4, 8, 11, 0.92) 65%, #04080b 100%),
         url("assets/IMG-20261201-WA0013.jpg");
       background-size: cover;
       background-position: center;
@@ -408,13 +408,43 @@
       border-color: var(--border);
     }
 
-    .card-media {
+    .media-frame {
+      position: relative;
       width: 100%;
       height: 185px;
-      object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border-soft);
-      background: #0a171e;
+      background: #09151d;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-missing {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      gap: 4px;
+    }
+
+    .media-frame.is-missing img {
+      display: none;
+    }
+
+    .media-frame.is-missing .media-missing {
+      display: flex;
     }
 
     .card-tag {
@@ -526,13 +556,39 @@
       border: 1px solid var(--border-soft);
       border-radius: 12px;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    .gal-item img {
-      width: 100%;
+    .gal-thumb {
       height: 140px;
-      object-fit: cover;
       background: #09151c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gal-missing {
+      display: none;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .gal-thumb.is-missing img {
+      display: none;
+    }
+
+    .gal-thumb.is-missing .gal-missing {
+      display: block;
     }
 
     .gal-cap {
@@ -544,7 +600,7 @@
       text-overflow: ellipsis;
     }
 
-    /* FORM */
+    /* FORM & CONTENT PROMPT BOX */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -585,8 +641,33 @@
     }
 
     textarea {
-      min-height: 96px;
+      min-height: 92px;
       resize: vertical;
+    }
+
+    .prompt-output {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #050d12;
+      border: 1px dashed var(--border);
+      color: #c7e2dd;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .action-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--accent);
+      min-height: 18px;
     }
 
     /* FOOTER */
@@ -627,7 +708,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <img src="assets/Logo.jpg" alt="BIOOAZA Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <img src="assets/Logo.jpg" alt="BIOOAZA Logo" class="brand-logo" data-asset-src="assets/Logo.jpg" />
         <div class="brand-meta">
           <span class="brand-title">BIOOAZA LAB</span>
           <span class="brand-sub">biooaza.eu • TRL 7/8</span>
@@ -707,7 +788,13 @@
 
         <div class="grid-3">
           <article class="card card-accent">
-            <img src="assets/Fotel.jpg" alt="Wibrofotel akustyczny BIOOAZA" class="card-media" onerror="this.style.display='none'" />
+            <div class="media-frame" data-asset-frame>
+              <img src="assets/Fotel.jpg" alt="Wibrofotel akustyczny BIOOAZA" data-asset-src="assets/Fotel.jpg" />
+              <div class="media-missing">
+                <strong>assets/Fotel.jpg</strong>
+                <span data-i18n="img_missing">Sprawdź nazwę/rozszerzenie pliku w folderze assets/</span>
+              </div>
+            </div>
             <span class="card-tag" data-i18n="p1_tag">Gotowe • Walidacja na żywo</span>
             <h3 data-i18n="p1_title">Wibrofotele akustyczne</h3>
             <p data-i18n="p1_desc">
@@ -721,7 +808,13 @@
           </article>
 
           <article class="card">
-            <img src="assets/Basen1.jpg" alt="Zewnętrzna strefa wodno-rezonansowa" class="card-media" onerror="this.style.display='none'" />
+            <div class="media-frame" data-asset-frame>
+              <img src="assets/Basen1.jpg" alt="Zewnętrzna strefa wodno-rezonansowa" data-asset-src="assets/Basen1.jpg" />
+              <div class="media-missing">
+                <strong>assets/Basen1.jpg</strong>
+                <span data-i18n="img_missing">Sprawdź nazwę/rozszerzenie pliku w folderze assets/</span>
+              </div>
+            </div>
             <span class="card-tag card-tag-warn" data-i18n="p2_tag">Strefa zewnętrzna • Pauza zimowa</span>
             <h3 data-i18n="p2_title">Moduł wodno-rezonansowy i kaskada</h3>
             <p data-i18n="p2_desc">
@@ -735,7 +828,13 @@
           </article>
 
           <article class="card card-accent">
-            <img src="assets/Sauna1.jpg" alt="Vibrosauna BIOOAZA" class="card-media" onerror="this.style.display='none'" />
+            <div class="media-frame" data-asset-frame>
+              <img src="assets/Sauna1.jpg" alt="Vibrosauna BIOOAZA" data-asset-src="assets/Sauna1.jpg" />
+              <div class="media-missing">
+                <strong>assets/Sauna1.jpg</strong>
+                <span data-i18n="img_missing">Sprawdź nazwę/rozszerzenie pliku w folderze assets/</span>
+              </div>
+            </div>
             <span class="card-tag" data-i18n="p3_tag">Moduł komercyjny • PL / DACH</span>
             <h3 data-i18n="p3_title">Vibrosauna niskiego tła</h3>
             <p data-i18n="p3_desc">
@@ -864,35 +963,59 @@
 
         <div class="gallery-grid" aria-label="Dokumentacja fotograficzna z poligonu">
           <figure class="gal-item">
-            <img src="assets/Fotel.jpg" alt="Fotel wibroakustyczny" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/Fotel.jpg" alt="Fotel wibroakustyczny" data-asset-src="assets/Fotel.jpg" />
+              <div class="gal-missing">Brak pliku: assets/Fotel.jpg</div>
+            </div>
             <figcaption class="gal-cap">Fotel.jpg — Stanowisko DC</figcaption>
           </figure>
           <figure class="gal-item">
-            <img src="assets/Sauna2.jpg" alt="Vibrosauna wnętrze" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/Sauna2.jpg" alt="Vibrosauna wnętrze" data-asset-src="assets/Sauna2.jpg" />
+              <div class="gal-missing">Brak pliku: assets/Sauna2.jpg</div>
+            </div>
             <figcaption class="gal-cap">Sauna2.jpg — Vibrosauna</figcaption>
           </figure>
           <figure class="gal-item">
-            <img src="assets/Basen2.jpg" alt="Niecka i układ wodny" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/Basen2.jpg" alt="Niecka i układ wodny" data-asset-src="assets/Basen2.jpg" />
+              <div class="gal-missing">Brak pliku: assets/Basen2.jpg</div>
+            </div>
             <figcaption class="gal-cap">Basen2.jpg — Strefa wodna</figcaption>
           </figure>
           <figure class="gal-item">
-            <img src="assets/Kam1.jpg" alt="Moduł rezonansowy" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/Kam1.jpg" alt="Moduł rezonansowy" data-asset-src="assets/Kam1.jpg" />
+              <div class="gal-missing">Brak pliku: assets/Kam1.jpg</div>
+            </div>
             <figcaption class="gal-cap">Kam1.jpg — Moduł rezonansowy</figcaption>
           </figure>
           <figure class="gal-item">
-            <img src="assets/WT1.jpg" alt="Pomiar pola WT3122" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/WT1.jpg" alt="Pomiar pola WT3122" data-asset-src="assets/WT1.jpg" />
+              <div class="gal-missing">Brak pliku: assets/WT1.jpg</div>
+            </div>
             <figcaption class="gal-cap">WT1.jpg — Pomiar EMF WT3122</figcaption>
           </figure>
           <figure class="gal-item">
-            <img src="assets/Pole.jpg" alt="Pomiary poligonowe" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/Pole.jpg" alt="Pomiary poligonowe" data-asset-src="assets/Pole.jpg" />
+              <div class="gal-missing">Brak pliku: assets/Pole.jpg</div>
+            </div>
             <figcaption class="gal-cap">Pole.jpg — Poligon Gorzów Wlkp.</figcaption>
           </figure>
           <figure class="gal-item">
-            <img src="assets/Bateria.jpg" alt="Ogniwo i bufor" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/Bateria.jpg" alt="Ogniwo i bufor" data-asset-src="assets/Bateria.jpg" />
+              <div class="gal-missing">Brak pliku: assets/Bateria.jpg</div>
+            </div>
             <figcaption class="gal-cap">Bateria.jpg — Bufor / Ogniwo</figcaption>
           </figure>
           <figure class="gal-item">
-            <img src="assets/Laser.jpg" alt="Weryfikacja optyczna" onerror="this.parentElement.style.display='none'" />
+            <div class="gal-thumb" data-asset-frame>
+              <img src="assets/Laser.jpg" alt="Weryfikacja optyczna" data-asset-src="assets/Laser.jpg" />
+              <div class="gal-missing">Brak pliku: assets/Laser.jpg</div>
+            </div>
             <figcaption class="gal-cap">Laser.jpg — Test optyczny</figcaption>
           </figure>
         </div>
@@ -951,6 +1074,33 @@
             <button type="submit" class="btn btn-primary" data-i18n="btn_send">Otwórz wiadomość e-mail (kadziewiczpawel@gmail.com)</button>
           </form>
         </div>
+
+        <!-- DOLNE OKIENKO PROMPTU DO ZAWARTOŚCI -->
+        <div class="card card-accent" style="margin-top: 18px;" id="contentPromptBox">
+          <span class="card-tag" data-i18n="cbox_tag">Okienko poleceń do zawartości</span>
+          <h3 data-i18n="cbox_h3">Krótki prompt — co zrobić z tą zawartością</h3>
+          <p data-i18n="cbox_desc">
+            Wpisz poniżej krótkie polecenie (np. pod jaką nową nazwą zapisać plik / asset, co dopisać lub skrócić), aby wygenerować gotowy prompt roboczy lub otworzyć szkic maila.
+          </p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pFileName" data-i18n="cbox_lbl_file">Nowa nazwa pliku / assetu (opcjonalnie)</label>
+              <input id="pFileName" type="text" placeholder="np. biooaza-v2.html lub assets/Karta-v2.jpg" />
+            </div>
+            <div class="field">
+              <label for="pAction" data-i18n="cbox_lbl_cmd">Krótki prompt — co zrobić z zawartością</label>
+              <input id="pAction" type="text" placeholder="np. Dodaj sekcję DACH i podmień zdjęcia na właściwe nazwy z assets/" />
+            </div>
+          </div>
+          <div class="action-inline">
+            <button type="button" class="btn btn-primary" id="buildPromptBtn" data-i18n="cbox_btn_gen">Złóż prompt roboczy</button>
+            <button type="button" class="btn btn-ghost" id="copyPromptBtn" data-i18n="cbox_btn_copy">Kopiuj prompt</button>
+            <button type="button" class="btn btn-ghost" id="mailPromptBtn" data-i18n="cbox_btn_mail">Wyślij na kadziewiczpawel@gmail.com</button>
+          </div>
+          <div class="status-note" id="promptStatus" aria-live="polite"></div>
+          <pre class="prompt-output" id="promptPreview">Target: BIOOAZA Sp. z o.o. (biooaza.eu) | Capital: 5 000 PLN | Contact: kadziewiczpawel@gmail.com
+Action: Update assets paths and content according to the short instruction entered above.</pre>
+        </div>
       </div>
     </section>
   </main>
@@ -959,20 +1109,20 @@
     <div class="container footer-grid">
       <div>
         <div class="footer-brand">
-          <img src="assets/Logo.jpg" alt="BIOOAZA Sp. z o.o." class="brand-logo" onerror="this.style.display='none'" />
+          <img src="assets/Logo.jpg" alt="BIOOAZA Sp. z o.o." class="brand-logo" data-asset-src="assets/Logo.jpg" />
           <div>
             <strong style="color: var(--text);">BIOOAZA Sp. z o.o.</strong><br />
             <span>BIOOAZA LAB • biooaza.eu</span>
           </div>
         </div>
         <p>ul. Artura Grottgera 8, 66-400 Gorzów Wielkopolski, Polska</p>
-        <p>KRS: 0001275359 • NIP: 5993318938</p>
+        <p>KRS: 0001275359 • NIP: 5993318938 • Kapitał zakładowy: 5 000 zł</p>
       </div>
 
       <div>
         <p><strong style="color: var(--text);" data-i18n="foot_contact">Kontakt bezpośredni:</strong></p>
         <p><a href="mailto:kadziewiczpawel@gmail.com" class="footer-mail">kadziewiczpawel@gmail.com</a></p>
-        <p style="margin-top: 10px;">© 2026 BIOOAZA Sp. z o.o. — TRL 7/8 • Off-Grid &amp; Zero-EMF.</p>
+        <p style="margin-top: 10px;">© 2026 BIOOAZA Sp. z o.o. — Kapitał zakładowy: 5 000 zł • TRL 7/8 • Off-Grid &amp; Zero-EMF.</p>
       </div>
     </div>
   </footer>
@@ -997,6 +1147,7 @@
           sec1_kicker: "01 • RDZEŃ WDROŻENIOWY (TRL 7/8)",
           sec1_title: "Trzy moduły technologiczne gotowe do skalowania",
           sec1_desc: "Projekt koncentruje się wyłącznie na mierzalnych rozwiązaniach inżynieryjnych o niskim śladzie elektromagnetycznym, niskich kosztach eksploatacji i powtarzalnej procedurze testowej.",
+          img_missing: "Sprawdź nazwę/rozszerzenie pliku w folderze assets/",
           p1_tag: "Gotowe • Walidacja na żywo",
           p1_title: "Wibrofotele akustyczne",
           p1_desc: "Stanowiska wibroakustyczne zasilane prądem stałym (DC) z dedykowanym uziemieniem miedzianym, zaprojektowane pod szybkie, powtarzalne sesje regeneracyjne (30 min) w hotelach, klinikach i strefach wellness.",
@@ -1058,6 +1209,14 @@
           lbl_topic: "Obszar współpracy",
           lbl_msg: "Krótki opis zapytania",
           btn_send: "Otwórz wiadomość e-mail (kadziewiczpawel@gmail.com)",
+          cbox_tag: "Okienko poleceń do zawartości",
+          cbox_h3: "Krótki prompt — co zrobić z tą zawartością",
+          cbox_desc: "Wpisz poniżej krótkie polecenie (np. pod jaką nową nazwą zapisać plik / asset, co dopisać lub skrócić), aby wygenerować gotowy prompt roboczy lub otworzyć szkic maila.",
+          cbox_lbl_file: "Nowa nazwa pliku / assetu (opcjonalnie)",
+          cbox_lbl_cmd: "Krótki prompt — co zrobić z zawartością",
+          cbox_btn_gen: "Złóż prompt roboczy",
+          cbox_btn_copy: "Kopiuj prompt",
+          cbox_btn_mail: "Wyślij na kadziewiczpawel@gmail.com",
           foot_contact: "Kontakt bezpośredni:"
         },
         de: {
@@ -1077,6 +1236,7 @@
           sec1_kicker: "01 • TECHNOLOGIEKERN (TRL 7/8)",
           sec1_title: "Drei skalierbare Technologiemodule",
           sec1_desc: "Fokus auf messbare Ingenieurlösungen mit minimalem elektromagnetischem Hintergrund, niedrigen Betriebskosten und reproduzierbarem Prüfprotokoll.",
+          img_missing: "Dateiname/Endung im Ordner assets/ prüfen",
           p1_tag: "Einsatzbereit • Live-Validierung",
           p1_title: "Akustische Vibrosessel",
           p1_desc: "Gleichstrombetriebene (DC) Vibroakustik-Einheiten mit Kupfererdung für reproduzierbare 30-Minuten-Regenerationssitzungen in Hotels, Kliniken und Medical-SPA-Zentren.",
@@ -1138,6 +1298,14 @@
           lbl_topic: "Kooperationsbereich",
           lbl_msg: "Kurzbeschreibung Ihrer Anfrage",
           btn_send: "E-Mail öffnen (kadziewiczpawel@gmail.com)",
+          cbox_tag: "Befehlsfeld zum Inhalt",
+          cbox_h3: "Kurzer Prompt — was mit diesem Inhalt geschehen soll",
+          cbox_desc: "Kurze Anweisung eingeben (z. B. neuer Dateiname/Asset, Ergänzungen oder Kürzungen), um einen Arbeits-Prompt zu erstellen oder per E-Mail zu senden.",
+          cbox_lbl_file: "Neuer Datei-/Asset-Name (optional)",
+          cbox_lbl_cmd: "Kurzer Prompt — was mit dem Inhalt tun",
+          cbox_btn_gen: "Arbeits-Prompt erstellen",
+          cbox_btn_copy: "Prompt kopieren",
+          cbox_btn_mail: "An kadziewiczpawel@gmail.com senden",
           foot_contact: "Direktkontakt:"
         },
         en: {
@@ -1157,6 +1325,7 @@
           sec1_kicker: "01 • DEPLOYMENT CORE (TRL 7/8)",
           sec1_title: "Three scalable engineering modules",
           sec1_desc: "Focused strictly on measurable low-EMF engineering, low operating cost, and repeatable pre/post verification protocols.",
+          img_missing: "Check filename/extension inside assets/",
           p1_tag: "Ready • Live Validation",
           p1_title: "Acoustic Vibro-Chairs",
           p1_desc: "DC-powered vibroacoustic stations with dedicated copper grounding, engineered for repeatable 30-minute recovery sessions in hotels, clinics, and wellness centers.",
@@ -1218,6 +1387,14 @@
           lbl_topic: "Partnership Track",
           lbl_msg: "Brief Inquiry Summary",
           btn_send: "Open Email Draft (kadziewiczpawel@gmail.com)",
+          cbox_tag: "Content Command Box",
+          cbox_h3: "Short Prompt — What to Do With This Content",
+          cbox_desc: "Enter a short instruction (e.g. new file/asset name, edits, or trimming) to generate a working prompt or open an email draft.",
+          cbox_lbl_file: "New File / Asset Name (optional)",
+          cbox_lbl_cmd: "Short Prompt — What to Do With Content",
+          cbox_btn_gen: "Build Working Prompt",
+          cbox_btn_copy: "Copy Prompt",
+          cbox_btn_mail: "Send to kadziewiczpawel@gmail.com",
           foot_contact: "Direct Contact:"
         }
       };
@@ -1239,6 +1416,41 @@
         btn.addEventListener("click", () => setLang(btn.getAttribute("data-lang")));
       });
 
+      /* Asset fallback resolver for case/extension differences on GitHub Pages */
+      document.querySelectorAll("img[data-asset-src]").forEach((img) => {
+        const baseSrc = img.getAttribute("data-asset-src");
+        const dotIdx = baseSrc.lastIndexOf(".");
+        const stem = dotIdx > -1 ? baseSrc.slice(0, dotIdx) : baseSrc;
+        const candidates = [
+          baseSrc,
+          stem + ".JPG",
+          stem + ".jpeg",
+          stem + ".JPEG",
+          stem + ".png",
+          stem + ".PNG"
+        ];
+        let idx = 0;
+
+        function markMissing() {
+          const frame = img.closest("[data-asset-frame]");
+          if (frame) {
+            frame.classList.add("is-missing");
+          } else if (img.classList.contains("brand-logo")) {
+            img.style.display = "none";
+          }
+        }
+
+        img.addEventListener("error", function onErr() {
+          idx += 1;
+          if (idx < candidates.length) {
+            img.src = candidates[idx];
+          } else {
+            img.removeEventListener("error", onErr);
+            markMissing();
+          }
+        });
+      });
+
       const form = document.getElementById("contactForm");
       if (form) {
         form.addEventListener("submit", function (e) {
@@ -1248,6 +1460,56 @@
           const msg = document.getElementById("fMsg").value.trim();
           const subject = encodeURIComponent("[BIOOAZA.EU] " + topic + " — " + name);
           const body = encodeURIComponent("Nadawca / Firma: " + name + "\nObszar: " + topic + "\n\n" + msg);
+          window.location.href = "mailto:kadziewiczpawel@gmail.com?subject=" + subject + "&body=" + body;
+        });
+      }
+
+      const fileInput = document.getElementById("pFileName");
+      const cmdInput = document.getElementById("pAction");
+      const previewEl = document.getElementById("promptPreview");
+      const statusEl = document.getElementById("promptStatus");
+      const genBtn = document.getElementById("buildPromptBtn");
+      const copyBtn = document.getElementById("copyPromptBtn");
+      const mailPromptBtn = document.getElementById("mailPromptBtn");
+
+      function composePrompt() {
+        const newName = (fileInput && fileInput.value.trim()) || "index.html / assets/*";
+        const cmd = (cmdInput && cmdInput.value.trim()) || "Aktualizuj zawartość strony i ścieżki assets/ z zachowaniem kapitału zakładowego 5 000 zł oraz kontaktu kadziewiczpawel@gmail.com.";
+        const text =
+          "Target: BIOOAZA Sp. z o.o. (biooaza.eu) | KRS: 0001275359 | NIP: 5993318938 | Kapitał zakładowy: 5 000 zł | Contact: kadziewiczpawel@gmail.com\n" +
+          "Target file / asset name: " + newName + "\n" +
+          "Instruction: " + cmd;
+        if (previewEl) previewEl.textContent = text;
+        return text;
+      }
+
+      if (genBtn) {
+        genBtn.addEventListener("click", () => {
+          composePrompt();
+          if (statusEl) statusEl.textContent = "Złożono prompt roboczy.";
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const text = composePrompt();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              if (statusEl) statusEl.textContent = "Skopiowano prompt do schowka.";
+            }).catch(() => {
+              if (statusEl) statusEl.textContent = "Zaznacz tekst w polu poniżej i skopiuj.";
+            });
+          } else if (statusEl) {
+            statusEl.textContent = "Zaznacz tekst w polu poniżej i skopiuj.";
+          }
+        });
+      }
+
+      if (mailPromptBtn) {
+        mailPromptBtn.addEventListener("click", () => {
+          const text = composePrompt();
+          const subject = encodeURIComponent("[BIOOAZA.EU] Prompt roboczy / aktualizacja zawartości");
+          const body = encodeURIComponent(text);
           window.location.href = "mailto:kadziewiczpawel@gmail.com?subject=" + subject + "&body=" + body;
         });
       }
