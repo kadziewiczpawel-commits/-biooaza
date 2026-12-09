@@ -3,140 +3,300 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIOOAZA LAB — TRL 7/8 • Zero-EMF & Off-Grid</title>
+  <title>BIOOAZA LAB — Protokoły Pomiarowe • TRL 7/8 • Zero-EMF &amp; Off-Grid</title>
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --bg: #04080b;
+      --panel: rgba(6, 14, 19, 0.88);
+      --panel-sub: rgba(9, 20, 27, 0.84);
+      --text: #edf7f5;
+      --muted: #a9c5bf;
+      --accent: #2dd4bf;
+      --accent-dim: rgba(45, 212, 191, 0.13);
+      --line: rgba(45, 212, 191, 0.34);
+      --line-soft: rgba(45, 212, 191, 0.16);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      background: #05090c;
-      color: #eef6f4;
-      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
       overflow-x: hidden;
     }
-    .bg-old-logo {
+
+    .lab-bg-ogo2 {
       position: fixed;
-      inset: -6%;
-      z-index: -1;
+      inset: -8%;
+      z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 22%, rgba(45, 212, 191, 0.18), rgba(5, 9, 12, 0.94) 72%),
-        url("assets/ogo.jpg") center / cover no-repeat;
-      opacity: 0.45;
-      filter: blur(1px) saturate(1.15);
-    }
-    .page {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 28px 16px 48px;
-    }
-    header.hero {
-      text-align: center;
-      padding: 30px 20px;
-      border-radius: 20px;
-      background: rgba(7, 15, 20, 0.86);
-      border: 1px solid rgba(45, 212, 191, 0.38);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      margin-bottom: 26px;
-    }
-    header.hero img {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #2dd4bf;
-      box-shadow: 0 0 28px rgba(45, 212, 191, 0.42);
-    }
-    .badge {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #2dd4bf;
-      background: rgba(45, 212, 191, 0.12);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-    }
-    header.hero h1 {
-      margin: 10px 0 8px;
-      font-size: clamp(1.6rem, 3.8vw, 2.1rem);
-      line-height: 1.2;
-    }
-    header.hero p {
-      margin: 0 auto 14px;
-      max-width: 680px;
-      color: #c6dcd8;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .stats span {
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      color: #d9f3ee;
-      background: rgba(13, 28, 35, 0.9);
-      border: 1px solid rgba(45, 212, 191, 0.25);
+        radial-gradient(circle at 50% 18%, rgba(45, 212, 191, 0.16), rgba(4, 8, 11, 0.95) 72%),
+        url("assets/ogo2.jpg") center / cover no-repeat;
+      opacity: 0.42;
+      filter: blur(2px) saturate(1.1);
     }
 
-    .block {
-      padding: 22px 18px;
-      border-radius: 18px;
-      background: rgba(7, 15, 20, 0.84);
-      border: 1px solid rgba(45, 212, 191, 0.22);
+    .lab-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(45, 212, 191, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 35%, transparent 90%);
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .lab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
       margin-bottom: 20px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
     }
-    .single-photo {
-      max-width: 440px;
-      margin: 0 auto 16px;
+
+    .lab-bar-id {
+      color: var(--accent);
+      font-weight: 700;
     }
-    .single-photo img {
+
+    .lab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lab-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    .lab-nav a:hover {
+      color: var(--accent);
+      border-color: var(--line-soft);
+      background: var(--accent-dim);
+    }
+
+    header.hero {
+      padding: 32px 22px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-wow-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      padding: 5px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.35), rgba(45, 212, 191, 0.04) 70%);
+      border: 2px solid var(--accent);
+      box-shadow:
+        0 0 28px rgba(45, 212, 191, 0.45),
+        0 0 64px rgba(45, 212, 191, 0.18),
+        inset 0 0 18px rgba(45, 212, 191, 0.25);
+    }
+
+    .hero-wow-frame img {
       width: 100%;
-      height: 190px;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-chip {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--line);
+    }
+
+    header.hero h1 {
+      margin: 12px 0 10px;
+      font-size: clamp(1.65rem, 3.8vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    header.hero p {
+      margin: 0 auto 18px;
+      max-width: 740px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+
+    .readout-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--panel-sub);
+      border: 1px solid var(--line-soft);
+    }
+
+    .readout-key {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .readout-val {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .readout-note {
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: #c7dfda;
+    }
+
+    .tiles-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    article.lab-tile {
+      padding: 22px 20px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--line-soft);
+    }
+
+    article.lab-tile:hover {
+      border-color: var(--line);
+    }
+
+    .tile-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .tile-code {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .tile-title {
+      margin: 4px 0 0;
+      font-size: 1.24rem;
+      line-height: 1.25;
+    }
+
+    .tile-main-media {
+      max-width: 540px;
+      margin: 12px auto 14px;
+    }
+
+    .tile-main-media img {
+      width: 100%;
+      height: 220px;
       object-fit: cover;
       border-radius: 12px;
       display: block;
-      border: 1px solid rgba(45, 212, 191, 0.32);
-      background: #0a1419;
+      border: 1px solid var(--line);
+      background: #081217;
     }
-    .cap {
+
+    .tile-caption {
       margin-top: 6px;
-      font-size: 0.78rem;
-      color: #a2bcb7;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
       text-align: center;
     }
 
-    .text-col {
-      max-width: 740px;
-      margin: 0 auto;
-      text-align: left;
-    }
-    .text-col h2 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-      color: #2dd4bf;
-    }
-    .text-col p {
-      margin: 0 0 10px;
+    .tile-desc {
+      margin: 0 0 12px;
       color: #dcebe8;
       font-size: 0.93rem;
-      line-height: 1.55;
     }
-    .nda-real-note {
-      margin: 10px 0 12px;
-      padding: 10px 12px;
+
+    .nda-protocol {
+      margin: 12px 0;
+      padding: 11px 14px;
       border-radius: 10px;
-      background: rgba(45, 212, 191, 0.08);
-      border-left: 3px solid #2dd4bf;
-      color: #e6f6f3;
-      font-size: 0.9rem;
-      line-height: 1.5;
+      background: rgba(45, 212, 191, 0.07);
+      border-left: 3px solid var(--accent);
+      font-size: 0.88rem;
+      color: #e6f7f4;
     }
-    table {
-      width: 100
+
+    .real-photo-notice {
+      margin: 10px 0 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--panel-sub);
+      border: 1px solid var(--line-soft);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #bce0d9;
+    }
+
+    .sub-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px,
