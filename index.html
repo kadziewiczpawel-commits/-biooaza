@@ -10,9 +10,10 @@
       --bg-card: #091513;
       --bg-soft: #0d1f1c;
       --border: rgba(45, 212, 191, 0.24);
-      --border-strong: rgba(45, 212, 191, 0.52);
+      --border-strong: rgba(45, 212, 191, 0.56);
       --teal: #2dd4bf;
       --teal-bright: #5eead4;
+      --teal-glow: rgba(45, 212, 191, 0.22);
       --text: #eefaf7;
       --muted: #9bc2ba;
     }
@@ -36,14 +37,15 @@
       overflow-x: hidden;
     }
 
+    /* Protoplasta w tle */
     .bg-proto {
       position: fixed;
       inset: 0;
       background-image: url("assets/logo2.jpg");
       background-size: cover;
       background-position: center;
-      opacity: 0.1;
-      filter: hue-rotate(120deg) saturate(1.25);
+      opacity: 0.11;
+      filter: hue-rotate(120deg) saturate(1.3);
       pointer-events: none;
       z-index: 0;
     }
@@ -109,14 +111,15 @@
     }
 
     .card {
-      background: rgba(9, 21, 19, 0.92);
+      background: rgba(9, 21, 19, 0.93);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
     }
 
+    /* Wyśrodkowane logo główne */
     .hero-emblem-wrap {
       display: flex;
       justify-content: center;
@@ -124,12 +127,22 @@
     }
 
     .hero-emblem {
-      width: 190px;
-      height: 190px;
+      width: 196px;
+      height: 196px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--teal);
-      box-shadow: 0 0 28px rgba(45, 212, 191, 0.25);
+      box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.08), 0 0 34px rgba(45, 212, 191, 0.3);
+      animation: emblemPulse 5.5s ease-in-out infinite;
+    }
+
+    @keyframes emblemPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.08), 0 0 28px rgba(45, 212, 191, 0.24);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(45, 212, 191, 0.14), 0 0 42px rgba(94, 234, 212, 0.38);
+      }
     }
 
     .pill {
@@ -137,26 +150,87 @@
       text-align: center;
       font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--teal-bright);
       background: rgba(45, 212, 191, 0.08);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Wyśrodkowane emblematyczne nagłówki */
+    .center-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--teal-bright);
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at center, rgba(45, 212, 191, 0.18), rgba(13, 31, 28, 0.85));
+      margin-bottom: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     h1 {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       line-height: 1.25;
-      color: var(--text);
-      margin-bottom: 10px;
+      color: var(--teal-bright);
+      text-align: center;
+      text-shadow: 0 0 22px rgba(45, 212, 191, 0.2);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      line-height: 1.3;
+      color: var(--teal-bright);
+      text-align: center;
+      text-shadow: 0 0 18px rgba(45, 212, 191, 0.16);
+    }
+
+    /* Hipnotyczne cytaty / plakietki w stylu logo */
+    .sigil-quote {
+      position: relative;
+      text-align: center;
+      margin: 16px auto;
+      padding: 16px 18px;
+      max-width: 660px;
+      border-radius: 22px;
+      color: var(--teal-bright);
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(45, 212, 191, 0.16), rgba(9, 21, 19, 0.94) 72%);
+      border: 1px solid var(--border-strong);
+      box-shadow:
+        inset 0 0 0 1px rgba(94, 234, 212, 0.14),
+        0 0 26px rgba(45, 212, 191, 0.14);
+    }
+
+    .sigil-quote::before {
+      content: "◎";
+      display: block;
+      font-size: 1rem;
+      color: var(--teal);
+      margin-bottom: 4px;
+      text-shadow: 0 0 12px var(--teal-glow);
     }
 
     .lead {
       font-size: 0.92rem;
       color: var(--muted);
+      text-align: center;
       margin-bottom: 14px;
     }
 
@@ -167,16 +241,22 @@
       padding: 12px 14px;
       font-size: 0.84rem;
       color: var(--muted);
+      text-align: center;
       margin-bottom: 12px;
     }
 
+    .note-box strong {
+      color: var(--teal-bright);
+    }
+
     .real-note {
-      background: rgba(20, 184, 166, 0.07);
-      border: 1px solid rgba(45, 212, 191, 0.28);
+      background: rgba(20, 184, 166, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.3);
       border-radius: 12px;
       padding: 11px 13px;
       font-size: 0.82rem;
       color: var(--teal-bright);
+      text-align: center;
       margin-top: 12px;
     }
 
@@ -193,6 +273,7 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--teal-bright);
+      text-align: center;
     }
 
     details p,
@@ -206,28 +287,13 @@
       padding-left: 18px;
     }
 
-    .sec-kicker {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--teal);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    h2 {
-      font-size: 1.2rem;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
     .photo-box {
-      margin: 12px 0;
-      border-radius: 12px;
+      margin: 14px 0;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: #040908;
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.1);
     }
 
     .photo-box img {
@@ -249,6 +315,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
+      text-align: center;
     }
 
     .mini-card img {
@@ -266,7 +333,7 @@
 
     .mini-cap strong {
       display: block;
-      color: var(--text);
+      color: var(--teal-bright);
       margin-bottom: 2px;
     }
 
@@ -298,7 +365,8 @@
       display: block;
       font-size: 0.84rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--teal-bright);
+      text-align: center;
       margin: 12px 0 6px;
     }
 
@@ -332,6 +400,7 @@
       font-weight: 800;
       text-align: center;
       cursor: pointer;
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.25);
     }
 
     .btn-primary:hover {
@@ -339,7 +408,8 @@
     }
 
     .btn-link {
-      display: inline-block;
+      display: block;
+      text-align: center;
       margin-top: 10px;
       color: var(--teal-bright);
       font-size: 0.86rem;
@@ -354,10 +424,11 @@
       padding: 18px;
       font-size: 0.84rem;
       color: var(--muted);
+      text-align: center;
     }
 
     footer strong {
-      color: var(--text);
+      color: var(--teal-bright);
     }
 
     .f-mono {
@@ -392,17 +463,17 @@
       <!-- HERO -->
       <section class="card">
         <div class="hero-emblem-wrap">
-          <img
-            src="assets/logo.jpg"
-            alt="BIOOAZA LAB logo główne"
-            class="hero-emblem"
-            onerror="this.style.display='none';"
-          />
+          <img src="assets/logo.jpg" alt="BIOOAZA LAB logo główne" class="hero-emblem" />
         </div>
 
         <div class="pill">TRL 7/8 • ZERO-EMF &amp; OFF-GRID • PL / DACH</div>
 
         <h1>BIOOAZA LAB — Protokoły i Układy Badawcze</h1>
+
+        <div class="sigil-quote">
+          „Wibroakustyczny fotel, vibrosauna i układ rezonansowy w kontrolowanym środowisku niskiego pola.”
+        </div>
+
         <p class="lead">
           Jednostka badawczo-wdrożeniowa BIOOAZA Sp. z o.o. — obszary pomiarowe i wdrożeniowe: fotel wibroakustyczny (NDA), basen bez chemii, vibrosauna, ogniwa pomiarowe oraz maszt wibroakustyczny / układ rezonansowy.
         </p>
@@ -427,11 +498,17 @@
 
       <!-- 01 FOTEL WIBROAKUSTYCZNY -->
       <article class="card">
-        <div class="sec-kicker">01 // ELEMENT FLAGOWY • NDA</div>
-        <h2>Fotel wibroakustyczny (kierunek Zero-Gravity)</h2>
+        <div class="center-head">
+          <div class="sec-kicker">01 // ELEMENT FLAGOWY • NDA</div>
+          <h2>Fotel wibroakustyczny (kierunek Zero-Gravity)</h2>
+        </div>
+
+        <div class="sigil-quote">
+          „Fotel wibroakustyczny — ergonomia odciążenia i powtarzalność rejestracji PRZED oraz PO sesji.”
+        </div>
 
         <div class="photo-box">
-          <img src="assets/fotel.jpg" alt="Fotel wibroakustyczny BIOOAZA" onerror="this.style.display='none';" />
+          <img src="assets/fotel.jpg" alt="Fotel wibroakustyczny BIOOAZA" />
         </div>
 
         <p class="lead">
@@ -480,13 +557,19 @@
         </details>
       </article>
 
-      <!-- 02 UKŁAD WODNY I MASZT WIBROAKUSTYCZNY -->
+      <!-- 02 UKŁAD WODNY -->
       <article class="card">
-        <div class="sec-kicker">02 // UKŁAD WODNY • PAUZA ZIMOWA</div>
-        <h2>Basen bez chemii i testy terenowe</h2>
+        <div class="center-head">
+          <div class="sec-kicker">02 // UKŁAD WODNY • PAUZA ZIMOWA</div>
+          <h2>Basen bez chemii i testy terenowe</h2>
+        </div>
+
+        <div class="sigil-quote">
+          „Obieg wodny i weryfikacja terenowa w niskich temperaturach — zimowa pauza terenowa.”
+        </div>
 
         <div class="photo-box">
-          <img src="assets/basen1.jpg" alt="Basen bez chemii BIOOAZA" onerror="this.style.display='none';" />
+          <img src="assets/basen1.jpg" alt="Basen bez chemii BIOOAZA" />
         </div>
 
         <p class="lead">
@@ -500,11 +583,17 @@
 
       <!-- 03 VIBROSAUNA -->
       <article class="card">
-        <div class="sec-kicker">03 // MODUŁ TERMICZNY</div>
-        <h2>Vibrosauna i stanowiska robocze</h2>
+        <div class="center-head">
+          <div class="sec-kicker">03 // MODUŁ TERMICZNY</div>
+          <h2>Vibrosauna i stanowiska robocze</h2>
+        </div>
+
+        <div class="sigil-quote">
+          „Vibrosauna — sprzężenie bodźca termicznego i wibracyjnego w warunkach kontrolowanych.”
+        </div>
 
         <div class="photo-box">
-          <img src="assets/sauna1.jpg" alt="Vibrosauna BIOOAZA" onerror="this.style.display='none';" />
+          <img src="assets/sauna1.jpg" alt="Vibrosauna BIOOAZA" />
         </div>
 
         <p class="lead">
@@ -518,17 +607,27 @@
 
       <!-- 04 OGNIWA POMIAROWE & OWON B35T+ -->
       <article class="card">
-        <div class="sec-kicker">04 // OGNIWA POMIAROWE • OWON B35T+</div>
-        <h2>Układy pomiarowe i logi z multimetru</h2>
+        <div class="center-head">
+          <div class="sec-kicker">04 // OGNIWA POMIAROWE • OWON B35T+</div>
+          <h2>Układy pomiarowe i logi z multimetru</h2>
+        </div>
+
+        <div class="sigil-quote">
+          „Rejestracja napięć, cykli termicznych i rezystancji wewnętrznej na przyrządach pomiarowych.”
+        </div>
 
         <div class="photo-grid">
           <div class="mini-card">
-            <img src="assets/bateria.jpg" alt="Ogniwo pomiarowe DC" onerror="this.style.display='none';" />
+            <img src="assets/bateria.jpg" alt="Ogniwo pomiarowe DC" />
             <div class="mini-cap"><strong>Ogniwo / DC</strong>[assets/bateria.jpg]</div>
           </div>
           <div class="mini-card">
-            <img src="assets/kubeczki.jpg" alt="Cele elektrolityczne" onerror="this.style.display='none';" />
+            <img src="assets/kubeczki.jpg" alt="Cele elektrolityczne" />
             <div class="mini-cap"><strong>Cele elektrolityczne</strong>[assets/kubeczki.jpg]</div>
+          </div>
+          <div class="mini-card">
+            <img src="assets/prot.jpg" alt="Rejestracja protokolarna" />
+            <div class="mini-cap"><strong>Karta pomiarowa</strong>[assets/prot.jpg]</div>
           </div>
         </div>
 
@@ -566,11 +665,17 @@
 
       <!-- 05 MASZT WIBROAKUSTYCZNY -->
       <article class="card">
-        <div class="sec-kicker">05 // UKŁAD REZONANSOWY</div>
-        <h2>Maszt wibroakustyczny / układ rezonansowy</h2>
+        <div class="center-head">
+          <div class="sec-kicker">05 // UKŁAD REZONANSOWY</div>
+          <h2>Maszt wibroakustyczny / układ rezonansowy</h2>
+        </div>
+
+        <div class="sigil-quote">
+          „Maszt wibroakustyczny — architektura niskonapięciowa off-grid i niski poziom pola H-field.”
+        </div>
 
         <div class="photo-box">
-          <img src="assets/kam1.jpg" alt="Maszt wibroakustyczny BIOOAZA" onerror="this.style.display='none';" />
+          <img src="assets/kam1.jpg" alt="Maszt wibroakustyczny BIOOAZA" />
         </div>
 
         <p class="lead">
@@ -584,8 +689,10 @@
 
       <!-- FORMULARZ KONTAKTOWY -->
       <section class="card" id="kontakt">
-        <div class="sec-kicker">06 // KONTAKT I WSPÓŁPRACA</div>
-        <h2>Zapytanie wdrożeniowe lub inwestycyjne</h2>
+        <div class="center-head">
+          <div class="sec-kicker">06 // KONTAKT I WSPÓŁPRACA</div>
+          <h2>Zapytanie wdrożeniowe lub inwestycyjne</h2>
+        </div>
 
         <label for="area">Obszar współpracy</label>
         <select id="area">
@@ -599,7 +706,7 @@
         <textarea id="msg" placeholder="Dzień dobry, jesteśmy zainteresowani prezentacją technologiczną oraz warunkami pilotażu..."></textarea>
 
         <button type="button" class="btn-primary" id="mailBtn">
-          Otwórz wiadomość e-mail (kontakt@biooaza.eu)
+          Otwórz wiadomość e-mail (kadziewiczpawel@gmail.com)
         </button>
       </section>
     </main>
@@ -612,7 +719,7 @@
         KRS: 0001275359 • NIP: 5993318938 • Kapitał zakładowy: 5 000 zł
       </div>
       <div class="f-mono">
-        Kontakt bezpośredni: <a href="mailto:kontakt@biooaza.eu">kontakt@biooaza.eu</a><br />
+        Kontakt bezpośredni: <a href="mailto:kadziewiczpawel@gmail.com">kadziewiczpawel@gmail.com</a><br />
         © 2026 BIOOAZA Sp. z o.o. — TRL 7/8 • Off-Grid &amp; Zero-EMF
       </div>
     </footer>
@@ -631,7 +738,7 @@
       const body = document.getElementById("msg").value.trim();
       const subject = encodeURIComponent("[BIOOAZA LAB] " + area);
       const text = encodeURIComponent(body || "Dzień dobry, proszę o kontakt w sprawie: " + area);
-      window.location.href = "mailto:kontakt@biooaza.eu?subject=" + subject + "&body=" + text;
+      window.location.href = "mailto:kadziewiczpawel@gmail.com?subject=" + subject + "&body=" + text;
     });
   </script>
 </body>
